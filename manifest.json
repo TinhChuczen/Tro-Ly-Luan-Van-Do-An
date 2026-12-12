@@ -1,1 +1,15 @@
-
+{
+  "name": "Trợ Lý Nghiên Cứu Luận Văn & Đồ Án",
+  "short_name": "Trợ Lý Luận Văn",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f8fafc",
+  "theme_color": "#1e3a8a",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://w3.org' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231e3a8a'/><text y='.9em' x='12' font-size='75'>🎓</text></svg>",
+      "sizes": "512x512",
+      "type": "image/svg+xml"
+    }
+  ]
+}
