@@ -62,6 +62,29 @@
   </aside>
 
   <main class="main-editor">
+    <!-- KHUNG TẠO TÊN ĐỀ TÀI & CHỌN MẪU CHỮ -->
+<div style="background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 8px; padding: 12px 15px; margin-bottom: 15px;">
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 10px;">
+    <input type="text" id="topicInput" placeholder="Nhập tên đề tài luận văn / đồ án của bạn..." style="flex: 1; min-width: 220px; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px;">
+    
+    <select id="topicFontSelect" onchange="updateTopicPreview()" style="padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 14px; background: white; cursor: pointer;">
+      <option value="'Times New Roman', serif">Mẫu 1: Chuẩn Học Thuật (Times New Roman)</option>
+      <option value="'Playfair Display', 'Georgia', serif">Mẫu 2: Cổ Điển Trang Trọng (Georgia)</option>
+      <option value="'Brush Script MT', 'Comic Sans MS', cursive">Mẫu 3: Chữ Nghiêng Nghệ Thuật (Thư pháp)</option>
+      <option value="'Arial Black', sans-serif">Mẫu 4: Chữ Đậm Hiện Đại (In hoa)</option>
+      <option value="'Courier New', monospace">Mẫu 5: Chữ Máy Đánh Chữ (Kỹ thuật)</option>
+    </select>
+
+    <button onclick="applyTopicTitle()" style="background: #d97706; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+      ✨ Tạo Tiêu Đề
+    </button>
+  </div>
+
+  <!-- Khung hiển thị tên đề tài theo mẫu chữ đã chọn -->
+  <div id="topicDisplayBox" style="display: none; text-align: center; padding: 12px; background: white; border: 1px dashed #d97706; border-radius: 6px;">
+    <div id="topicPreviewText" style="font-size: 24px; font-weight: bold; color: #1e293b; line-height: 1.4;"></div>
+  </div>
+</div>
     <div class="toolbar">
       <button class="action success" onclick="exportWord()">📄 Tải Word (.docx)</button>
       <button class="action secondary" onclick="exportPDF()">📕 Tải PDF</button>
