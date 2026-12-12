@@ -1,1 +1,316 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trợ Lý Nghiên Cứu Luận Văn & Đồ Án Đa Ngôn Ngữ</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1e3a8a">
+  <style>
+    :root { --primary: #1e3a8a; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #1e293b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; display: flex; flex-direction: column; min-height: 100vh; }
+    header { background: var(--primary); color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    header h1 { margin: 0; font-size: 1.15rem; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn { background: rgba(255,255,255,0.15); border: none; color: white; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 600; }
+    .tab-btn.active { background: white; color: var(--primary); }
+    #installBtn { background: #10b981; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: bold; cursor: pointer; display: none; }
+    .container { display: flex; flex: 1; max-width: 1400px; width: 100%; margin: 0 auto; padding: 16px; gap: 16px; }
+    .sidebar { width: 280px; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .chapter-list { list-style: none; padding: 0; margin: 0; flex: 1; overflow-y: auto; max-height: 60vh; }
+    .chapter-item { padding: 10px; border-radius: 6px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; }
+    .chapter-item.active { background: #eff6ff; color: var(--primary); font-weight: bold; }
+    .main-editor { flex: 1; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px; display: flex; flex-direction: column; gap: 10px; }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border); align-items: center; }
+    .pali-bar { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; background: #f1f5f9; padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); }
+    .pali-bar span { font-size: 0.82rem; font-weight: 600; color: #475569; margin-right: 4px; }
+    .pali-key { background: white; border: 1px solid #cbd5e1; border-radius: 4px; padding: 3px 8px; font-family: 'Noto Serif', serif; font-size: 0.95rem; cursor: pointer; }
+    .pali-key:hover { background: #e2e8f0; }
+    button.action { background: var(--primary); color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 500; }
+    button.action.secondary { background: #475569; }
+    button.action.success { background: #059669; }
+    button.action.danger { background: #dc2626; padding: 4px 8px; font-size: 0.8rem; }
+    .doc-font { font-family: 'Noto Serif', 'Noto Serif TC', 'Noto Serif SC', 'Times New Roman', serif; }
+    input[type="text"] { width: 100%; padding: 10px; font-size: 1.1rem; font-weight: bold; border: 1px solid var(--border); border-radius: 6px; }
+    textarea { width: 100%; flex: 1; min-height: 440px; padding: 16px; font-size: 1.08rem; line-height: 1.75; border: 1px solid var(--border); border-radius: 6px; resize: vertical; }
+    .stats { font-size: 0.9rem; color: #64748b; display: flex; gap: 16px; flex-wrap: wrap; }
+    .plagiarism-box { display: none; flex-direction: column; gap: 14px; width: 100%; }
+    .plagiarism-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .result-panel { background: #f1f5f9; padding: 16px; border-radius: 8px; border: 1px solid var(--border); }
+    mark.dup { background: #fecaca; color: #991b1b; padding: 2px 4px; border-radius: 3px; }
+    footer { text-align: center; padding: 14px; font-size: 0.85rem; color: #64748b; border-top: 1px solid var(--border); background: white; margin-top: auto; }
+    @media (max-width: 768px) { .container { flex-direction: column; } .sidebar { width: 100%; } .plagiarism-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
 
+<header>
+  <h1>🎓 Trợ Lý Nghiên Cứu Luận Văn & Đồ Án</h1>
+  <div class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('editor', this)">✍️ Soạn Thảo Đa Ngữ (500+ Trang)</button>
+    <button class="tab-btn" onclick="switchTab('plagiarism', this)">🔍 Quét Trùng Lặp / Đạo Văn</button>
+    <button id="installBtn">📲 Cài Đặt App</button>
+  </div>
+</header>
+
+<div id="editorSection" class="container">
+  <aside class="sidebar">
+    <button class="action" onclick="addChapter()">+ Thêm Chương / Phần Mới</button>
+    <div style="font-size:0.83rem; color:#64748b;">Hỗ trợ Việt • Anh • Pāli • Hán Phồn thể & Giản thể. Tự động lưu trên máy.</div>
+    <ul id="chapterList" class="chapter-list"></ul>
+  </aside>
+
+  <main class="main-editor">
+    <div class="toolbar">
+      <button class="action success" onclick="exportWord()">📄 Tải Word (.docx)</button>
+      <button class="action secondary" onclick="exportPDF()">📕 Tải PDF</button>
+      <button class="action secondary" onclick="backupJSON()">💾 Sao Lưu Dữ Liệu</button>
+    </div>
+
+    <div class="pali-bar">
+      <span>Chèn nhanh chữ Pāli:</span>
+      <button type="button" class="pali-key" onclick="insertChar('ā')">ā</button>
+      <button type="button" class="pali-key" onclick="insertChar('ī')">ī</button>
+      <button type="button" class="pali-key" onclick="insertChar('ū')">ū</button>
+      <button type="button" class="pali-key" onclick="insertChar('ṃ')">ṃ</button>
+      <button type="button" class="pali-key" onclick="insertChar('ṅ')">ṅ</button>
+      <button type="button" class="pali-key" onclick="insertChar('ñ')">ñ</button>
+      <button type="button" class="pali-key" onclick="insertChar('ṭ')">ṭ</button>
+      <button type="button" class="pali-key" onclick="insertChar('ḍ')">ḍ</button>
+      <button type="button" class="pali-key" onclick="insertChar('ṇ')">ṇ</button>
+      <button type="button" class="pali-key" onclick="insertChar('ḷ')">ḷ</button>
+      <button type="button" class="pali-key" onclick="insertChar('Ā')">Ā</button>
+      <button type="button" class="pali-key" onclick="insertChar('Ī')">Ī</button>
+      <button type="button" class="pali-key" onclick="insertChar('Ū')">Ū</button>
+      <button type="button" class="pali-key" onclick="insertChar('Ñ')">Ñ</button>
+    </div>
+
+    <input type="text" id="chapterTitle" class="doc-font" placeholder="Nhập tiêu đề chương (Việt / English / Pāli / 繁體 / 简体)..." oninput="saveCurrentChapter()">
+    <textarea id="chapterContent" class="doc-font" placeholder="Viết nội dung luận văn, đồ án bằng tiếng Việt, tiếng Anh, tiếng Pāli, chữ Hán Phồn thể hoặc Giản thể tại đây..." oninput="saveCurrentChapter()"></textarea>
+
+    <div class="stats">
+      <span id="wordCount">Số từ / chữ Hán chương này: 0</span>
+      <span id="totalStats">Tổng công trình: 0 từ (~0 trang A4)</span>
+      <span id="saveStatus" style="color:#059669;">✓ Đã lưu an toàn trên thiết bị</span>
+    </div>
+  </main>
+</div>
+
+<div id="plagiarismSection" class="container plagiarism-box">
+  <div class="main-editor">
+    <h2 style="margin:0; font-size:1.15rem;">Công Cụ Đối Chiếu & Kiểm Tra Trùng Lặp Đa Ngôn Ngữ (Việt - Anh - Pāli - Hán/Trung)</h2>
+    <p style="margin:0; font-size:0.9rem; color:#475569;">Hỗ trợ quét cả câu tiếng Việt, tiếng Anh, tiếng Pāli lẫn đoạn kinh văn chữ Hán Phồn thể / Giản thể.</p>
+    <div class="plagiarism-grid">
+      <div>
+        <label><strong>1. Văn bản bài viết của bạn:</strong></label>
+        <textarea id="textSource" class="doc-font" style="min-height:220px;" placeholder="Dán đoạn luận văn bạn vừa viết vào đây..."></textarea>
+      </div>
+      <div>
+        <label><strong>2. Văn bản gốc / Tài liệu tham khảo đối chiếu:</strong></label>
+        <textarea id="textRef" class="doc-font" style="min-height:220px;" placeholder="Dán nội dung tài liệu tham khảo, giáo trình hoặc kinh điển gốc vào đây..."></textarea>
+      </div>
+    </div>
+    <div>
+      <button class="action" onclick="checkPlagiarism()">🔍 Bắt Đầu Quét & Phân Tích Trùng Lặp</button>
+    </div>
+    <div id="plagiarismResult" class="result-panel doc-font" style="display:none;"></div>
+  </div>
+</div>
+
+<footer>
+  <strong>Tuyên bố miễn trừ trách nhiệm & Bản quyền:</strong> Ứng dụng sử dụng mã nguồn mở chuẩn MIT. Dữ liệu bài viết được lưu trực tiếp trên thiết bị của người dùng (IndexedDB), không thu thập hay lưu trữ trên máy chủ. Người dùng tự chịu trách nhiệm về tính trung thực học thuật và trích dẫn nguồn hợp lệ.
+</footer>
+
+<script>
+  let db, chapters = [], currentId = null;
+  const request = indexedDB.open("LuanVanDaNgonNguDB", 1);
+  request.onupgradeneeded = (e) => {
+    db = e.target.result;
+    db.createObjectStore("chapters", { keyPath: "id" });
+  };
+  request.onsuccess = (e) => {
+    db = e.target.result;
+    loadChapters();
+  };
+
+  function loadChapters() {
+    const tx = db.transaction("chapters", "readonly");
+    tx.objectStore("chapters").getAll().onsuccess = (e) => {
+      chapters = e.target.result.sort((a, b) => a.order - b.order);
+      if (chapters.length === 0) addChapter("Chương 1: Mở đầu / Introduction");
+      else selectChapter(chapters[0].id);
+    };
+  }
+
+  function addChapter(defaultTitle = "") {
+    const id = Date.now();
+    const newChap = { id: id, order: chapters.length + 1, title: defaultTitle || "Chương " + (chapters.length + 1) + ": Tiêu đề mới", content: "" };
+    chapters.push(newChap);
+    saveToDB(newChap);
+    renderSidebar();
+    selectChapter(id);
+  }
+
+  function saveToDB(chap) {
+    db.transaction("chapters", "readwrite").objectStore("chapters").put(chap);
+  }
+
+  function deleteChapter(id, e) {
+    e.stopPropagation();
+    if (chapters.length <= 1) return alert("Cần giữ lại ít nhất 1 chương!");
+    if (!confirm("Bạn có chắc muốn xóa chương này?")) return;
+    db.transaction("chapters", "readwrite").objectStore("chapters").delete(id);
+    chapters = chapters.filter(c => c.id !== id);
+    renderSidebar();
+    selectChapter(chapters[0].id);
+  }
+
+  function selectChapter(id) {
+    currentId = id;
+    const chap = chapters.find(c => c.id === id);
+    if (!chap) return;
+    document.getElementById("chapterTitle").value = chap.title;
+    document.getElementById("chapterContent").value = chap.content;
+    renderSidebar();
+    updateStats();
+  }
+
+  function saveCurrentChapter() {
+    const chap = chapters.find(c => c.id === currentId);
+    if (!chap) return;
+    chap.title = document.getElementById("chapterTitle").value;
+    chap.content = document.getElementById("chapterContent").value;
+    saveToDB(chap);
+    renderSidebar();
+    updateStats();
+  }
+
+  function renderSidebar() {
+    const list = document.getElementById("chapterList");
+    list.innerHTML = "";
+    chapters.forEach(c => {
+      const li = document.createElement("li");
+      li.className = "chapter-item doc-font" + (c.id === currentId ? " active" : "");
+      li.onclick = () => selectChapter(c.id);
+      li.innerHTML = `<span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${c.title || "Chưa đặt tên"}</span> <button class="action danger" onclick="deleteChapter(${c.id}, event)">Xóa</button>`;
+      list.appendChild(li);
+    });
+  }
+
+  function insertChar(char) {
+    const ta = document.getElementById("chapterContent");
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    ta.value = ta.value.substring(0, start) + char + ta.value.substring(end);
+    ta.selectionStart = ta.selectionEnd = start + char.length;
+    ta.focus();
+    saveCurrentChapter();
+  }
+
+  function countMultilingualWords(str) {
+    if (!str || !str.trim()) return 0;
+    const cjk = str.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || [];
+    const latin = str.replace(/[\u4e00-\u9fff\u3400-\u4dbf]/g, " ").trim();
+    return cjk.length + (latin ? latin.split(/\s+/).length : 0);
+  }
+
+  function updateStats() {
+    const words = countMultilingualWords(document.getElementById("chapterContent").value);
+    document.getElementById("wordCount").innerText = "Số từ / chữ Hán chương này: " + words.toLocaleString();
+    let total = 0;
+    chapters.forEach(c => { total += countMultilingualWords(c.content); });
+    document.getElementById("totalStats").innerText = "Tổng công trình: " + total.toLocaleString() + " từ (~" + Math.ceil(total / 350) + " trang A4)";
+  }
+
+ function exportWord() {
+    let htmlContent = '<html><head><meta charset="utf-8"></head><body style="font-family:\'Times New Roman\',serif;font-size:13pt;line-height:1.6;">';
+    chapters.forEach(c => {
+      htmlContent += '<h1>' + c.title + '</h1>';
+      c.content.split("\n").forEach(line => { htmlContent += '<p style="text-indent:28px;">' + line + '</p>'; });
+    });
+    htmlContent += '</body></html>';
+    const blob = new Blob(['\ufeff', htmlContent], { type: 'application/msword' });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Luan_Van_Do_An_Da_Ngon_Ngu.doc";
+    link.click();
+  }
+
+  function exportPDF() {
+    const win = window.open('', '_blank');
+    win.document.write('<html><head><title>Xuất PDF Luận Văn</title><style>body{font-family:"Times New Roman",serif;font-size:13pt;line-height:1.6;padding:20px;}h2{page-break-before:always;}h2:first-child{page-break-before:auto;}p{text-indent:28px;}</style></head><body>');
+    chapters.forEach(c => {
+      win.document.write('<h2>' + c.title + '</h2>');
+      c.content.split("\n").forEach(line => { win.document.write('<p>' + line + '</p>'); });
+    });
+    win.document.write('</body></html>');
+    win.document.close();
+    win.print();
+  }
+
+  function backupJSON() {
+    const blob = new Blob([JSON.stringify(chapters, null, 2)], { type: "application/json" });
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "Sao_Luu_Luan_Van.json";
+    link.click();
+  }
+
+  function checkPlagiarism() {
+    const src = document.getElementById("textSource").value.trim();
+    const ref = document.getElementById("textRef").value.trim();
+    const resBox = document.getElementById("plagiarismResult");
+    if (!src || !ref) return alert("Vui lòng nhập cả 2 khung văn bản để đối chiếu!");
+
+    const normalize = s => s.toLowerCase().replace(/[.,/#!$%^&*;:{}=-_`~()。，、！？；：“”‘’（）《》]/g, "").trim();
+    const tokenize = s => {
+      const cjk = s.match(/[\u4e00-\u9fff\u3400-\u4dbf]/g) || [];
+      const latin = s.replace(/[\u4e00-\u9fff\u3400-\u4dbf]/g, " ").trim().split(/\s+/).filter(Boolean);
+      return [...cjk, ...latin];
+    };
+
+    const srcSentences = src.split(/[.!?。！？\n]+/).map(s => s.trim()).filter(Boolean);
+    const refSentences = ref.split(/[.!?。！？\n]+/).map(s => normalize(s)).filter(Boolean);
+
+    let dupCount = 0;
+    const highlighted = srcSentences.map(sentence => {
+      const normSrc = normalize(sentence);
+      const tokensSrc = tokenize(normSrc);
+      let isDup = false;
+      for (const r of refSentences) {
+        if (normSrc.length > 8 && (r.includes(normSrc) || normSrc.includes(r))) { isDup = true; break; }
+        const tokensRef = new Set(tokenize(r));
+        const common = tokensSrc.filter(t => tokensRef.has(t));
+        if (tokensSrc.length >= 5 && (common.length / tokensSrc.length) >= 0.7) { isDup = true; break; }
+      }
+      if (isDup) { dupCount++; return `<mark class="dup" title="Câu có tỷ lệ trùng lặp cao">${sentence}.</mark>`; }
+      return sentence + ".";
+    });
+
+    const percent = srcSentences.length ? Math.round((dupCount / srcSentences.length) * 100) : 0;
+    resBox.style.display = "block";
+    resBox.innerHTML = `<h3 style="margin-top:0;">Kết Quả Phân Tích: Tỷ lệ trùng lặp ${percent}% (${dupCount}/${srcSentences.length} câu)</h3><p style="font-size:0.9rem;color:#475569;">Các đoạn bôi đỏ trùng khớp hoặc giống trên 70% so với tài liệu đối chiếu:</p><div style="background:white;padding:14px;border-radius:6px;line-height:1.8;">${highlighted.join(" ")}</div>`;
+  }
+
+  function switchTab(tab, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    document.getElementById("editorSection").style.display = tab === "editor" ? "flex" : "none";
+    document.getElementById("plagiarismSection").style.display = tab === "plagiarism" ? "flex" : "none";
+  }
+
+  let deferredPrompt;
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    document.getElementById("installBtn").style.display = "inline-block";
+  });
+  document.getElementById("installBtn").addEventListener("click", async () => {
+    if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
+  });
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+</script>
+</body>
+</html>
