@@ -85,6 +85,21 @@
     <div id="topicPreviewText" style="font-size: 24px; font-weight: bold; color: #1e293b; line-height: 1.4;"></div>
   </div>
 </div>
+    <!-- KHUNG ĐỌC Ý TƯỞNG & AI TỰ VIẾT BÀI LUẬN (SẠCH 100% - KHÔNG GAME) -->
+<div style="background: #f0fdf4; border: 1.5px solid #22c55e; border-radius: 8px; padding: 12px 15px; margin-bottom: 15px;">
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 8px;">
+    <strong style="color: #15803d; font-size: 14px;">💡 Ý Tưởng Của Bạn:</strong>
+    <input type="password" id="geminiApiKeyInput" placeholder="Dán mã Gemini API Key miễn phí để AI tự viết..." style="flex: 1; min-width: 200px; padding: 6px 10px; border: 1px solid #86efac; border-radius: 6px; font-size: 13px;">
+    <button type="button" onclick="saveGeminiKey()" style="background: #16a34a; color: white; border: none; padding: 6px 12px; border-radius: 6px; font-size: 13px; cursor: pointer;">💾 Lưu Key</button>
+  </div>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
+    <input type="text" id="ideaLineInput" placeholder="Bấm Mic để đọc ý tưởng hoặc gõ ngắn gọn tại đây..." style="flex: 1; min-width: 220px; padding: 9px 12px; border: 1px solid #86efac; border-radius: 6px; font-size: 14px; background: white;">
+    <button type="button" onclick="voiceToIdea()" id="ideaMicBtn" style="background: #0284c7; color: white; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer;">🎙️ Đọc Ý Tưởng</button>
+    <button type="button" onclick="aiExpandIdea()" id="aiWriteBtn" style="background: #7c3aed; color: white; border: none; padding: 9px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">🤖 AI Viết Thành Bài Luận</button>
+  </div>
+  <div id="aiStatusMsg" style="font-size: 13px; color: #4b5563; margin-top: 6px;"></div>
+</div>
     <div class="toolbar">
       <button class="action success" onclick="exportWord()">📄 Tải Word (.docx)</button>
       <button class="action secondary" onclick="exportPDF()">📕 Tải PDF</button>
@@ -711,6 +726,128 @@
     link.href = canvas.toDataURL("image/png");
     link.click();
   }
+   function updateTopicPreview() {
+  const text = document.getElementById("topicInput").value.trim();
+  const font = document.getElementById("topicFontSelect").value;
+  const preview = document.getElementById("topicPreviewText");
+  const box = document.getElementById("topicDisplayBox");
+  
+  if (text) {
+    box.style.display = "block";
+    preview.style.fontFamily = font;
+    preview.innerText = font.includes("Arial Black") ? text.toUpperCase() : text;
+  }
+}
+
+function applyTopicTitle() {
+  const text = document.getElementById("topicInput").value.trim();
+  if (!text) {
+    alert("Vui lòng nhập tên đề tài trước khi bấm Tạo!");
+    return;
+  }
+  updateTopicPreview();
+} 
+    // --- XỬ LÝ ĐỌC Ý TƯỞNG & GỌI AI TỰ VIẾT LUẬN VĂN ---
+window.addEventListener("DOMContentLoaded", () => {
+  const savedKey = localStorage.getItem("user_gemini_api_key");
+  if (savedKey && document.getElementById("geminiApiKeyInput")) {
+    document.getElementById("geminiApiKeyInput").value = savedKey;
+  }
+});
+
+function saveGeminiKey() {
+  const key = document.getElementById("geminiApiKeyInput").value.trim();
+  if (!key) {
+    alert("Vui lòng dán mã Gemini API Key miễn phí của bạn vào ô trống!");
+    return;
+  }
+  localStorage.setItem("user_gemini_api_key", key);
+  alert("Đã lưu mã Key an toàn trên trình duyệt của bạn!");
+}
+
+function voiceToIdea() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert("Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Bạn vui lòng dùng Google Chrome hoặc Edge nhé!");
+    return;
+  }
+  const recognition = new SpeechRecognition();
+  recognition.lang = "vi-VN";
+  const btn = document.getElementById("ideaMicBtn");
+  const status = document.getElementById("aiStatusMsg");
+
+  recognition.onstart = () => {
+    btn.innerText = "🛑 Đang nghe...";
+    status.innerText = "Hãy đọc rõ ý tưởng của bạn (tối đa khoảng 30-60 giây/lượt)...";
+  };
+  recognition.onresult = (event) => {
+    const transcript = event.results[0][0].transcript;
+    const input = document.getElementById("ideaLineInput");
+    input.value = input.value ? input.value + " " + transcript : transcript;
+    status.innerText = "✅ Đã ghi nhận ý tưởng! Bấm 'AI Viết Thành Bài Luận' để máy triển khai bên dưới.";
+  };
+  recognition.onerror = () => {
+    status.innerText = "⚠️ Không nghe rõ giọng nói, vui lòng kiểm tra micro và thử lại.";
+  };
+  recognition.onend = () => {
+    btn.innerText = "🎙️ Đọc Ý Tưởng";
+  };
+  recognition.start();
+}
+
+async function aiExpandIdea() {
+  const apiKey = document.getElementById("geminiApiKeyInput").value.trim() || localStorage.getItem("user_gemini_api_key");
+  const idea = document.getElementById("ideaLineInput").value.trim();
+  const status = document.getElementById("aiStatusMsg");
+  const btn = document.getElementById("aiWriteBtn");
+
+  if (!apiKey) {
+    alert("Bạn cần dán mã Gemini API Key miễn phí vào ô phía trên để AI có thể tự viết bài!");
+    return;
+  }
+  if (!idea) {
+    alert("Vui lòng đọc hoặc nhập câu ý tưởng trước khi bấm AI Viết!");
+    return;
+  }
+
+  btn.disabled = true;
+  btn.innerText = "⏳ AI đang viết...";
+  status.innerText = "Hệ thống đang phân tích ý tưởng và viết đoạn văn học thuật (~300 chữ)...";
+
+  try {
+    const baseUrl = "https://googleapis.com";
+    const response = await fetch(baseUrl + encodeURIComponent(apiKey), {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        contents: [{
+          parts: [{
+            text: `Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa trên ý tưởng ngắn gọn sau đây của tác giả, hãy viết thành một đoạn văn luận văn / đồ án sâu sắc, mạch lạc, văn phong chuẩn mực, dài khoảng 300 chữ (không lặp lại lời văn sáo rỗng):\n\nÝ tưởng: "${idea}"`
+          }]
+        }]
+      })
+    });
+
+    const data = await response.json();
+    if (data.error) {
+      throw new Error(data.error.message);
+    }
+
+    const generatedText = data.candidates[0].content.parts[0].text;
+    const editor = document.getElementById("chapterContent");
+    if (editor) {
+      const prefix = `\n\n[Ý tưởng: ${idea}]\n`;
+      editor.value += prefix + generatedText + "\n";
+      if (typeof saveCurrentChapter === "function") saveCurrentChapter();
+    }
+    status.innerText = "✅ AI đã viết xong đoạn luận văn bên dưới! Bạn có thể sửa ý tưởng mới hoặc bấm viết tiếp.";
+  } catch (err) {
+    status.innerText = "❌ Lỗi kết nối AI: " + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.innerText = "🤖 AI Viết Thành Bài Luận";
+  }
+}
   }
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
