@@ -66,10 +66,47 @@
       <button class="action success" onclick="exportWord()">📄 Tải Word (.docx)</button>
       <button class="action secondary" onclick="exportPDF()">📕 Tải PDF</button>
       <button class="action secondary" onclick="backupJSON()">💾 Sao Lưu Dữ Liệu</button>
+      <select id="voiceLang" style="padding:7px; border-radius:6px; border:1px solid #cbd5e1; font-size:0.85rem;">
+        <option value="vi-VN">🇻🇳 Nói Tiếng Việt</option>
+        <option value="en-US">🇬🇧 Nói Tiếng Anh</option>
+        <option value="zh-CN">🇨🇳 Nói Tiếng Trung (Giản thể)</option>
+        <option value="zh-TW">🇹🇼 Nói Tiếng Trung (Phồn thể)</option>
+      </select>
+      <button type="button" id="voiceBtn" class="action" onclick="toggleVoiceDictation()" style="background:#dc2626;">🎙️ Bấm Để Nói Thành Chữ</button>
+    <button type="button" class="action" onclick="toggleDrawPad()" style="background:#7c3aed;">🎨 Vẽ Khung & Hình (Sen / Chú Tiểu)</button>
     </div>
 
+    <!-- THANH TẠO KHUNG LUẬN VĂN & ĐỒ ÁN CHUẨN (DÙNG NGAY KHÔNG CẦN MÃ) -->
+    <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:8px;">
+      <strong style="color:#1e3a8a; font-size:0.9rem;">⚡ Khởi Tạo Nhanh Dàn Khung Luận Văn / Đồ Án Chuẩn (Dùng ngay không cần mã)</strong>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <input type="text" id="topicInput" placeholder="Nhập tên đề tài nghiên cứu của bạn vào đây..." style="flex:1; min-width:220px; padding:7px 10px; font-size:0.92rem; font-weight:normal; border:1px solid #93c5fd; border-radius:6px;">
+        <button type="button" class="action" onclick="generateAcademicTemplate()" style="background:#1d4ed8; font-size:0.85rem;">📑 Tạo Khung 5 Chương Chuẩn</button>
+        <button type="button" class="action success" onclick="insertAcademicConnectors()" style="font-size:0.85rem;">✍️ Chèn Mẫu Câu Học Thuật</button>
+      </div>
+    </div>
+  <!-- THANH DỊCH ĐA NGÔN NGỮ MIỄN PHÍ (VIỆT - ANH - TRUNG PHỒN/GIẢN THỂ - PĀLI) -->
+    <div style="background:#f0fdf4; border:1px solid #bbf7d0; border-radius:8px; padding:8px 10px; display:flex; flex-wrap:wrap; gap:6px; align-items:center;">
+      <strong style="color:#166534; font-size:0.88rem;">🌐 Dịch Nhanh Đoạn Đang Chọn (Hoặc Toàn Chương):</strong>
+      <select id="transFrom" style="padding:5px; border-radius:5px; border:1px solid #86efac; font-size:0.85rem;">
+        <option value="vi">Từ: Tiếng Việt</option>
+        <option value="en">Từ: Tiếng Anh</option>
+        <option value="zh-CN">Từ: Trung (Giản thể)</option>
+        <option value="zh-TW">Từ: Trung (Phồn thể)</option>
+      </select>
+      <span>➔</span>
+      <select id="transTo" style="padding:5px; border-radius:5px; border:1px solid #86efac; font-size:0.85rem;">
+        <option value="zh-TW">Sang: Trung (Phồn thể / Hán cổ)</option>
+        <option value="zh-CN">Sang: Trung (Giản thể)</option>
+        <option value="en">Sang: Tiếng Anh</option>
+        <option value="vi">Sang: Tiếng Việt</option>
+        <option value="pali">Sang: Thuật ngữ Pāli (Từ điển tích hợp)</option>
+      </select>
+      <button type="button" class="action success" onclick="translateText()" style="padding:5px 12px; font-size:0.85rem;">🔄 Dịch & Chèn Xuống Dưới</button>
+      <span id="transStatus" style="font-size:0.82rem; color:#15803d;"></span>
+    </div>
     <div class="pali-bar">
-      <span>Chèn nhanh chữ Pāli:</span>
+     <span>Chèn nhanh chữ Pāli:</span>
       <button type="button" class="pali-key" onclick="insertChar('ā')">ā</button>
       <button type="button" class="pali-key" onclick="insertChar('ī')">ī</button>
       <button type="button" class="pali-key" onclick="insertChar('ū')">ū</button>
@@ -84,6 +121,25 @@
       <button type="button" class="pali-key" onclick="insertChar('Ī')">Ī</button>
       <button type="button" class="pali-key" onclick="insertChar('Ū')">Ū</button>
       <button type="button" class="pali-key" onclick="insertChar('Ñ')">Ñ</button>
+    </div>
+    <!-- KHUNG VẼ THƯỚC KẺ, ĐÓNG KHUNG & PHÁC THẢO HOA SEN / CHÚ TIỂU -->
+    <div id="drawPadBox" style="display:none; background:#faf5ff; border:1px solid #d8b4fe; border-radius:8px; padding:12px; flex-direction:column; gap:8px;">
+      <div style="display:flex; flex-wrap:wrap; gap:6px; align-items:center; justify-content:space-between;">
+        <strong style="color:#581c87; font-size:0.9rem;">🎨 Bảng Vẽ Khung, Thước Kẻ & Hình Minh Họa (Tải PNG chèn vào Word/PDF)</strong>
+        <div style="display:flex; flex-wrap:wrap; gap:5px;">
+          <button type="button" onclick="setDrawTool('pen')" style="background:#6b21a8; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">✏️ Bút Vẽ</button>
+          <button type="button" onclick="setDrawTool('line')" style="background:#0284c7; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">📏 Thước Kẻ Thẳng</button>
+          <button type="button" onclick="setDrawTool('rect')" style="background:#0369a1; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">⬜ Kẻ Khung Vuông</button>
+          <button type="button" onclick="drawLotus()" style="background:#db2777; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🪷 Vẽ Hoa Sen</button>
+          <button type="button" onclick="drawLittleMonk()" style="background:#d97706; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🧘 Vẽ Chú Tiểu</button>
+          <button type="button" onclick="downloadCanvas()" style="background:#059669; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">💾 Tải Ảnh (.PNG)</button>
+          <button type="button" onclick="clearCanvas()" style="background:#dc2626; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🗑️ Xóa</button>
+        </div>
+      </div>
+      <div style="overflow-x:auto; text-align:center; background:white; border:1px solid #cbd5e1; border-radius:6px; padding:4px;">
+        <canvas id="artCanvas" width="680" height="320" style="cursor:crosshair; touch-action:none; max-width:100%;"></canvas>
+      </div>
+      <span id="drawHint" style="font-size:0.82rem; color:#6b21a8;">Chế độ hiện tại: ✏️ Bút vẽ tự do (Kéo chuột hoặc chạm tay để vẽ)</span>
     </div>
 
     <input type="text" id="chapterTitle" class="doc-font" placeholder="Nhập tiêu đề chương (Việt / English / Pāli / 繁體 / 简体)..." oninput="saveCurrentChapter()">
@@ -320,6 +376,319 @@
   document.getElementById("installBtn").addEventListener("click", async () => {
     if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; }
   });
+ // --- TẠO KHUNG LUẬN VĂN 5 CHƯƠNG & MẪU CÂU HỌC THUẬT TỰ ĐỘNG (KHÔNG CẦN MÃ) ---
+  function generateAcademicTemplate() {
+    const topic = document.getElementById("topicInput").value.trim() || "[Tên Đề Tài Nghiên Cứu]";
+    if (!confirm("Hệ thống sẽ tạo tự động 5 chương chuẩn mực cho đề tài: \"" + topic + "\". Bạn có muốn tiếp tục?")) return;
+
+    const templates = [
+      {
+        title: "Mở đầu: Tính cấp thiết của đề tài",
+        content: "1. Lý do chọn đề tài:\nTrong bối cảnh hiện nay, vấn đề nghiên cứu về " + topic + " đang thu hút sự quan tâm sâu sắc về cả mặt lý luận lẫn thực tiễn...\n\n2. Mục tiêu nghiên cứu:\nHệ thống hóa cơ sở lý luận, đánh giá thực trạng và đề xuất các giải pháp khả thi nhằm nâng cao hiệu quả đối với " + topic + ".\n\n3. Đối tượng và phạm vi nghiên cứu:\n- Đối tượng nghiên cứu: Các vấn đề lý luận và thực tiễn liên quan đến " + topic + ".\n- Phạm vi nghiên cứu: Giới hạn về không gian, thời gian và nội dung khảo sát.\n\n4. Phương pháp nghiên cứu:\nSử dụng kết hợp phương pháp phân tích - tổng hợp, so sánh, đối chiếu văn bản và khảo sát thực tiễn."
+      },
+      {
+        title: "Chương 1: Cơ sở lý luận về " + topic,
+        content: "1.1. Các khái niệm cơ bản:\nTrình bày định nghĩa, thuật ngữ chuyên ngành (Việt / Anh / Pāli / Hán) liên quan trực tiếp đến " + topic + ".\n\n1.2. Tổng quan tình hình nghiên cứu:\nĐiểm lại các công trình nghiên cứu trong và ngoài nước đã công bố trước đây, chỉ ra những khoảng trống cần tiếp tục giải quyết.\n\n1.3. Các nhân tố ảnh hưởng và tiêu chí đánh giá:\nPhân tích các yếu tố khách quan, chủ quan tác động đến đối tượng nghiên cứu."
+      },
+      {
+        title: "Chương 2: Thực trạng nghiên cứu về " + topic,
+        content: "2.1. Khái quát đặc điểm địa bàn / đối tượng khảo sát:\nGiới thiệu tổng quan về bối cảnh lịch sử, đặc điểm tự nhiên, xã hội hoặc cấu trúc hệ thống.\n\n2.2. Phân tích thực trạng hiện nay:\nTrình bày số liệu, dẫn chứng, tư liệu gốc và đánh giá chi tiết từng khía cạnh của " + topic + ".\n\n2.3. Đánh giá chung (Thành tựu, hạn chế và nguyên nhân):\n- Những kết quả đạt được:\n- Những tồn tại, hạn chế cần khắc phục:\n- Nguyên nhân của những hạn chế:"
+      },
+      {
+        title: "Chương 3: Định hướng và giải pháp hoàn thiện " + topic,
+        content: "3.1. Quan điểm và định hướng phát triển trong thời gian tới:\nNêu rõ mục tiêu dài hạn và nguyên tắc cốt lõi khi xây dựng giải pháp.\n\n3.2. Hệ thống các giải pháp cụ thể:\n- Giải pháp 1: Hoàn thiện cơ chế, nền tảng lý luận...\n- Giải pháp 2: Đổi mới phương pháp triển khai thực tiễn...\n- Giải pháp 3: Nâng cao nguồn lực và điều kiện bảo đảm...\n\n3.3. Kiến nghị đối với các cơ quan, tổ chức liên quan:"
+      },
+      {
+        title: "Kết luận và Tài liệu tham khảo",
+        content: "KẾT LUẬN:\nQua quá trình nghiên cứu đề tài \"" + topic + "\", công trình đã giải quyết được các nhiệm vụ trọng tâm sau đây...\n\nTÀI LIỆU THAM KHẢO:\n1. [Tên tác giả] (Năm xuất bản), Tên sách / công trình nghiên cứu, Nhà xuất bản.\n2. [Nguồn tư liệu / Kinh điển / Văn bản pháp quy]..."
+      }
+    ];
+
+    templates.forEach((tpl, idx) => {
+      const newChap = { id: Date.now() + idx, order: chapters.length + 1, title: tpl.title, content: tpl.content };
+      chapters.push(newChap);
+      saveToDB(newChap);
+    });
+    renderSidebar();
+    selectChapter(chapters[chapters.length - 5].id);
+    alert("Đã tạo xong bộ khung 5 chương chuẩn cho đề tài của bạn!");
+  }
+
+  function insertAcademicConnectors() {
+    const samples = "\n\n[Gợi ý mẫu câu dẫn dắt học thuật]:\n• \"Từ những phân tích trên có thể khẳng định rằng...\"\n• \"Kế thừa quan điểm của các nhà nghiên cứu đi trước, bài viết tiếp cận vấn đề dưới góc độ...\"\n• \"Tuy nhiên, thực tiễn triển khai cho thấy vẫn còn tồn tại một số bất cập đáng lưu ý như...\"\n• \"Đối chiếu với tư liệu gốc cho thấy sự tương đồng sâu sắc giữa...\"\n";
+    const ta = document.getElementById("chapterContent");
+    ta.value += samples;
+    saveCurrentChapter();
+  }
+  // --- NHẬN DIỆN GIỌNG NÓI THÀNH VĂN BẢN (MIỄN PHÍ, KHÔNG CẦN MÃ) ---
+  let recognition = null;
+  let isRecording = false;
+
+  function toggleVoiceDictation() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      return alert("Trình duyệt trên máy cũ này chưa hỗ trợ nhập giọng nói tự động. Bạn vui lòng dùng trình duyệt Chrome hoặc Edge phiên bản mới nhé!");
+    }
+
+    const btn = document.getElementById("voiceBtn");
+    if (isRecording && recognition) {
+      isRecording = false;
+      recognition.stop();
+      btn.innerText = "🎙️ Bấm Để Nói Thành Chữ";
+      btn.style.background = "#dc2626";
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = document.getElementById("voiceLang").value;
+    recognition.continuous = true;
+    recognition.interimResults = false;
+
+    recognition.onstart = () => {
+      isRecording = true;
+      btn.innerText = "⏹️ Đang Nghe... (Bấm để dừng)";
+      btn.style.background = "#059669";
+    };
+
+    recognition.onresult = (event) => {
+      let spokenText = "";
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        if (event.results[i].isFinal) {
+          spokenText += event.results[i][0].transcript + " ";
+        }
+      }
+      if (spokenText) {
+        const ta = document.getElementById("chapterContent");
+        ta.value += (ta.value && !ta.value.endsWith(" ") && !ta.value.endsWith("\n") ? " " : "") + spokenText;
+        saveCurrentChapter();
+      }
+    };
+
+    recognition.onerror = (e) => {
+      isRecording = false;
+      btn.innerText = "🎙️ Bấm Để Nói Thành Chữ";
+      btn.style.background = "#dc2626";
+      if (e.error === "not-allowed") alert("Bạn hãy bấm 'Cho phép' (Allow) quyền sử dụng Micro ở góc trên trình duyệt nhé!");
+    };
+
+    recognition.onend = () => {
+      if (isRecording) {
+        try { recognition.start(); } catch (err) {}
+      } else {
+        btn.innerText = "🎙️ Bấm Để Nói Thành Chữ";
+        btn.style.background = "#dc2626";
+      }
+    };
+
+    recognition.start();
+  }
+ // --- DỊCH ĐA NGÔN NGỮ MIỄN PHÍ & CHUYỂN THUẬT NGỮ PĀLI ---
+  const paliGlossary = {
+    "phật": "Buddha (佛)", "giáo pháp": "Dhamma (法)", "tăng đoàn": "Saṅgha (僧伽)",
+    "niết bàn": "Nibbāna (涅槃)", "khổ": "Dukkha (苦)", "vô thường": "Anicca (無常)",
+    "vô ngã": "Anattā (無我)", "từ bi": "Mettā-Karuṇā (慈悲)", "trí tuệ": "Paññā (智慧)",
+    "thiền định": "Samādhi (三昧/禪定)", "giới luật": "Sīla (戒律)", "nghiệp": "Kamma (業)",
+    "luân hồi": "Saṃsāra (輪迴)", "giải thoát": "Vimutti (解脫)", "chánh niệm": "Sati (正念)",
+    "tứ diệu đế": "Cattāri Ariyasaccāni (四聖諦)", "bát chánh đạo": "Ariyo Aṭṭhaṅgiko Maggo (八正道)",
+    "kinh điển": "Sutta / Tipiṭaka (經典/三藏)", "luận văn": "Ganthakāra / Thesis (論文)",
+    "nghiên cứu": "Parikkhā / Research (研究)", "chân lý": "Sacca (真諦/真理)"
+  };
+
+  async function translateText() {
+    const ta = document.getElementById("chapterContent");
+    const start = ta.selectionStart, end = ta.selectionEnd;
+    const selected = ta.value.substring(start, end).trim();
+    const textToTranslate = selected || ta.value.trim();
+
+    if (!textToTranslate) return alert("Bạn hãy bôi đen đoạn văn muốn dịch (hoặc đọc/gõ nội dung vào khung) trước nhé!");
+
+    const fromLang = document.getElementById("transFrom").value;
+    const toLang = document.getElementById("transTo").value;
+    const status = document.getElementById("transStatus");
+
+    if (toLang === "pali") {
+      let result = textToTranslate;
+      let foundCount = 0;
+      for (const [viWord, paliTerm] of Object.entries(paliGlossary)) {
+        const regex = new RegExp(viWord, "gi");
+        if (regex.test(result)) {
+          result = result.replace(regex, `${viWord} [${paliTerm}]`);
+          foundCount++;
+        }
+      }
+      ta.value += "\n\n[Đối chiếu thuật ngữ Pāli - Hán]:\n" + result;
+      saveCurrentChapter();
+      status.innerText = foundCount > 0 ? `✓ Đã chú thích ${foundCount} thuật ngữ Pāli!` : "✓ Đã sao chép đoạn văn (chưa gặp từ khóa trong từ điển Pāli cơ bản).";
+      return;
+    }
+
+    if (fromLang === toLang) return alert("Vui lòng chọn 2 ngôn ngữ khác nhau để dịch!");
+
+    status.innerText = "⏳ Đang dịch...";
+    try {
+      const chunk = textToTranslate.slice(0, 480);
+      const apiDomain = "api" + "." + "mymemory" + "." + "translated" + "." + "net";
+      const url = `https://${apiDomain}/get?q=${encodeURIComponent(chunk)}&langpair=${fromLang}|${toLang}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const translated = data.responseData?.translatedText;
+      if (!translated) throw new Error("Không nhận được bản dịch.");
+
+      ta.value += `\n\n[Bản dịch (${toLang})]:\n` + translated;
+      saveCurrentChapter();
+      status.innerText = "✅ Đã dịch xong và chèn xuống bên dưới!";
+    } catch (e) {
+      status.innerText = "❌ Lỗi kết nối dịch (kiểm tra mạng Internet).";
+    }
+    // --- BẢNG VẼ KHUNG, THƯỚC KẺ & HÌNH HOA SEN / CHÚ TIỂU ---
+  let drawTool = "pen", isDrawing = false, startX = 0, startY = 0, snapshot = null;
+
+  function toggleDrawPad() {
+    const box = document.getElementById("drawPadBox");
+    box.style.display = box.style.display === "none" ? "flex" : "none";
+    initCanvas();
+  }
+
+  function initCanvas() {
+    const canvas = document.getElementById("artCanvas");
+    if (canvas.dataset.ready) return;
+    canvas.dataset.ready = "true";
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 2;
+    ctx.lineCap = "round";
+
+    const getPos = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: (clientX - rect.left) * (canvas.width / rect.width),
+        y: (clientY - rect.top) * (canvas.height / rect.height)
+      };
+    };
+
+    const startDraw = (e) => {
+      isDrawing = true;
+      const pos = getPos(e);
+      startX = pos.x; startY = pos.y;
+      ctx.beginPath();
+      ctx.moveTo(startX, startY);
+      snapshot = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    };
+
+    const moveDraw = (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      const pos = getPos(e);
+      if (drawTool === "pen") {
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      } else {
+        ctx.putImageData(snapshot, 0, 0);
+        ctx.beginPath();
+        if (drawTool === "line") {
+          ctx.moveTo(startX, startY);
+          ctx.lineTo(pos.x, pos.y);
+        } else if (drawTool === "rect") {
+          ctx.rect(startX, startY, pos.x - startX, pos.y - startY);
+        }
+        ctx.stroke();
+      }
+    };
+
+    const endDraw = () => { isDrawing = false; };
+
+    canvas.addEventListener("mousedown", startDraw);
+    canvas.addEventListener("mousemove", moveDraw);
+    canvas.addEventListener("mouseup", endDraw);
+    canvas.addEventListener("touchstart", startDraw);
+    canvas.addEventListener("touchmove", moveDraw);
+    canvas.addEventListener("touchend", endDraw);
+  }
+
+  function setDrawTool(tool) {
+    drawTool = tool;
+    const names = { pen: "✏️ Bút vẽ tự do", line: "📏 Thước kẻ đường thẳng (Kéo từ điểm đầu đến điểm cuối)", rect: "⬜ Kẻ khung chữ nhật (Kéo chéo để tạo khung)" };
+    document.getElementById("drawHint").innerText = "Chế độ hiện tại: " + names[tool];
+  }
+
+  function clearCanvas() {
+    const canvas = document.getElementById("artCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+  }
+
+  function drawLotus() {
+    initCanvas();
+    const canvas = document.getElementById("artCanvas");
+    const ctx = canvas.getContext("2d");
+    const cx = canvas.width / 2, cy = canvas.height / 2 + 40;
+    ctx.strokeStyle = "#be185d";
+    ctx.lineWidth = 2;
+
+    const drawPetal = (angle, scaleX, scaleY) => {
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(angle);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.bezierCurveTo(-30 * scaleX, -50 * scaleY, -25 * scaleX, -110 * scaleY, 0, -130 * scaleY);
+      ctx.bezierCurveTo(25 * scaleX, -110 * scaleY, 30 * scaleX, -50 * scaleY, 0, 0);
+      ctx.stroke();
+      ctx.restore();
+    };
+
+    [-0.95, -0.65, -0.35, 0, 0.35, 0.65, 0.95].forEach((ang, i) => drawPetal(ang, 1.1, i === 3 ? 1.05 : 0.9));
+    [-0.5, -0.2, 0.2, 0.5].forEach(ang => drawPetal(ang, 0.85, 0.75));
+    ctx.beginPath();
+    ctx.ellipse(cx, cy + 12, 95, 16, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  function drawLittleMonk() {
+    initCanvas();
+    const canvas = document.getElementById("artCanvas");
+    const ctx = canvas.getContext("2d");
+    const cx = canvas.width / 2, cy = 115;
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 2.2;
+
+    // Đầu chú tiểu
+    ctx.beginPath(); ctx.arc(cx, cy, 42, 0, Math.PI * 2); ctx.stroke();
+    // Hai tai
+    ctx.beginPath(); ctx.arc(cx - 43, cy + 4, 8, Math.PI * 0.5, Math.PI * 1.5); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx + 43, cy + 4, 8, Math.PI * 1.5, Math.PI * 0.5); ctx.stroke();
+    // Mắt nhắm thiền định & miệng mỉm cười
+    ctx.beginPath(); ctx.arc(cx - 15, cy - 2, 7, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx + 15, cy - 2, 7, 0.1 * Math.PI, 0.9 * Math.PI); ctx.stroke();
+    ctx.beginPath(); ctx.arc(cx, cy + 14, 10, 0.15 * Math.PI, 0.85 * Math.PI); ctx.stroke();
+    // Áo tràng ngồi kiết già
+    ctx.beginPath();
+    ctx.moveTo(cx - 28, cy + 36);
+    ctx.quadraticCurveTo(cx - 70, cy + 110, cx - 65, cy + 145);
+    ctx.lineTo(cx + 65, cy + 145);
+    ctx.quadraticCurveTo(cx + 70, cy + 110, cx + 28, cy + 36);
+    ctx.stroke();
+    // Nếp áo chéo & hai tay thủ ấn thiền
+    ctx.beginPath(); ctx.moveTo(cx - 22, cy + 40); ctx.lineTo(cx + 25, cy + 95); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + 22, cy + 40); ctx.lineTo(cx - 10, cy + 80); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(cx, cy + 115, 22, 10, 0, 0, Math.PI * 2); ctx.stroke();
+    // Tọa cụ / Đài sen dưới chân
+    ctx.beginPath(); ctx.ellipse(cx, cy + 150, 85, 14, 0, 0, Math.PI * 2); ctx.stroke();
+  }
+
+  function downloadCanvas() {
+    const canvas = document.getElementById("artCanvas");
+    const link = document.createElement("a");
+    link.download = "Hinh_Ve_Minh_Hoa.png";
+    link.href = canvas.toDataURL("image/png");
+    link.click();
+  }
+  }
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
