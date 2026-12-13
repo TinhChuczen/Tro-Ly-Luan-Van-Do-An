@@ -250,86 +250,8 @@ function veKhungHoaRen4Goc() {
   ctx.restore();
 }
 </script>
-  if (!canvas) {
-    alert('Bạn hãy bấm mở "Vẽ khung & Hình" trước rồi mới bấm nút vẽ hoa ren nhé!');
-    return;
-  }
-  const ctx = canvas.getContext('2d');
-  const w = canvas.width;
-  const h = canvas.height;
-  const le = 18; // Khoảng cách lề từ mép giấy vào
+ 
 
-  ctx.save();
-  ctx.strokeStyle = '#333333'; // Màu nét mực đen thanh lịch (có thể đổi thành #b45309 cho màu vàng nâu)
-  ctx.lineWidth = 1.2;
-
-  // 1. Vẽ 2 đường viền khung kép bao quanh tờ A4
-  ctx.strokeRect(le, le, w - le * 2, h - le * 2);
-  ctx.lineWidth = 0.6;
-  ctx.strokeRect(le + 4, le + 4, w - (le + 4) * 2, h - (le + 4) * 2);
-
-  // 2. Hàm vẽ cụm hoa ren ở 1 góc chuẩn (tọa độ 0,0)
-  function veCumHoaRen() {
-    // Vẽ bông hoa chính ở đỉnh góc
-    for (let i = 0; i < 6; i++) {
-      ctx.beginPath();
-      let goc = (i * Math.PI) / 3;
-      ctx.ellipse(22 + Math.cos(goc) * 7, 22 + Math.sin(goc) * 7, 7, 3.5, goc, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-    // Nhụy hoa tròn
-    ctx.beginPath();
-    ctx.arc(22, 22, 3, 0, Math.PI * 2);
-    ctx.stroke();
-
-    // Vẽ dải ren uốn lượn dọc 2 cạnh góc (viền sò)
-    for (let k = 0; k < 5; k++) {
-      let buoc = 36 + k * 14;
-      // Dải ren ngang
-      ctx.beginPath();
-      ctx.arc(buoc, 8, 7, 0, Math.PI, false);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(buoc, 11, 2, 0, Math.PI * 2);
-      ctx.stroke();
-
-      // Dải ren dọc
-      ctx.beginPath();
-      ctx.arc(8, buoc, 7, -Math.PI / 2, Math.PI / 2, false);
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.arc(11, buoc, 2, 0, Math.PI * 2);
-      ctx.stroke();
-    }
-
-    // Đường chỉ uốn lượn nối hoa văn
-    ctx.beginPath();
-    ctx.moveTo(32, 18);
-    ctx.quadraticCurveTo(65, 25, 105, 8);
-    ctx.moveTo(18, 32);
-    ctx.quadraticCurveTo(25, 65, 8, 105);
-    ctx.stroke();
-  }
-
-  // 3. Xoay và vẽ đối xứng ra cả 4 góc của tờ giấy
-  const cacGoc = [
-    { x: le, y: le, xoay: 0 },                      // Góc trên trái
-    { x: w - le, y: le, xoay: Math.PI / 2 },        // Góc trên phải
-    { x: w - le, y: h - le, xoay: Math.PI },        // Góc dưới phải
-    { x: le, y: h - le, xoay: -Math.PI / 2 }        // Góc dưới trái
-  ];
-
-  cacGoc.forEach(g => {
-    ctx.save();
-    ctx.translate(g.x, g.y);
-    ctx.rotate(g.xoay);
-    veCumHoaRen();
-    ctx.restore();
-  });
-
-  ctx.restore();
-}
-</script>
           <button type="button" onclick="downloadCanvas()" style="background:#059669; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">💾 Tải Ảnh (.PNG)</button>
           <button type="button" onclick="clearCanvas()" style="background:#dc2626; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🗑️ Xóa</button>
         </div>
@@ -338,6 +260,9 @@ function veKhungHoaRen4Goc() {
         <canvas id="artCanvas" width="680" height="320" style="cursor:crosshair; touch-action:none; max-width:100%;"></canvas>
       </div>
       <span id="drawHint" style="font-size:0.82rem; color:#6b21a8;">Chế độ hiện tại: ✏️ Bút vẽ tự do (Kéo chuột hoặc chạm tay để vẽ)</span>
+      <div style="font-size: 12.5px; color: #555; background: #fffbeb; border: 1px dashed #f59e0b; padding: 8px 12px; border-radius: 6px; margin-top: 8px; line-height: 1.5; text-align: left;">
+    <strong>💡 Mẹo trang trí luận văn:</strong> Bấm <b>🌸 Khung Hoa Ren</b> để tạo viền hoa 4 góc, có thể kết hợp thêm <b>Vẽ Hoa Sen</b> hoặc <b>Vẽ Chú Tiểu</b>, sau đó bấm <b>Tải Ảnh (.PNG)</b> để lưu về máy và chèn vào làm khung bìa trong Word.
+  </div>
     </div>
 
     <input type="text" id="chapterTitle" class="doc-font" placeholder="Nhập tiêu đề chương (Việt / English / Pāli / 繁體 / 简体)..." oninput="saveCurrentChapter()">
