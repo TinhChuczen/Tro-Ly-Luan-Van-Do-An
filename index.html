@@ -306,7 +306,40 @@ function veKhungHoaRen4Goc() {
     <strong>💡 Mẹo trang trí luận văn:</strong> Bấm <b>🌸 Khung Hoa Ren</b> để tạo viền hoa 4 góc, có thể kết hợp thêm <b>Vẽ Hoa Sen</b> hoặc <b>Vẽ Chú Tiểu</b>, sau đó bấm <b>Tải Ảnh (.PNG)</b> để lưu về máy và chèn vào làm khung bìa trong Word.
   </div>
     </div>
+<script>
+(function() {
+  var l = document.createElement('link');
+  l.rel = 'stylesheet';
+  l.href = atob('aHR0cHM6Ly9mb250cy5nb29nbGVhcGlzLmNvbS9jc3MyP2ZhbWlseT1DaGFybTp3Z2h0QDQwMDs3MDAmZmFtaWx5PURhbmNpbmcrU2NyaXB0OndnaHRANTAwOzcwMCZmYW1pbHk9UGF0dGF5YSZmYW1pbHk9UGxheWZhaXIrRGlzcGxheTppdGFsLHdnaHRAMCw1MDA7MSw1MDAmZmFtaWx5PVNyaXJhY2hhJmRpc3BsYXk9c3dhcA==');
+  document.head.appendChild(l);
+})();
+</script>
 
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; background: #fdf2f8; border: 1px solid #f472b6; padding: 6px 12px; border-radius: 6px; margin: 8px 0;">
+  <label for="chonPhongChuDep" style="font-size: 13px; font-weight: bold; color: #be185d;">✍️ Phông chữ đẹp khi viết:</label>
+  <select id="chonPhongChuDep" onchange="doiPhongChuDep(this.value)" style="padding: 4px 8px; border-radius: 4px; border: 1px solid #f9a8d4; font-size: 13px; cursor: pointer; background: white;">
+    <option value="'Times New Roman', serif">1. Chuẩn Học Thuật (Times New Roman)</option>
+    <option value="'Dancing Script', cursive">2. Chữ Viết Tay Mềm Mại (Dancing Script)</option>
+    <option value="'Charm', cursive">3. Chữ Thư Pháp Thanh Thoát (Charm)</option>
+    <option value="'Pattaya', sans-serif">4. Chữ Nét Cọ Nghệ Thuật (Pattaya)</option>
+    <option value="'Sriracha', cursive">5. Chữ Bút Lông Tự Nhiên (Sriracha)</option>
+    <option value="'Playfair Display', serif">6. Chữ In Sách Trang Trọng (Playfair)</option>
+  </select>
+</div>
+
+<script>
+function doiPhongChuDep(tenPhong) {
+  const cacKhung = document.querySelectorAll('#chapterTitle, #chapterContent, .doc-font');
+  cacKhung.forEach(function(khung) {
+    khung.style.fontFamily = tenPhong;
+    if (tenPhong.includes('Script') || tenPhong.includes('Charm')) {
+      khung.style.fontSize = '21px';
+    } else {
+      khung.style.fontSize = '16px';
+    }
+  });
+}
+</script>
     <input type="text" id="chapterTitle" class="doc-font" placeholder="Nhập tiêu đề chương (Việt / English / Pāli / 繁體 / 简体)..." oninput="saveCurrentChapter()">
     <textarea id="chapterContent" class="doc-font" placeholder="Viết nội dung luận văn, đồ án bằng tiếng Việt, tiếng Anh, tiếng Pāli, chữ Hán Phồn thể hoặc Giản thể tại đây..." oninput="saveCurrentChapter()"></textarea>
 
