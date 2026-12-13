@@ -99,6 +99,48 @@
   <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
     <input type="text" id="ideaLineInput" placeholder="Bấm Mic để đọc ý tưởng hoặc gõ ngắn gọn tại đây..." style="flex: 1; min-width: 220px; padding: 9px 12px; border: 1px solid #86efac; border-radius: 6px; font-size: 14px; background: white;">
     <button type="button" onclick="voiceToIdea()" id="ideaMicBtn" style="background: #0284c7; color: white; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer;">🎙️ Đọc Ý Tưởng</button>
+    <script>
+function voiceToIdea() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    alert("Trình duyệt của bạn chưa hỗ trợ thu âm giọng nói (hãy dùng Chrome hoặc Edge).");
+    return;
+  }
+  const btn = document.getElementById("ideaMicBtn");
+  const input = document.getElementById("ideaLineInput");
+  const langSelect = document.getElementById("voiceLang");
+  const rec = new SpeechRec();
+  rec.lang = langSelect ? langSelect.value : "vi-VN";
+  rec.interimResults = false;
+
+  rec.onstart = function() {
+    if (btn) {
+      btn.innerText = "⏹️ Đang nghe ý tưởng...";
+      btn.style.background = "#dc2626";
+    }
+  };
+
+  rec.onresult = function(e) {
+    const text = e.results[0][0].transcript;
+    if (input) {
+      input.value = (input.value ? input.value + " " : "") + text;
+    }
+  };
+
+  rec.onerror = function() {
+    alert("Không nghe rõ hoặc chưa cấp quyền Micro. Bạn thử lại nhé!");
+  };
+
+  rec.onend = function() {
+    if (btn) {
+      btn.innerText = "🎙️ Đọc Ý Tưởng";
+      btn.style.background = "#0284c7";
+    }
+  };
+
+  rec.start();
+}
+</script>
     <button type="button" onclick="aiExpandIdea()" id="aiWriteBtn" style="background: #7c3aed; color: white; border: none; padding: 9px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">🤖 AI Viết Thành Bài Luận</button>
   </div>
   <div id="aiStatusMsg" style="font-size: 13px; color: #4b5563; margin-top: 6px;"></div>
