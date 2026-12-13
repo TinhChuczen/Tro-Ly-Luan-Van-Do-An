@@ -911,5 +911,44 @@ async function aiExpandIdea() {
 
   </div>
 </div>
+       <!-- Nút mở Hướng dẫn nổi bật ở góc dưới bên phải màn hình -->
+<button onclick="document.getElementById('modal-huong-dan-moi').style.display='flex'" 
+        style="position: fixed; bottom: 18px; right: 18px; z-index: 9999; background: #1d4ed8; color: #ffffff; border: 2px solid #ffffff; border-radius: 50px; padding: 10px 18px; font-size: 15px; font-weight: bold; box-shadow: 0 4px 12px rgba(0,0,0,0.25); cursor: pointer;">
+  📖 Hướng Dẫn & Lấy Mã AI
+</button>
+
+<!-- Cửa sổ nội dung Hướng dẫn chi tiết -->
+<div id="modal-huong-dan-moi" style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 10000; align-items: center; justify-content: center; padding: 15px;">
+  <div style="background: #ffffff; color: #1f2937; max-width: 650px; width: 100%; max-height: 85vh; overflow-y: auto; border-radius: 12px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.3); line-height: 1.6;">
+    <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e5e7eb; padding-bottom: 10px; margin-bottom: 15px;">
+      <h2 style="margin: 0; font-size: 18px; color: #1d4ed8;">📖 Cẩm Nang Sử Dụng Trợ Lý Viết Luận & Đồ Án</h2>
+      <button onclick="document.getElementById('modal-huong-dan-moi').style.display='none'" style="background: #ef4444; color: #fff; border: none; border-radius: 6px; padding: 5px 12px; font-weight: bold; cursor: pointer;">✖ Đóng</button>
+    </div>
+
+    <h3 style="color: #b45309; font-size: 16px;">🔑 1. Cách lấy mã Gemini API Key miễn phí (Để AI tự viết bài)</h3>
+    <ol style="padding-left: 20px;">
+      <li>Mở trang chính thức của Google tại: <a href="https://google.com" target="_blank" style="color: #1d4ed8; font-weight: bold;">https://google.com</a> và đăng nhập bằng <b>Gmail</b>.</li>
+      <li>Bấm nút <b>Get API key</b> ➔ chọn <b>Create API key</b> và bấm sao chép dãy mã hiện ra.</li>
+      <li>Quay lại trang web này, dán mã vào ô ở khung <b>💡 Ý Tưởng Của Bạn</b> rồi bấm <b>💾 Lưu Key</b> (mã chỉ lưu riêng trên máy của bạn).</li>
+    </ol>
+
+    <h3 style="color: #047857; font-size: 16px;">📝 2. Soạn thảo, Đọc giọng nói & Dịch đa ngôn ngữ</h3>
+    <ul style="padding-left: 20px;">
+      <li><b>Tạo khung 5 chương chuẩn:</b> Bấm <b>📑 Tạo Khung 5 Chương Chuẩn</b> để tạo sẵn bố cục luận văn mà không cần mã AI.</li>
+      <li><b>Đọc thành chữ:</b> Chọn ngôn ngữ (Việt, Anh, Trung Giản thể/Phồn thể) và bấm <b>🎙 Bấm Để Nói Thành Chữ</b>.</li>
+      <li><b>Chèn chữ Pāli & Dịch:</b> Bấm trực tiếp các ký tự <i>ā, ī, ū, ṃ, ṅ, ñ, ṭ, ḍ, ṇ, ḷ</i> trên thanh công cụ, hoặc bôi đen đoạn văn và bấm <b>🔄 Dịch & Chèn Xuống Dưới</b>.</li>
+    </ul>
+    <h3 style="color: #6d28d9; font-size: 16px;">🎨 3. Vẽ sơ đồ, Quét trùng lặp & Xuất file</h3>
+    <ul style="padding-left: 20px;">
+      <li><b>Bảng vẽ minh họa:</b> Dùng bút vẽ, thước kẻ, khung vuông hoặc bấm <b>🪷 Vẽ Hoa Sen</b> / <b>🧘 Vẽ Chú Tiểu</b> rồi bấm <b>💾 Tải Ảnh (.PNG)</b>.</li>
+      <li><b>Quét trùng lặp / Đạo văn:</b> Bấm nút <b>🔍 Quét Trùng Lặp / Đạo Văn</b> ở góc trên, dán bài viết và tài liệu gốc vào 2 ô để kiểm tra tỷ lệ % giống nhau.</li>
+      <li><b>Lưu & Xuất file:</b> Bài tự động lưu trên máy; bấm <b>📄 Tải Word (.docx)</b>, <b>📕 Tải PDF</b> hoặc <b>💾 Sao Lưu Dữ Liệu</b> để tải về.</li>
+    </ul>
+
+    <div style="text-align: center; margin-top: 15px;">
+      <button onclick="document.getElementById('modal-huong-dan-moi').style.display='none'" style="background: #16a34a; color: #fff; border: none; border-radius: 8px; padding: 10px 24px; font-weight: bold; cursor: pointer;">✅ Đã Hiểu – Bắt Đầu Làm Việc</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
