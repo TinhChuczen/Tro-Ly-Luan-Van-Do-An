@@ -100,45 +100,69 @@
     <input type="text" id="ideaLineInput" placeholder="Bấm Mic để đọc ý tưởng hoặc gõ ngắn gọn tại đây..." style="flex: 1; min-width: 220px; padding: 9px 12px; border: 1px solid #86efac; border-radius: 6px; font-size: 14px; background: white;">
     <button type="button" onclick="voiceToIdea()" id="ideaMicBtn" style="background: #0284c7; color: white; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer;">🎙️ Đọc Ý Tưởng</button>
     <script>
-function voiceToIdea() {
-  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRec) {
-    alert("Trình duyệt của bạn chưa hỗ trợ thu âm giọng nói (hãy dùng Chrome hoặc Edge).");
-    return;
-  }
-  const btn = document.getElementById("ideaMicBtn");
-  const input = document.getElementById("ideaLineInput");
-  const langSelect = document.getElementById("voiceLang");
-  const rec = new SpeechRec();
-  rec.lang = langSelect ? langSelect.value : "vi-VN";
-  rec.interimResults = false;
+async function voiceToIdea() {
+    const btn = document.getElementById("ideaMicBtn");
+    const input = document.getElementById("ideaLineInput");
+    const langSelect = document.getElementById("voiceLang");
+    const lang = langSelect ? langSelect.value : "vi-VN";
 
-  rec.onstart = function() {
-    if (btn) {
-      btn.innerText = "⏹️ Đang nghe ý tưởng...";
-      btn.style.background = "#dc2626";
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+    // 1. Xử lý cho iPhone (iOS), Safari, Zalo/Facebook hoặc điện thoại đời cũ không hỗ trợ Web Speech API
+    if (!SpeechRec) {
+        input.focus();
+        alert("Thiết bị hoặc trình duyệt này chưa hỗ trợ nút Mic trực tiếp.\n\nMẹo dùng ngay: Con trỏ đã tự động đặt vào ô nhập liệu, bạn hãy bấm vào biểu tượng chiếc Mic nhỏ trên bàn phím điện thoại để nói ra chữ nhé!");
+        return;
     }
-  };
 
-  rec.onresult = function(e) {
-    const text = e.results[0][0].transcript;
-    if (input) {
-      input.value = (input.value ? input.value + " " : "") + text;
+    // 2. Kích hoạt và kiểm tra quyền Micro phần cứng trước (Fix lỗi "Không nghe rõ" trên Laptop/PC)
+    try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            stream.getTracks().forEach(track => track.stop()); // Giải phóng luồng thử để nhường cho bộ nhận diện
+        }
+    } catch (err) {
+        alert("Không thể truy cập Micro!\n\n- Trên máy tính: Bấm vào biểu tượng ổ khóa trên thanh địa chỉ -> Bật cho phép Micro.\n- Trên điện thoại: Hãy mở trang web bằng trình duyệt Google Chrome (không mở qua Zalo/Facebook).");
+        return;
     }
-  };
 
-  rec.onerror = function() {
-    alert("Không nghe rõ hoặc chưa cấp quyền Micro. Bạn thử lại nhé!");
-  };
+    // 3. Khởi chạy nhận diện giọng nói chuẩn đa thiết bị
+    try {
+        const rec = new SpeechRec();
+        rec.lang = lang;
+        rec.interimResults = false;
+        rec.maxAlternatives = 1;
 
-  rec.onend = function() {
-    if (btn) {
-      btn.innerText = "🎙️ Đọc Ý Tưởng";
-      btn.style.background = "#0284c7";
+        const oldText = btn.innerHTML;
+        btn.innerHTML = "🔴 Đang nghe...";
+        btn.style.background = "#dc2626";
+
+        rec.onresult = function(event) {
+            const transcript = event.results[0][0].transcript;
+            input.value = input.value ? (input.value.trim() + " " + transcript) : transcript;
+        };
+
+        rec.onerror = function(event) {
+            if (event.error === "no-speech") {
+                alert("Chưa nghe thấy giọng nói của bạn. Bạn hãy nói to và rõ hơn gần Micro nhé!");
+            } else if (event.error === "not-allowed") {
+                alert("Trình duyệt đang chặn quyền Micro. Vui lòng cấp quyền Micro cho trang web!");
+            } else {
+                input.focus();
+                alert("Trình duyệt gặp gián đoạn thu âm (" + event.error + "). Bạn có thể bấm biểu tượng Mic trên bàn phím để nhập nhanh!");
+            }
+        };
+
+        rec.onend = function() {
+            btn.innerHTML = oldText;
+            btn.style.background = "#0284c7";
+        };
+
+        rec.start();
+    } catch (e) {
+        input.focus();
+      alert("Vui lòng bấm biểu tượng Mic trên bàn phím để nhập giọng nói.");
     }
-  };
-
-  rec.start();
 }
 </script>
     <button type="button" onclick="aiExpandIdea()" id="aiWriteBtn" style="background: #7c3aed; color: white; border: none; padding: 9px 16px; border-radius: 6px; font-weight: bold; cursor: pointer;">🤖 AI Viết Thành Bài Luận</button>
