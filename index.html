@@ -183,6 +183,7 @@ async function voiceToIdea() {
         <option value="zh-TW">🇹🇼 Nói Tiếng Trung (Phồn thể)</option>
         <option value="en-AU">🇦🇺 Tiếng Anh (Úc)</option>
 <option value="ja-JP">🇯🇵 Tiếng Nhật</option>
+        <option value="de-DE">DE Tiếng Đức</option>
       </select>
       <button type="button" id="voiceBtn" class="action" onclick="toggleVoiceDictation()" style="background:#dc2626;">🎙️ Bấm Để Nói Thành Chữ</button>
     <button type="button" class="action" onclick="toggleDrawPad()" style="background:#7c3aed;">🎨 Vẽ Khung & Hình (Sen / Chú Tiểu)</button>
@@ -648,67 +649,105 @@ function doiPhongChuDep(tenPhong) {
     saveCurrentChapter();
   }
   // --- NHẬN DIỆN GIỌNG NÓI THÀNH VĂN BẢN (MIỄN PHÍ, KHÔNG CẦN MÃ) ---
-  let recognition = null;
-  let isRecording = false;
+ let recognition = null;
+let isRecording = false;
 
-  function toggleVoiceDictation() {
-    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SpeechRecognition) {
-      return alert("Trình duyệt trên máy cũ này chưa hỗ trợ nhập giọng nói tự động. Bạn vui lòng dùng trình duyệt Chrome hoặc Edge phiên bản mới nhé!");
-    }
-
+async function toggleVoiceDictation() {
     const btn = document.getElementById("voiceBtn");
+    const ta = document.getElementById("chapterContent");
+    const langSelect = document.getElementById("voiceLang");
+
+    // Nếu đang ghi âm thì bấm lần nữa để dừng
     if (isRecording && recognition) {
-      isRecording = false;
-      recognition.stop();
-      btn.innerText = "🎙️ Bấm Để Nói Thành Chữ";
-      btn.style.background = "#dc2626";
-      return;
+        isRecording = false;
+        try { recognition.stop(); } catch (e) {}
+        if (btn) {
+            btn.innerHTML = "🎙️ Bấm Để Nói Thành Chữ";
+            btn.style.background = "#dc2626";
+        }
+        return;
     }
 
-    recognition = new SpeechRecognition();
-    recognition.lang = document.getElementById("voiceLang").value;
-    recognition.continuous = true;
-    recognition.interimResults = false;
+    const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
-    recognition.onstart = () => {
-      isRecording = true;
-      btn.innerText = "⏹️ Đang Nghe... (Bấm để dừng)";
-      btn.style.background = "#059669";
-    };
+    // 1. Hỗ trợ cho iPhone (iOS), Safari, Zalo/Facebook hoặc điện thoại đời cũ
+    if (!SpeechRec) {
+        if (ta) ta.focus();
+        alert("Thiết bị hoặc trình duyệt này chưa hỗ trợ nút Mic trực tiếp.\n\nMẹo dùng ngay: Con trỏ đã tự động đặt vào trang văn bản, bạn hãy bấm vào biểu tượng chiếc Mic nhỏ trên bàn phím điện thoại để đọc bài luận trực tiếp nhé!");
+        return;
+    }
 
-    recognition.onresult = (event) => {
-      let spokenText = "";
-      for (let i = event.resultIndex; i < event.results.length; i++) {
-        if (event.results[i].isFinal) {
-          spokenText += event.results[i][0].transcript + " ";
+    // 2. Kích hoạt Micro phần cứng trước (Sửa triệt để lỗi "Không nghe rõ" trên Laptop/PC)
+    try {
+        if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            stream.getTracks().forEach(track => track.stop());
         }
-      }
-      if (spokenText) {
-        const ta = document.getElementById("chapterContent");
-        ta.value += (ta.value && !ta.value.endsWith(" ") && !ta.value.endsWith("\n") ? " " : "") + spokenText;
-        saveCurrentChapter();
-      }
-    };
+    } catch (err) {
+        alert("Không thể truy cập Micro!\n\n- Trên máy tính: Bấm vào biểu tượng ổ khóa trên thanh địa chỉ -> Chọn Cho phép (Allow) Micro.\n- Trên điện thoại: Hãy mở trang web bằng trình duyệt Google Chrome (không mở qua Zalo/Facebook).");
+        return;
+    }
 
-    recognition.onerror = (e) => {
-      isRecording = false;
-      btn.innerText = "🎙️ Bấm Để Nói Thành Chữ";
-      btn.style.background = "#dc2626";
-      if (e.error === "not-allowed") alert("Bạn hãy bấm 'Cho phép' (Allow) quyền sử dụng Micro ở góc trên trình duyệt nhé!");
-    };
+    // 3. Khởi chạy nhận diện giọng nói liên tục & tự động lưu bài
+    try {
+        recognition = new SpeechRec();
+        recognition.lang = langSelect ? langSelect.value : "vi-VN";
+        recognition.continuous = true;
+        recognition.interimResults = false;
 
-    recognition.onend = () => {
-      if (isRecording) {
-        try { recognition.start(); } catch (err) {}
-      } else {
-        btn.innerText = "🎙️ Bấm Để Nói Thành Chữ";
-        btn.style.background = "#dc2626";
-      }
-    };
+        isRecording = true;
+        if (btn) {
+            btn.innerHTML = "⏹️ Đang Nghe... (Bấm để dừng)";
+            btn.style.background = "#15803d";
+        }
 
-    recognition.start();
-  }
+        recognition.onresult = function(event) {
+            let finalTranscript = "";
+            for (let i = event.resultIndex; i < event.results.length; ++i) {
+                if (event.results[i].isFinal) {
+                    finalTranscript += event.results[i][0].transcript + " ";
+                }
+            }
+            if (finalTranscript && ta) {
+                const needsSpace = ta.value && !ta.value.endsWith(" ") && !ta.value.endsWith("\n");
+                ta.value += (needsSpace ? " " : "") + finalTranscript.trim();
+                if (typeof saveCurrentChapter === "function") {
+                    saveCurrentChapter();
+                }
+              }
+        };
+
+        recognition.onerror = function(e) {
+            if (e.error === "no-speech") return; // Bỏ qua khoảng lặng tự nhiên khi người dùng ngắt nghỉ
+            isRecording = false;
+            if (btn) {
+                btn.innerHTML = "🎙️ Bấm Để Nói Thành Chữ";
+                btn.style.background = "#dc2626";
+            }
+            if (e.error === "not-allowed") {
+                alert("Bạn hãy bấm 'Cho phép' (Allow) quyền sử dụng Micro ở góc trên trình duyệt nhé!");
+            } else {
+                if (ta) ta.focus();
+                alert("Trình duyệt tạm ngắt thu âm (" + e.error + "). Bạn có thể bấm lại nút đỏ hoặc dùng Mic trên bàn phím!");
+            }
+        };
+
+        recognition.onend = function() {
+            if (isRecording) {
+                try { recognition.start(); } catch (err) {}
+            } else if (btn) {
+                btn.innerHTML = "🎙️ Bấm Để Nói Thành Chữ";
+                btn.style.background = "#dc2626";
+            }
+        };
+
+        recognition.start();
+    } catch (err) {
+        isRecording = false;
+        if (ta) ta.focus();
+        alert("Vui lòng bấm biểu tượng Mic trên bàn phím điện thoại để nhập giọng nói.");
+    }
+}
  // --- DỊCH ĐA NGÔN NGỮ MIỄN PHÍ & CHUYỂN THUẬT NGỮ PĀLI ---
   const paliGlossary = {
     "phật": "Buddha (佛)", "giáo pháp": "Dhamma (法)", "tăng đoàn": "Saṅgha (僧伽)",
