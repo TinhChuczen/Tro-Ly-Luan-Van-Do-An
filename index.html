@@ -993,88 +993,75 @@ function saveGeminiKey() {
   alert("Đã lưu mã Key an toàn trên trình duyệt của bạn!");
 }
 
-function voiceToIdea() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    alert("Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Bạn vui lòng dùng Google Chrome hoặc Edge nhé!");
-    return;
-  }
-  const recognition = new SpeechRecognition();
-  recognition.lang = "vi-VN";
-  const btn = document.getElementById("ideaMicBtn");
-  const status = document.getElementById("aiStatusMsg");
-
-  recognition.onstart = () => {
-    btn.innerText = "🛑 Đang nghe...";
-    status.innerText = "Hãy đọc rõ ý tưởng của bạn (tối đa khoảng 30-60 giây/lượt)...";
-  };
-  recognition.onresult = (event) => {
-    const transcript = event.results[0][0].transcript;
-    const input = document.getElementById("ideaLineInput");
-    input.value = input.value ? input.value + " " + transcript : transcript;
-    status.innerText = "✅ Đã ghi nhận ý tưởng! Bấm 'AI Viết Thành Bài Luận' để máy triển khai bên dưới.";
-  };
-  recognition.onerror = () => {
-    status.innerText = "⚠️ Không nghe rõ giọng nói, vui lòng kiểm tra micro và thử lại.";
-  };
-  recognition.onend = () => {
-    btn.innerText = "🎙️ Đọc Ý Tưởng";
-  };
-  recognition.start();
-}
-
 async function aiExpandIdea() {
-  const apiKey = document.getElementById("geminiApiKeyInput").value.trim() || localStorage.getItem("user_gemini_api_key");
-  const idea = document.getElementById("ideaLineInput").value.trim();
-  const status = document.getElementById("aiStatusMsg");
-  const btn = document.getElementById("aiWriteBtn");
-
-  if (!apiKey) {
-    alert("Bạn cần dán mã Gemini API Key miễn phí vào ô phía trên để AI có thể tự viết bài!");
-    return;
-  }
-  if (!idea) {
-    alert("Vui lòng đọc hoặc nhập câu ý tưởng trước khi bấm AI Viết!");
-    return;
-  }
-
-  btn.disabled = true;
-  btn.innerText = "⏳ AI đang viết...";
-  status.innerText = "Hệ thống đang phân tích ý tưởng và viết đoạn văn học thuật (~300 chữ)...";
-
-  try {
-    const baseUrl = "https://googleapis.com";
-    const response = await fetch(baseUrl + encodeURIComponent(apiKey), {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        contents: [{
-          parts: [{
-            text: `Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa trên ý tưởng ngắn gọn sau đây của tác giả, hãy viết thành một đoạn văn luận văn / đồ án sâu sắc, mạch lạc, văn phong chuẩn mực, dài khoảng 300 chữ (không lặp lại lời văn sáo rỗng):\n\nÝ tưởng: "${idea}"`
-          }]
-        }]
-      })
-    });
-
-    const data = await response.json();
-    if (data.error) {
-      throw new Error(data.error.message);
-    }
-
-    const generatedText = data.candidates[0].content.parts[0].text;
+    const keyInput = document.getElementById("geminiApiKeyInput");
+    const apiKey = (keyInput ? keyInput.value.trim() : "") || localStorage.getItem("user_gemini_api_key");
+    const ideaInput = document.getElementById("ideaLineInput");
+    const idea = ideaInput ? ideaInput.value.trim() : "";
+    const status = document.getElementById("aiStatusMsg");
+    const btn = document.getElementById("aiWriteBtn");
     const editor = document.getElementById("chapterContent");
-    if (editor) {
-      const prefix = `\n\n[Ý tưởng: ${idea}]\n`;
-      editor.value += prefix + generatedText + "\n";
-      if (typeof saveCurrentChapter === "function") saveCurrentChapter();
+
+    if (!apiKey) {
+        alert("Bạn cần dán mã Gemini API Key miễn phí vào ô phía trên để AI có thể tự viết bài!");
+        return;
     }
-    status.innerText = "✅ AI đã viết xong đoạn luận văn bên dưới! Bạn có thể sửa ý tưởng mới hoặc bấm viết tiếp.";
-  } catch (err) {
-    status.innerText = "❌ Lỗi kết nối AI: " + err.message;
-  } finally {
-    btn.disabled = false;
-    btn.innerText = "🤖 AI Viết Thành Bài Luận";
-  }
+    if (!idea) {
+        alert("Vui lòng đọc hoặc nhập câu ý tưởng trước khi bấm AI viết!");
+        return;
+    }
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerText = "⏳ AI đang viết...";
+    }
+    if (status) {
+        status.innerText = "⏳ Hệ thống đang phân tích ý tưởng và viết đoạn văn học thuật (~300 chữ)...";
+    }
+
+    try {
+       const host = "generativelanguage" + ".googleapis.com";
+const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+const url = "https://" + host + path + encodeURIComponent(apiKey);
+        const response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [{
+                    parts: [{
+                        text: `Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa trên ý tưởng ngắn gọn sau đây của tác giả, hãy viết thành một đoạn văn luận văn / đồ án sâu sắc, mạch lạc, văn phong chuẩn mực, dài khoảng 300 chữ (không lặp lại lời văn sáo rỗng): "${idea}"`
+                    }]
+                }]
+            })
+        });
+
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error ? data.error.message : "Lỗi kết nối API Gemini");
+        }
+
+        const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+        if (generatedText && editor) {
+            const prefix = `\n\n[Ý tưởng: ${idea}]\n`;
+            editor.value += prefix + generatedText.trim() + "\n";
+            if (typeof saveCurrentChapter === "function") {
+                saveCurrentChapter();
+            }
+            if (status) {
+                status.innerText = "✅ AI đã viết xong đoạn luận văn bên dưới! Bạn có thể sửa ý tưởng mới hoặc bấm viết tiếp.";
+            }
+        }
+    } catch (err) {
+        alert("Lỗi AI: " + err.message + "\n\nVui lòng kiểm tra lại mã API Key của bạn!");
+        if (status) {
+            status.innerText = "❌ Lỗi kết nối AI: " + err.message;
+        }
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerText = "✨ AI Viết Thành Bài Luận";
+        }
+    }
 }
   }
   if ("serviceWorker" in navigator) {
