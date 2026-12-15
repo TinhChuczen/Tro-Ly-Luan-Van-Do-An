@@ -101,7 +101,7 @@
     <button type="button" onclick="voiceToIdea()" id="ideaMicBtn" style="background: #0284c7; color: white; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer;">🎙️ Đọc Ý Tưởng</button>
     <script>
 async function voiceToIdea() {
-    const btn = document.getElementById("voiceBtn");
+   const btn = document.getElementById("ideaMicBtn"); 
   const input = document.getElementById("ideaLineInput");
   const langSelect = document.getElementById("voiceLang");
   const lang = langSelect ? langSelect.value : "vi-VN";
@@ -1488,7 +1488,50 @@ const host = "api.mymemory" + ".translated.net";
       }
     }
   }
+// 1. Hàm mở/đóng Khung Vẽ
+function toggleDrawPad() {
+  const box = document.getElementById('drawPadBox');
+  if (!box) return;
+  box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'flex' : 'none';
+}
 
+// 2. Hàm bật/tắt Nút Chiếc Loa (Nói thành chữ)
+let recognition;
+let isRecording = false;
+function toggleVoiceDictation() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition) {
+    alert('Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Hãy dùng Google Chrome hoặc Edge.');
+    return;
+  }
+  const btn = document.getElementById('voiceBtn');
+  if (!recognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = true;
+    recognition.interimResults = false;
+    recognition.onresult = (event) => {
+      const transcript = event.results[event.results.length - 1][0].transcript;
+      const editor = document.getElementById('editor') || document.querySelector('[contenteditable="true"]') || document.querySelector('textarea');
+      if (editor) {
+        if (editor.tagName === 'TEXTAREA' || editor.tagName === 'INPUT') editor.value += transcript + ' ';
+        else editor.innerHTML += transcript + ' ';
+      }
+    };
+    recognition.onend = () => {
+      isRecording = false;
+      if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
+    };
+  }
+  if (isRecording) {
+    recognition.stop();
+  } else {
+    const langSelect = document.getElementById('voiceLang');
+    recognition.lang = langSelect ? langSelect.value : 'vi-VN';
+    recognition.start();
+    isRecording = true;
+    if (btn) btn.innerText = '⏹️ Đang Nghe... (Bấm Để Dừng)';
+  }
+}
   window.addEventListener('DOMContentLoaded', () => {
     const buttons = Array.from(document.querySelectorAll('button'));
     const transBtn = buttons.find(b => b.innerText.includes('Dịch & Chèn Xuống Dưới'));
