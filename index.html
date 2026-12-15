@@ -1365,6 +1365,89 @@ text: 'Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa t
       }
     }
   }
+         // 4. Dịch nhanh đoạn đang chọn hoặc toàn bộ khung soạn thảo
+  async function translateSelectedOrAll() {
+    const selects = document.querySelectorAll('select');
+    let srcLang = 'vi';
+    let targetLang = 'en';
+
+    const langSelects = Array.from(selects).filter(s => s.innerHTML.includes('value="en"') || s.innerHTML.includes('value="de"'));
+    if (langSelects.length >= 2) {
+      srcLang = langSelects[0].value;
+      targetLang = langSelects[1].value;
+    }
+
+    const editor = document.getElementById('editor') || document.querySelector('textarea');
+    if (!editor) {
+      alert('Không tìm thấy khung soạn thảo!');
+      return;
+    }
+
+    const start = editor.selectionStart;
+    const end = editor.selectionEnd;
+    const selectedText = editor.value.substring(start, end).trim();
+    const textToTranslate = selectedText || editor.value.trim();
+
+    if (!textToTranslate) {
+      alert('Vui lòng nhập nội dung vào khung soạn thảo trước khi bấm dịch!');
+      return;
+    }
+
+    if (srcLang === targetLang) {
+      alert('Ngôn ngữ nguồn và ngôn ngữ đích đang giống nhau. Vui lòng chọn 2 thứ tiếng khác nhau!');
+      return;
+    }
+
+    const btn = event && event.currentTarget ? event.currentTarget : null;
+    const originalText = btn ? btn.innerText : '🌐 Dịch & Chèn Xuống Dưới';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = '⏳ Đang dịch...';
+    }
+
+    try {
+      const chunks = textToTranslate.match(/.{1,450}(\s|$|\n)/g) || [textToTranslate];
+      let translatedParts = [];
+
+      for (const chunk of chunks) {
+        const cleanChunk = chunk.trim();
+        if (!cleanChunk) continue;
+const host = "api.mymemory" + ".translated.net";
+        const url = "https://" + host + "/get?q=" + encodeURIComponent(cleanChunk) + "&langpair=" + encodeURIComponent(srcLang + "|" + targetLang);
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data && data.responseData && data.responseData.translatedText) {
+          translatedParts.push(data.responseData.translatedText);
+        }
+      }
+
+      const finalTranslation = translatedParts.join(' ');
+      if (finalTranslation) {
+        editor.value += '\n\n--- BẢN DỊCH (' + targetLang.toUpperCase() + ') ---\n' + finalTranslation + '\n';
+        if (typeof saveCurrentChapter === 'function') {
+          saveCurrentChapter();
+        }
+        alert('✅ Đã dịch xong và chèn xuống bên dưới!');
+      } else {
+        alert('Không thể dịch đoạn văn này, vui lòng thử lại sau!');
+      }
+    } catch (err) {
+      alert('Lỗi dịch thuật: ' + err.message);
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = originalText;
+      }
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const buttons = Array.from(document.querySelectorAll('button'));
+    const transBtn = buttons.find(b => b.innerText.includes('Dịch & Chèn Xuống Dưới'));
+    if (transBtn) {
+      transBtn.onclick = translateSelectedOrAll;
+    }
+  });
 </script>
 </body>
 </html>
