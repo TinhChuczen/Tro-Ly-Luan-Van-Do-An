@@ -1227,6 +1227,142 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
     </div>
   </form>
 </div>
+       <script>
+  // 1. Lưu và tải Gemini API Key
+  function saveGeminiKey() {
+    const input = document.getElementById('geminiApiKeyInput') || document.querySelector('input[placeholder*="Gemini API Key"]');
+    if (!input) {
+      alert('Không tìm thấy ô nhập mã API Key!');
+      return;
+    }
+    const key = input.value.trim();
+    if (!key) {
+      alert('Vui lòng dán mã Gemini API Key của bạn vào ô trước khi bấm Lưu!');
+      return;
+    }
+    localStorage.setItem('gemini_api_key', key);
+    alert('✅ Đã lưu mã Gemini API Key thành công trên trình duyệt này!');
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const savedKey = localStorage.getItem('gemini_api_key');
+    const input = document.getElementById('geminiApiKeyInput') || document.querySelector('input[placeholder*="Gemini API Key"]');
+    if (savedKey && input) {
+      input.value = savedKey;
+    }
+  });
+
+  // 2. Nhập liệu bằng giọng nói (Mic)
+  let recognition = null;
+  let isListening = false;
+
+  function toggleVoiceDictation() {
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SpeechRecognition) {
+      alert('Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Vui lòng dùng Google Chrome hoặc Microsoft Edge!');
+      return;
+    }
+
+    const ideaBox = document.getElementById('aiIdeaInput') || document.querySelector('textarea[placeholder*="ý tưởng"]');
+    const btn = event && event.currentTarget ? event.currentTarget : null;
+
+    if (isListening && recognition) {
+      recognition.stop();
+      return;
+    }
+
+    recognition = new SpeechRecognition();
+    recognition.lang = 'vi-VN';
+    recognition.interimResults = false;
+    recognition.continuous = false;
+
+    recognition.onstart = () => {
+      isListening = true;
+      if (btn) btn.innerText = '🔴 Đang nghe...';
+    };
+
+    recognition.onresult = (e) => {
+      const transcript = e.results[0][0].transcript;
+      if (ideaBox) {
+        ideaBox.value = (ideaBox.value ? ideaBox.value + ' ' : '') + transcript;
+      }
+    };
+
+    recognition.onerror = (e) => {
+      alert('Lỗi micro: ' + e.error + '. Hãy kiểm tra quyền truy cập Micro trên trình duyệt.');
+    };
+
+    recognition.onend = () => {
+      isListening = false;
+      if (btn) btn.innerText = '🎙️ Đọc Ý Tưởng';
+    };
+
+    recognition.start();
+  }
+
+  // 3. AI Viết Thành Bài Luận
+  async function aiExpandIdea() {
+    const keyInput = document.getElementById('geminiApiKeyInput') || document.querySelector('input[placeholder*="Gemini API Key"]');
+    const apiKey = (keyInput ? keyInput.value.trim() : '') || localStorage.getItem('gemini_api_key') || '';
+    const ideaBox = document.getElementById('aiIdeaInput') || document.querySelector('textarea[placeholder*="ý tưởng"]');
+    const idea = ideaBox ? ideaBox.value.trim() : '';
+    const editor = document.getElementById('editor') || document.querySelector('textarea');
+    const btn = event && event.currentTarget ? event.currentTarget : null;
+
+    if (!apiKey) {
+      alert('Bạn cần dán mã Gemini API Key miễn phí vào ô phía trên để AI có thể tự viết bài!');
+      return;
+    }
+    if (!idea) {
+      alert('Vui lòng đọc hoặc nhập câu ý tưởng trước khi bấm AI viết!');
+      return;
+    }
+
+    const originalText = btn ? btn.innerText : '✨ AI Viết Thành Bài Luận';
+    if (btn) {
+      btn.disabled = true;
+      btn.innerText = '⏳ AI đang viết...';
+    }
+
+    try {
+     const host = "generativelanguage" + ".googleapis.com";
+      const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+      const url = "https://" + host + path + encodeURIComponent(apiKey);
+      const response = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{
+            parts: [{
+              text: 'Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa trên ý tưởng ngắn gọn sau đây của tác giả, hãy viết thành một đoạn văn luận văn / đồ án sâu sắc, mạch lạc, văn phong chuẩn mực, dài khoảng 300 chữ (không lặp lại lời dẫn): ' + idea
+            }]
+          }]
+        })
+      });
+
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(data.error ? data.error.message : 'Lỗi kết nối API Gemini');
+      }
+
+      const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+      if (generatedText && editor) {
+        editor.value += (editor.value ? '\n\n' : '') + generatedText.trim() + '\n';
+        if (typeof saveCurrentChapter === 'function') {
+          saveCurrentChapter();
+        }
+        alert('✅ AI đã viết xong và chèn vào khung soạn thảo bên dưới!');
+      }
+    } catch (err) {
+      alert('Lỗi AI: ' + err.message + '\n(Vui lòng kiểm tra lại mã API Key của bạn!)');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.innerText = originalText;
+      }
+    }
+  }
+</script>
 </body>
 </html>
        
