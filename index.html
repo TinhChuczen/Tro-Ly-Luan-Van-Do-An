@@ -1495,9 +1495,17 @@ function toggleDrawPad() {
   box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'flex' : 'none';
 }
 
-// 2. Hàm bật/tắt Nút Chiếc Loa (Nói thành chữ)
+// 2. Hàm bật/tắt Nút Chiếc Loa (Ghi thẳng vào khung luận văn chapterContent hoặc ô đang chọn)
 let recognition;
 let isRecording = false;
+let activeTargetInput = null;
+
+document.addEventListener('focusin', (e) => {
+  if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) {
+    activeTargetInput = e.target;
+  }
+});
+
 function toggleVoiceDictation() {
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!SpeechRecognition) {
@@ -1509,19 +1517,30 @@ function toggleVoiceDictation() {
     recognition = new SpeechRecognition();
     recognition.continuous = true;
     recognition.interimResults = false;
+
     recognition.onresult = (event) => {
       const transcript = event.results[event.results.length - 1][0].transcript;
-      const editor = document.getElementById('editor') || document.querySelector('[contenteditable="true"]') || document.querySelector('textarea');
-      if (editor) {
-        if (editor.tagName === 'TEXTAREA' || editor.tagName === 'INPUT') editor.value += transcript + ' ';
-        else editor.innerHTML += transcript + ' ';
+      const target = activeTargetInput || document.getElementById('chapterContent');
+
+      if (target) {
+        const prefix = (target.value.endsWith(' ') || target.value === '' || target.value.endsWith('\n')) ? '' : ' ';
+        target.value += prefix + transcript;
+        target.dispatchEvent(new Event('input'));
       }
     };
+
+    recognition.onerror = (event) => {
+      alert('Lỗi Micro trình duyệt: ' + event.error);
+      isRecording = false;
+      if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
+    };
+
     recognition.onend = () => {
       isRecording = false;
       if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
     };
   }
+
   if (isRecording) {
     recognition.stop();
   } else {
