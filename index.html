@@ -1304,7 +1304,7 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
   async function aiExpandIdea() {
     const keyInput = document.getElementById('geminiApiKeyInput') || document.querySelector('input[placeholder*="Gemini API Key"]');
     const apiKey = (keyInput ? keyInput.value.trim() : '') || localStorage.getItem('gemini_api_key') || '';
-    const ideaBox = document.getElementById('aiIdeaInput') || document.querySelector('textarea[placeholder*="ý tưởng"]');
+   const ideaBox = document.getElementById('aiIdeaInput') || document.querySelector('input[placeholder*="ý tưởng"], textarea[placeholder*="ý tưởng"]');
     const idea = ideaBox ? ideaBox.value.trim() : '';
     const editor = document.getElementById('editor') || document.querySelector('textarea');
     const btn = event && event.currentTarget ? event.currentTarget : null;
