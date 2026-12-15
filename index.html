@@ -981,6 +981,7 @@ window.addEventListener("DOMContentLoaded", () => {
   if (savedKey && document.getElementById("geminiApiKeyInput")) {
     document.getElementById("geminiApiKeyInput").value = savedKey;
   }
+ } 
 });
     </script>
 <script>
@@ -1065,7 +1066,7 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
         }
     }
 }
-  }
+  
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }
