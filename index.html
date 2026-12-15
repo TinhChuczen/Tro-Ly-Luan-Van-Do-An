@@ -183,7 +183,7 @@ async function voiceToIdea() {
     <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:8px; padding:10px; display:flex; flex-direction:column; gap:8px;">
       <strong style="color:#1e3a8a; font-size:0.9rem;">⚡ Khởi Tạo Nhanh Dàn Khung Luận Văn / Đồ Án Chuẩn (Dùng ngay không cần mã)</strong>
       <div style="display:flex; gap:6px; flex-wrap:wrap;">
-        <input type="text" id="topicInput" placeholder="Nhập tên đề tài nghiên cứu của bạn vào đây..." style="flex:1; min-width:220px; padding:7px 10px; font-size:0.92rem; font-weight:normal; border:1px solid #93c5fd; border-radius:6px;">
+       <input type="text" id="topicInput2" placeholder="Nhập tên đề tài nghiên cứu của bạn vào đây..." style="flex:1; min-width:220px; padding:7px 10px; font-size:0.92rem; font-weight:normal; border:1px solid #93c5fd; border-radius:6px;">
         <button type="button" class="action" onclick="generateAcademicTemplate()" style="background:#1d4ed8; font-size:0.85rem;">📑 Tạo Khung 5 Chương Chuẩn</button>
         <button type="button" class="action success" onclick="insertAcademicConnectors()" style="font-size:0.85rem;">✍️ Chèn Mẫu Câu Học Thuật</button>
       </div>
@@ -1085,7 +1085,7 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
         <li><strong>Để vẽ sơ đồ / đồ án minh họa:</strong> Kéo xuống khu vực <b>"🎨 Bảng Vẽ Khung & Minh Họa"</b> (hoặc bấm chuyển sang tab Vẽ). Chọn <i>Bút vẽ</i>, <i>Thước kẻ</i>, <i>Đóng khung</i> rồi vẽ trực tiếp lên khung trắng, hoặc bấm <b>"🪷 Vẽ Hoa Sen"</b> / <b>"🧘 Vẽ Chú Tiểu"</b> để máy tự vẽ.</li>
         <li><strong>Để lưu bài ra máy tính / điện thoại:</strong> Bấm nút <b>"💾 Xuất File Word (.doc)"</b> để tải toàn bộ văn bản, hoặc bấm <b>"💾 Tải Hình Vẽ (.PNG)"</b> ngay dưới khung vẽ để lưu ảnh chèn vào đồ án.</li>
      <li><strong>Để kiểm tra trùng lặp / đạo văn:</strong> Bấm vào nút <b>"🔍 Quét Trùng Lặp / Đạo Văn"</b> ở góc trên cùng bên phải màn hình, dán đoạn tài liệu tham khảo gốc vào ô đối chiếu rồi bấm kiểm tra; máy sẽ báo tỷ lệ % trùng lặp và tô đỏ các câu giống nhau để bạn sửa lại.</li>
-     <li><strong>Cách lấy mã Gemini API Key miễn phí để AI tự viết bài:</strong> Người dùng truy cập trang chính thức của Google tại <b> https://aistudio.google.com<b>, đăng nhập bằng tài khoản Gmail cá nhân -> bấm nút <b>"Get API key"</b> (Lấy mã khóa API) -> bấm <b>"Create API key"</b> rồi sao chép dãy mã đó dán vào ô <i>"Dán mã Gemini API Key miễn phí..."</i> trên trang web này và bấm <b>"💾 Lưu Key"</b>. Mã này hoàn toàn miễn phí và chỉ lưu riêng trên máy của người dùng.</li>
+     <li><strong>Cách lấy mã Gemini API Key miễn phí để AI tự viết bài:</strong> Người dùng truy cập trang chính thức của Google tại <b> https://aistudio.google.com</b>, đăng nhập bằng tài khoản Gmail cá nhân -> bấm nút <b>"Get API key"</b> (Lấy mã khóa API) -> bấm <b>"Create API key"</b> rồi sao chép dãy mã đó dán vào ô <i>"Dán mã Gemini API Key miễn phí..."</i> trên trang web này và bấm <b>"💾 Lưu Key"</b>. Mã này hoàn toàn miễn phí và chỉ lưu riêng trên máy của người dùng.</li>
       </ul>
     </div>
 
@@ -1189,28 +1189,8 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
     <textarea name="Noi_Dung_Gop_Y" required rows="3" placeholder="Nhập câu hỏi cần hỗ trợ hoặc lời góp ý của bạn tại đây..." style="width: 100%; padding: 10px; border: 1px solid #93c5fd; border-radius: 6px; font-size: 14px; box-sizing: border-box; resize: vertical; margin-bottom: 10px;"></textarea>
     
     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <input type="text" name="Lien_He_Nguoi_Gui" placeholder="<!--
-        KHUNG NHẬP GÓP Ý & HỖ TRỢ TRỰC TIẾP TRÊN MÀN HÌNH -->
-<div style="margin: 25px auto 15px auto; padding: 18px; max-width: 750px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; font-family: sans-serif;">
-  <h3 style="margin: 0 0 6px 0; color: #0369a1; font-size: 16px; text-align: center;">💬 Góc Hỗ Trợ & Góp Ý Trực Tiếp</h3>
-  <p style="margin: 0 0 12px 0; color: #334155; font-size: 13.5px; text-align: center; line-height: 1.5;">
-    Bạn cần hướng dẫn thêm hoặc có ý tưởng giúp trang web hoàn thiện hơn? Hãy viết lời nhắn ngay bên dưới để gửi trực tiếp cho quản trị viên nhé!
-  </p>
+          <input type="text" name="Lien_He_Nguoi_Gui" placeholder="Tên hoặc Zalo/Gmail của bạn (không bắt buộc)" style="flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #93c5fd; border-radius: 6px; font-size: 13.5px;">
 
-  <form action="https://formsubmit.co" method="POST" target="_blank" onsubmit="setTimeout(() => { this.reset(); alert('Cảm ơn bạn đã gửi góp ý! Lời nhắn của bạn đã được chuyển đi.'); }, 300);">
-    <input type="hidden" name="_subject" value="Góp ý mới từ trang Trợ Lý Luận Văn">
-    <input type="hidden" name="_captcha" value="false">
-    
-    <textarea name="Noi_Dung_Gop_Y" required rows="3" placeholder="Nhập câu hỏi cần hỗ trợ hoặc lời góp ý của bạn tại đây..." style="width: 100%; padding: 10px; border: 1px solid #93c5fd; border-radius: 6px; font-size: 14px; box-sizing: border-box; resize: vertical; margin-bottom: 10px;"></textarea>
-    
-    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-      <input type="text" name="Lien_He_Nguoi_Gui" placeholder="Tên hoặc Zalo/Gmail của bạn (không bắt buộc)" style="flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #93c5fd; border-radius: 6px; font-size: 13.5px;">
-      <button type="submit" style="padding: 9px 20px; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer;">
-        📨 Gửi Góp Ý Ngay
-      </button>
-    </div>
-  </form>
-</div>" style="flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #93c5fd; border-radius: 6px; font-size: 13.5px;">
       <button type="submit" style="padding: 9px 20px; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer;">
         📨 Gửi Góp Ý Ngay
       </button>
@@ -1489,70 +1469,6 @@ const host = "api.mymemory" + ".translated.net";
     }
   }
          </script>
-<script>
-// 1. Hàm mở/đóng Khung Vẽ
-function toggleDrawPad() {
-  const box = document.getElementById('drawPadBox');
-  if (!box) return;
-  box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'flex' : 'none';
-}
-
-// 2. Hàm bật/tắt Nút Chiếc Loa (Ghi thẳng vào khung luận văn chapterContent hoặc ô đang chọn)
-let recognition;
-let isRecording = false;
-let activeTargetInput = null;
-
-document.addEventListener('focusin', (e) => {
-  if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) {
-    activeTargetInput = e.target;
-  }
-});
-
-function toggleVoiceDictation() {
-  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    alert('Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Hãy dùng Google Chrome hoặc Edge.');
-    return;
-  }
-  const btn = document.getElementById('voiceBtn');
-  if (!recognition) {
-    recognition = new SpeechRecognition();
-    recognition.continuous = true;
-    recognition.interimResults = false;
-
-    recognition.onresult = (event) => {
-      const transcript = event.results[event.results.length - 1][0].transcript;
-      const target = activeTargetInput || document.getElementById('chapterContent');
-
-      if (target) {
-        const prefix = (target.value.endsWith(' ') || target.value === '' || target.value.endsWith('\n')) ? '' : ' ';
-        target.value += prefix + transcript;
-        target.dispatchEvent(new Event('input'));
-      }
-    };
-
-    recognition.onerror = (event) => {
-      alert('Lỗi Micro trình duyệt: ' + event.error);
-      isRecording = false;
-      if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
-    };
-
-    recognition.onend = () => {
-      isRecording = false;
-      if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
-    };
-  }
-
-  if (isRecording) {
-    recognition.stop();
-  } else {
-    const langSelect = document.getElementById('voiceLang');
-    recognition.lang = langSelect ? langSelect.value : 'vi-VN';
-    recognition.start();
-    isRecording = true;
-    if (btn) btn.innerText = '⏹️ Đang Nghe... (Bấm Để Dừng)';
-  }
-}
   window.addEventListener('DOMContentLoaded', () => {
     const buttons = Array.from(document.querySelectorAll('button'));
     const transBtn = buttons.find(b => b.innerText.includes('Dịch & Chèn Xuống Dưới'));
@@ -1560,7 +1476,28 @@ function toggleVoiceDictation() {
       transBtn.onclick = translateSelectedOrAll;
     }
   });
+
+  // Đồng bộ dữ liệu qua lại giữa 2 ô nhập tên đề tài
+  const input1 = document.getElementById('topicInput');
+  const input2 = document.getElementById('topicInput2');
+
+  if (input1 && input2) {
+    // Khi gõ ở ô 1 -> tự động điền sang ô 2
+    input1.addEventListener('input', function() {
+      input2.value = this.value;
+    });
+    // Khi gõ ở ô 2 -> tự động điền sang ô 1
+    input2.addEventListener('input', function() {
+      input1.value = this.value;
+    });
+    // Khi tải lại trang hoặc khôi phục dữ liệu -> điền sẵn cho ô 2 nếu ô 1 đã có chữ
+    window.addEventListener('load', function() {
+      if (input1.value) input2.value = input1.value;
+    });
+  }
 </script>
+
 </body>
 </html>
+
        
