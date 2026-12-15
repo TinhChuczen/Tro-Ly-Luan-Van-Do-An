@@ -1665,10 +1665,11 @@ ctx.stroke();
 ctx.restore();
 }
 // =========================================================
+// =========================================================
 // 2. HỆ THỐNG ĐỌC GIỌNG NÓI THÀNH CHỮ (NÚT CHIẾC LOA)
 // =========================================================
-let recognition;
-let isRecording = false;
+let voiceRecognition;
+let isVoiceRecording = false;
 let activeTargetInput = null;
 document.addEventListener('focusin', (e) => {
 if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) {
@@ -1682,11 +1683,11 @@ alert('Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. H
 return;
 }
 const btn = document.getElementById('voiceBtn');
-if (!recognition) {
-recognition = new SpeechRecognition();
-recognition.continuous = true;
-recognition.interimResults = false;
-recognition.onresult = (event) => {
+if (!voiceRecognition) {
+voiceRecognition = new SpeechRecognition();
+voiceRecognition.continuous = true;
+voiceRecognition.interimResults = false;
+voiceRecognition.onresult = (event) => {
 const transcript = event.results[event.results.length - 1][0].transcript;
 const target = activeTargetInput || document.getElementById('chapterContent');
 if (target) {
@@ -1695,27 +1696,27 @@ target.value += prefix + transcript;
 target.dispatchEvent(new Event('input'));
 }
 };
-recognition.onerror = (event) => {
+voiceRecognition.onerror = (event) => {
 if (event.error === 'not-allowed') {
-alert('Trình duyệt đang chặn Micro! Hãy bấm vào biểu tượng ổ khóa trên thanh địa chỉ và chọn "Cho phép Micro" (lưu ý: tính năng này chỉ chạy khi mở trên web https://).');
+alert('Trình duyệt đang chặn Micro! Hãy bấm vào biểu tượng ổ khóa trên thanh địa chỉ và chọn "Cho phép Micro".');
 } else {
 alert('Lỗi Micro: ' + event.error);
 }
-isRecording = false;
+isVoiceRecording = false;
 if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
 };
-recognition.onend = () => {
-isRecording = false;
+voiceRecognition.onend = () => {
+isVoiceRecording = false;
 if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
 };
 }
-if (isRecording) {
-recognition.stop();
+if (isVoiceRecording) {
+voiceRecognition.stop();
 } else {
 const langSelect = document.getElementById('voiceLang');
-recognition.lang = langSelect ? langSelect.value : 'vi-VN';
-recognition.start();
-isRecording = true;
+voiceRecognition.lang = langSelect ? langSelect.value : 'vi-VN';
+voiceRecognition.start();
+isVoiceRecording = true;
 if (btn) btn.innerText = '⏹️ Đang Nghe... (Bấm Để Dừng)';
 }
 }
