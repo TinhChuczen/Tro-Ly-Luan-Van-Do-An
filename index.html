@@ -1332,6 +1332,9 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
+          generationConfig: {
+            maxOutputTokens: 8192
+          },
           contents: [{
             parts: [{
 text: 'Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa trên yêu cầu hoặc ý tưởng sau đây của tác giả, hãy triển khai thành bài viết mạch lạc, sâu sắc, văn phong chuẩn mực và có độ dài phù hợp nhất với nội dung yêu cầu (không lặp lại lời dẫn): ' + idea
@@ -1345,7 +1348,7 @@ text: 'Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa t
         throw new Error(data.error ? data.error.message : 'Lỗi kết nối API Gemini');
       }
 
-      const generatedText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
+     const generatedText = (data.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/\*\*/g, '');
       if (generatedText && editor) {
         editor.value += (editor.value ? '\n\n' : '') + generatedText.trim() + '\n';
         if (typeof saveCurrentChapter === 'function') {
