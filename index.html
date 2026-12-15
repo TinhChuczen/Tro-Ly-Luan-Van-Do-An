@@ -1252,53 +1252,87 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
     }
   });
 
-  // 2. Nhập liệu bằng giọng nói (Mic)
+ // 2. Nhập liệu bằng giọng nói (Hỗ trợ cả 2 nút Micro)
   let recognition = null;
   let isListening = false;
+  let activeVoiceBtn = null;
 
-  function toggleVoiceDictation() {
+  function toggleVoiceDictation(e) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SpeechRecognition) {
       alert('Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Vui lòng dùng Google Chrome hoặc Microsoft Edge!');
       return;
     }
 
-    const ideaBox = document.getElementById('aiIdeaInput') || document.querySelector('textarea[placeholder*="ý tưởng"]');
-    const btn = event && event.currentTarget ? event.currentTarget : null;
+    const btn = (e && e.currentTarget) ? e.currentTarget : (typeof event !== 'undefined' && event.currentTarget ? event.currentTarget : null);
 
     if (isListening && recognition) {
       recognition.stop();
       return;
     }
 
+    // Xác định nút đang bấm là nút đỏ cam (có ô chọn ngôn ngữ bên cạnh) hay nút xanh dương (ở trên)
+    let isEditorVoiceBtn = false;
+    let selectedLang = 'vi-VN';
+
+    if (btn && btn.parentElement) {
+      const langSelect = btn.parentElement.querySelector('select');
+      if (langSelect && langSelect.value) {
+        isEditorVoiceBtn = true;
+        selectedLang = langSelect.value;
+      }
+    }
+
+    const ideaBox = document.getElementById('aiIdeaInput') || document.querySelector('input[placeholder*="Bấm Mic"], input[placeholder*="ý tưởng"]');
+    const editor = document.getElementById('editor') || document.querySelector('textarea');
+    const targetBox = isEditorVoiceBtn ? editor : ideaBox;
+
+    if (!targetBox) {
+      alert('Không tìm thấy khung nhập văn bản!');
+      return;
+    }
+
     recognition = new SpeechRecognition();
-    recognition.lang = 'vi-VN';
+    recognition.lang = selectedLang;
     recognition.interimResults = false;
     recognition.continuous = false;
+    activeVoiceBtn = btn;
 
     recognition.onstart = () => {
       isListening = true;
-      if (btn) btn.innerText = '🔴 Đang nghe...';
+      if (activeVoiceBtn) activeVoiceBtn.innerText = '🔴 Đang nghe (' + selectedLang + ')...';
     };
 
-    recognition.onresult = (e) => {
-      const transcript = e.results[0][0].transcript;
-      if (ideaBox) {
-        ideaBox.value = (ideaBox.value ? ideaBox.value + ' ' : '') + transcript;
+    recognition.onresult = (ev) => {
+      const transcript = ev.results[0][0].transcript;
+      if (targetBox) {
+        const space = (targetBox.value && !targetBox.value.endsWith('\n') && !targetBox.value.endsWith(' ')) ? ' ' : '';
+        targetBox.value += space + transcript;
+        if (isEditorVoiceBtn && typeof saveCurrentChapter === 'function') {
+          saveCurrentChapter();
+        }
       }
     };
 
-    recognition.onerror = (e) => {
-      alert('Lỗi micro: ' + e.error + '. Hãy kiểm tra quyền truy cập Micro trên trình duyệt.');
+    recognition.onerror = (ev) => {
+      alert('Lỗi micro: ' + ev.error + '. Hãy kiểm tra quyền truy cập Micro trên trình duyệt.');
     };
 
     recognition.onend = () => {
       isListening = false;
-      if (btn) btn.innerText = '🎙️ Đọc Ý Tưởng';
+      if (activeVoiceBtn) activeVoiceBtn.innerText = '🎙️ Đọc Ý Tưởng';
+      activeVoiceBtn = null;
     };
 
     recognition.start();
   }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const voiceButtons = Array.from(document.querySelectorAll('button')).filter(b => b.innerText.includes('Đọc Ý Tưởng'));
+    voiceButtons.forEach(btn => {
+      btn.onclick = toggleVoiceDictation;
+    });
+  });
 
   // 3. AI Viết Thành Bài Luận
   async function aiExpandIdea() {
