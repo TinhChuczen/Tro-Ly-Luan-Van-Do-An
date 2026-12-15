@@ -1253,9 +1253,9 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
   });
 
  // 2. Nhập liệu bằng giọng nói (Hỗ trợ cả 2 nút Micro)
-  let recognition = null;
-  let isListening = false;
-  let activeVoiceBtn = null;
+ var recognition = null;
+var isListening = false;
+var activeVoiceBtn = null;
 
   function toggleVoiceDictation(e) {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
