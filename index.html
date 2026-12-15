@@ -1468,6 +1468,257 @@ const host = "api.mymemory" + ".translated.net";
       }
     }
   }
+         // =========================================================
+// 1. HỆ THỐNG KHUNG VẼ, THƯỚC KẺ, HOA SEN & CHÚ TIỂU
+// =========================================================
+let currentDrawTool = 'pen';
+let isDrawing = false;
+let startX = 0, startY = 0;
+let savedCanvasState = null;
+function toggleDrawPad() {
+const box = document.getElementById('drawPadBox');
+if (!box) return;
+box.style.display = (box.style.display === 'none' || box.style.display === '') ? 'flex' : 'none';
+initCanvasEvents();
+}
+function setDrawTool(tool) {
+currentDrawTool = tool;
+const hint = document.getElementById('drawHint');
+if (!hint) return;
+if (tool === 'pen') hint.innerText = 'Chế độ hiện tại: ✏️ Bút vẽ tự do (Kéo chuột hoặc chạm tay để vẽ)';
+if (tool === 'line') hint.innerText = 'Chế độ hiện tại: 📏 Thước kẻ thẳng (Kéo từ điểm đầu đến điểm cuối)';
+if (tool === 'rect') hint.innerText = 'Chế độ hiện tại: ⬜ Kẻ khung vuông / chữ nhật (Kéo chéo góc để tạo khung)';
+}
+let canvasInitialized = false;
+function initCanvasEvents() {
+if (canvasInitialized) return;
+const canvas = document.getElementById('artCanvas');
+if (!canvas) return;
+canvasInitialized = true;
+const ctx = canvas.getContext('2d');
+// Nền trắng mặc định để khi tải PNG không bị trong suốt đen
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+function getPos(e) {
+const rect = canvas.getBoundingClientRect();
+const clientX = e.touches ? e.touches.clientX : e.clientX;
+const clientY = e.touches ? e.touches.clientY : e.clientY;
+return {
+x: (clientX - rect.left) * (canvas.width / rect.width),
+y: (clientY - rect.top) * (canvas.height / rect.height)
+};
+}
+function startDraw(e) {
+isDrawing = true;
+const pos = getPos(e);
+startX = pos.x;
+startY = pos.y;
+ctx.strokeStyle = '#1e293b';
+ctx.lineWidth = 2;
+ctx.lineCap = 'round';
+ctx.lineJoin = 'round';
+if (currentDrawTool === 'pen') {
+ctx.beginPath();
+ctx.moveTo(startX, startY);
+} else {
+savedCanvasState = ctx.getImageData(0, 0, canvas.width, canvas.height);
+}}
+function moveDraw(e) {
+if (!isDrawing) return;
+e.preventDefault();
+const pos = getPos(e);
+if (currentDrawTool === 'pen') {
+ctx.lineTo(pos.x, pos.y);
+ctx.stroke();
+} else {
+ctx.putImageData(savedCanvasState, 0, 0);
+ctx.beginPath();
+if (currentDrawTool === 'line') {
+ctx.moveTo(startX, startY);
+ctx.lineTo(pos.x, pos.y);
+} else if (currentDrawTool === 'rect') {
+ctx.strokeRect(startX, startY, pos.x - startX, pos.y - startY);
+}
+ctx.stroke();
+}
+}
+function endDraw() {
+isDrawing = false;
+}
+canvas.addEventListener('mousedown', startDraw);
+canvas.addEventListener('mousemove', moveDraw);
+window.addEventListener('mouseup', endDraw);
+canvas.addEventListener('touchstart', startDraw, { passive: false });
+canvas.addEventListener('touchmove', moveDraw, { passive: false });
+canvas.addEventListener('touchend', endDraw);
+}
+function clearCanvas() {
+const canvas = document.getElementById('artCanvas');   
+         if (!canvas) return;
+const ctx = canvas.getContext('2d');
+ctx.fillStyle = '#ffffff';
+ctx.fillRect(0, 0, canvas.width, canvas.height);
+}
+function downloadCanvas() {
+const canvas = document.getElementById('artCanvas');
+if (!canvas) return;
+const link = document.createElement('a');
+link.download = 'Hinh_Minh_Hoa_Luan_Van.png';
+link.href = canvas.toDataURL('image/png');
+link.click();
+}
+// Phác họa Hoa Sen thanh thoát
+function drawLotus() {
+initCanvasEvents();
+const canvas = document.getElementById('artCanvas');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+const cx = canvas.width / 2;
+const cy = canvas.height / 2 + 35;
+ctx.save();
+ctx.strokeStyle = '#1e293b';
+ctx.lineWidth = 1.8;
+// Cánh giữa
+ctx.beginPath();
+ctx.moveTo(cx, cy - 85);
+ctx.quadraticCurveTo(cx - 28, cy - 35, cx, cy);
+ctx.quadraticCurveTo(cx + 28, cy - 35, cx, cy - 85);
+ctx.stroke();
+// Hai lớp cánh đối xứng hai bên
+[-1, 1].forEach(dir => {
+ctx.beginPath();
+ctx.moveTo(cx + dir * 32, cy - 70);
+ctx.quadraticCurveTo(cx + dir * 5, cy - 30, cx, cy);
+ctx.quadraticCurveTo(cx + dir * 50, cy - 20, cx + dir * 32, cy - 70);
+ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(cx + dir * 65, cy - 42);
+ctx.quadraticCurveTo(cx + dir * 20, cy - 15, cx, cy);
+ctx.quadraticCurveTo(cx + dir * 70, cy + 5, cx + dir * 65, cy - 42);
+ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(cx + dir * 82, cy - 10);
+ctx.quadraticCurveTo(cx + dir * 30, cy + 5, cx, cy);
+ctx.quadraticCurveTo(cx + dir * 75, cy + 28, cx + dir * 82, cy - 10);
+ctx.stroke();
+});
+// Đài sen & cuống sen
+ctx.beginPath();
+ctx.ellipse(cx, cy + 12, 45, 10, 0, 0, Math.PI);
+ctx.stroke();
+ctx.beginPath();
+ctx.moveTo(cx, cy + 22);
+ctx.quadraticCurveTo(cx - 6, cy + 65, cx + 2, cy + 105);
+ctx.stroke();
+ctx.restore();
+}
+// Phác họa Chú Tiểu ngồi thiền an nhiên
+function drawLittleMonk() {
+initCanvasEvents();
+const canvas = document.getElementById('artCanvas');
+if (!canvas) return;
+const ctx = canvas.getContext('2d');
+const cx = canvas.width / 2;
+const cy = canvas.height / 2;
+ctx.save();
+ctx.strokeStyle = '#1e293b';
+ctx.lineWidth = 1.8;
+// Đầu chú tiểu
+ctx.beginPath();
+ctx.arc(cx, cy - 45, 32, 0, Math.PI * 2);
+ctx.stroke();
+// Hai tai
+ctx.beginPath();
+ctx.arc(cx - 33, cy - 43, 6, Math.PI * 0.5, Math.PI * 1.5);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(cx + 33, cy - 43, 6, -Math.PI * 0.5, Math.PI * 0.5);
+ctx.stroke();
+// Mắt nhắm hiền hòa & nụ cười
+ctx.beginPath();
+ctx.arc(cx - 12, cy - 46, 5, 0.1 * Math.PI, 0.9 * Math.PI);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(cx + 12, cy - 46, 5, 0.1 * Math.PI, 0.9 * Math.PI);
+ctx.stroke();
+ctx.beginPath();
+ctx.arc(cx, cy - 33, 7, 0.15 * Math.PI, 0.85 * Math.PI);
+ctx.stroke();
+// Áo tràng & thân ngồi thiền
+ctx.beginPath();
+ctx.moveTo(cx - 18, cy - 16);
+ctx.quadraticCurveTo(cx - 48, cy + 25, cx - 55, cy + 58);
+ctx.quadraticCurveTo(cx, cy + 72, cx + 55, cy + 58);
+ctx.quadraticCurveTo(cx + 48, cy + 25, cx + 18, cy - 16);
+         ctx.stroke();
+// Cổ áo chéo
+ctx.beginPath();
+ctx.moveTo(cx - 16, cy - 15);
+ctx.lineTo(cx + 8, cy + 18);
+ctx.moveTo(cx + 16, cy - 15);
+ctx.lineTo(cx - 2, cy + 8);
+ctx.stroke();
+// Tay kết ấn thiền định
+ctx.beginPath();
+ctx.ellipse(cx, cy + 36, 18, 9, 0, 0, Math.PI * 2);
+ctx.stroke();
+ctx.restore();
+}
+// =========================================================
+// 2. HỆ THỐNG ĐỌC GIỌNG NÓI THÀNH CHỮ (NÚT CHIẾC LOA)
+// =========================================================
+let recognition;
+let isRecording = false;
+let activeTargetInput = null;
+document.addEventListener('focusin', (e) => {
+if (e.target && (e.target.tagName === 'TEXTAREA' || e.target.tagName === 'INPUT')) {
+activeTargetInput = e.target;
+}
+});
+function toggleVoiceDictation() {
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (!SpeechRecognition) {
+alert('Trình duyệt của bạn chưa hỗ trợ nhận diện giọng nói. Hãy mở trang web trên Google Chrome hoặc Edge.');
+return;
+}
+const btn = document.getElementById('voiceBtn');
+if (!recognition) {
+recognition = new SpeechRecognition();
+recognition.continuous = true;
+recognition.interimResults = false;
+recognition.onresult = (event) => {
+const transcript = event.results[event.results.length - 1][0].transcript;
+const target = activeTargetInput || document.getElementById('chapterContent');
+if (target) {
+const prefix = (target.value.endsWith(' ') || target.value === '' || target.value.endsWith('\n')) ? '' : ' ';
+target.value += prefix + transcript;
+target.dispatchEvent(new Event('input'));
+}
+};
+recognition.onerror = (event) => {
+if (event.error === 'not-allowed') {
+alert('Trình duyệt đang chặn Micro! Hãy bấm vào biểu tượng ổ khóa trên thanh địa chỉ và chọn "Cho phép Micro" (lưu ý: tính năng này chỉ chạy khi mở trên web https://).');
+} else {
+alert('Lỗi Micro: ' + event.error);
+}
+isRecording = false;
+if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
+};
+recognition.onend = () => {
+isRecording = false;
+if (btn) btn.innerText = '🎙️ Bấm Để Nói Thành Chữ';
+};
+}
+if (isRecording) {
+recognition.stop();
+} else {
+const langSelect = document.getElementById('voiceLang');
+recognition.lang = langSelect ? langSelect.value : 'vi-VN';
+recognition.start();
+isRecording = true;
+if (btn) btn.innerText = '⏹️ Đang Nghe... (Bấm Để Dừng)';
+}
+}
   window.addEventListener('DOMContentLoaded', () => {
     const buttons = Array.from(document.querySelectorAll('button'));
     const transBtn = buttons.find(b => b.innerText.includes('Dịch & Chèn Xuống Dưới'));
