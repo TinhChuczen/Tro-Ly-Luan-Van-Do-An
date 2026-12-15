@@ -1326,7 +1326,7 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
 
     try {
      const host = "generativelanguage" + ".googleapis.com";
-      const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+      const path = "/v1beta/models/gemini-3.5-flash-lite:generateContent?key=";
       const url = "https://" + host + path + encodeURIComponent(apiKey);
       const response = await fetch(url, {
         method: 'POST',
@@ -1334,7 +1334,7 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
         body: JSON.stringify({
           contents: [{
             parts: [{
-              text: 'Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa trên ý tưởng ngắn gọn sau đây của tác giả, hãy viết thành một đoạn văn luận văn / đồ án sâu sắc, mạch lạc, văn phong chuẩn mực, dài khoảng 300 chữ (không lặp lại lời dẫn): ' + idea
+text: 'Bạn là trợ lý nghiên cứu học thuật chuyên nghiệp. Dựa trên yêu cầu hoặc ý tưởng sau đây của tác giả, hãy triển khai thành bài viết mạch lạc, sâu sắc, văn phong chuẩn mực và có độ dài phù hợp nhất với nội dung yêu cầu (không lặp lại lời dẫn): ' + idea
             }]
           }]
         })
