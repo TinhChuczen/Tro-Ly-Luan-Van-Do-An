@@ -318,6 +318,11 @@ function veKhungHoaRen4Goc() {
           <button type="button" onclick="clearCanvas()" style="background:#dc2626; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🗑️ Xóa</button>
           <button type="button" onclick="apKhungVaoTrang()" style="background:#8e44ad; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">🖼️ Chèn Khung Vào Trang Soạn Thảo</button>
 <button type="button" onclick="boKhungKhoiTrang()" style="background:#7f8c8d; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">Gỡ Khung</button>
+<button type="button" onclick="chinhCoKhung(40)" style="background:#0284c7; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">➕ Phóng To Khung</button>
+<button type="button" onclick="chinhCoKhung(-40)" style="background:#0369a1; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">➖ Thu Nhỏ Khung</button>
+<button type="button" onclick="veKhungVienKep()" style="background:#334155; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🏛️ Khung Viền Kép</button>
+<button type="button" onclick="veKhungGocTrien()" style="background:#92400e; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">📜 Khung Góc Triện</button>
+<button type="button" onclick="veKhungDaiSen()" style="background:#be185d; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🪷 Khung Đài Sen</button>
         </div>
       </div>
       <div style="overflow-x:auto; text-align:center; background:white; border:1px solid #cbd5e1; border-radius:6px; padding:4px;">
@@ -1750,17 +1755,18 @@ if (btn) btn.innerText = '⏹️ Đang Nghe... (Bấm Để Dừng)';
   }
 </script>
 <script>
+// 1. Tìm đúng khung soạn thảo nội dung luận văn bên dưới
 function layKhungSoanThao() {
-    // Ưu tiên tìm khung soạn thảo có ID rõ ràng nếu bạn có đặt, sau đó mới tìm tự động
-    return document.getElementById('editorPage') || 
+    return document.getElementById('chapterContent') || 
+           document.getElementById('editorPage') || 
            document.querySelector('[contenteditable="true"]') || 
-           document.querySelectorAll('textarea')[1] || 
+           document.querySelectorAll('textarea')[2] || 
            document.querySelector('textarea');
 }
 
+// 2. Áp khung hoa văn vào khung luận văn bên dưới và tự cuộn xuống xem
 function apKhungVaoTrang() {
-    // Nếu bảng vẽ có ID (ví dụ id="khungCanvas"), nên thay vào đây để tránh lấy nhầm canvas khác
-    var canvas = document.getElementById('khungCanvas') || document.querySelector('canvas');
+    var canvas = document.getElementById('artCanvas') || document.querySelector('canvas');
     if (!canvas) {
         alert("Không tìm thấy bảng vẽ khung!");
         return;
@@ -1772,7 +1778,6 @@ function apKhungVaoTrang() {
         return;
     }
 
-    // Lưu lại khoảng cách lề cũ trước khi đổi để lúc gỡ khung trả về đúng như ban đầu
     if (!khungSoanThao.dataset.oldPadding) {
         khungSoanThao.dataset.oldPadding = window.getComputedStyle(khungSoanThao).padding;
     }
@@ -1783,24 +1788,111 @@ function apKhungVaoTrang() {
     khungSoanThao.style.backgroundRepeat = "no-repeat";
     khungSoanThao.style.padding = "55px"; 
     khungSoanThao.style.boxSizing = "border-box";
-    
-    // Ép trình duyệt giữ lại hình khung hoa văn khi xuất bản in / lưu PDF
+    khungSoanThao.style.resize = "both";
     khungSoanThao.style.webkitPrintColorAdjust = "exact";
     khungSoanThao.style.printColorAdjust = "exact";
 
-    alert("Đã áp khung hoa văn vào trang soạn thảo bên dưới!");
+    // Tự động cuộn mượt xuống khung luận văn bên dưới
+    khungSoanThao.scrollIntoView({ behavior: "smooth", block: "center" });
 }
 
+// 3. Gỡ bỏ khung hoa văn
 function boKhungKhoiTrang() {
     var khungSoanThao = layKhungSoanThao();
     if (khungSoanThao) {
         khungSoanThao.style.backgroundImage = "none";
-        // Khôi phục đúng lề ban đầu của trang
         khungSoanThao.style.padding = khungSoanThao.dataset.oldPadding || "15px";
     }
+}
+
+// 4. Nút bấm phóng to / thu nhỏ khung hoa văn bên dưới
+function chinhCoKhung(thayDoi) {
+    var khungSoanThao = layKhungSoanThao();
+    if (!khungSoanThao) return;
+    
+    var chieuCaoHienTai = khungSoanThao.offsetHeight || 400;
+    var chieuCaoMoi = Math.max(250, chieuCaoHienTai + thayDoi);
+    khungSoanThao.style.height = chieuCaoMoi + "px";
+    khungSoanThao.style.minHeight = chieuCaoMoi + "px";
+}
+
+// 5. Ba mẫu khung hoa văn đa dạng (Đã sửa lỗi Góc Triện & tự cập nhật trang luận)
+function veKhungVienKep() {
+    var c = document.getElementById('artCanvas') || document.querySelector('canvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height); // Xóa khung cũ trước khi vẽ
+    ctx.save();
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(15, 15, c.width - 30, c.height - 30);
+    ctx.lineWidth = 1;
+    ctx.strokeRect(22, 22, c.width - 44, c.height - 44);
+    var goc = [[15,15], [c.width-27,15], [15,c.height-27], [c.width-27,c.height-27]];
+    goc.forEach(function(p) { ctx.strokeRect(p[0], p[1], 12, 12); });
+    ctx.restore();
+    apKhungVaoTrang(); // Tự động chèn luôn vào trang soạn thảo
+}
+
+function veKhungGocTrien() {
+    var c = document.getElementById('artCanvas') || document.querySelector('canvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height); // Xóa khung cũ trước khi vẽ
+    ctx.save();
+    ctx.strokeStyle = '#78350f';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+    var s = 26;
+    // Đã bổ sung đầy đủ tọa độ cả 4 góc
+    var corners = [, 
+        [c.width - 18, 18, -1, 1],
+        [18, c.height - 18, 1, -1], 
+        [c.width - 18, c.height - 18, -1, -1]
+    ];
+    corners.forEach(function(pt) {
+        var x = pt[0], y = pt[1], dx = pt[2], dy = pt[3];
+        ctx.beginPath();
+        ctx.moveTo(x, y + dy * s);
+        ctx.lineTo(x + dx * s, y + dy * s);
+        ctx.lineTo(x + dx * s, y);
+        ctx.moveTo(x + dx * 8, y + dy * 8);
+        ctx.lineTo(x + dx * (s - 6), y + dy * 8);
+        ctx.lineTo(x + dx * (s - 6), y + dy * (s - 6));
+        ctx.lineTo(x + dx * 8, y + dy * (s - 6));
+        ctx.closePath();
+        ctx.stroke();
+    });
+    ctx.restore();
+    apKhungVaoTrang(); // Tự động chèn luôn vào trang soạn thảo
+}
+
+function veKhungDaiSen() {
+    var c = document.getElementById('artCanvas') || document.querySelector('canvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height); // Xóa khung cũ trước khi vẽ
+    ctx.save();
+    ctx.strokeStyle = '#9d174d';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+    var pts = [[28, 28], [c.width - 28, 28], [28, c.height - 28], [c.width - 28, c.height - 28]];
+    pts.forEach(function(p) {
+        for (var i = 0; i < 8; i++) {
+            ctx.save();
+            ctx.translate(p[0], p[1]);
+            ctx.rotate((i * Math.PI) / 4);
+            ctx.beginPath();
+            ctx.ellipse(0, -10, 4, 10, 0, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff1f2';
+            ctx.fill();
+            ctx.stroke();
+            ctx.restore();
+        }
+    });
+    ctx.restore();
+    apKhungVaoTrang(); // Tự động chèn luôn vào trang soạn thảo
 }
 </script>
 </body>
 </html>
-
-       
