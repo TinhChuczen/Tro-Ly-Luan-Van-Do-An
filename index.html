@@ -316,6 +316,8 @@ function veKhungHoaRen4Goc() {
 
           <button type="button" onclick="downloadCanvas()" style="background:#059669; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">💾 Tải Ảnh (.PNG)</button>
           <button type="button" onclick="clearCanvas()" style="background:#dc2626; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🗑️ Xóa</button>
+          <button type="button" onclick="apKhungVaoTrang()" style="background:#8e44ad; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">🖼️ Chèn Khung Vào Trang Soạn Thảo</button>
+<button type="button" onclick="boKhungKhoiTrang()" style="background:#7f8c8d; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">Gỡ Khung</button>
         </div>
       </div>
       <div style="overflow-x:auto; text-align:center; background:white; border:1px solid #cbd5e1; border-radius:6px; padding:4px;">
@@ -1747,7 +1749,57 @@ if (btn) btn.innerText = '⏹️ Đang Nghe... (Bấm Để Dừng)';
     });
   }
 </script>
+<script>
+function layKhungSoanThao() {
+    // Ưu tiên tìm khung soạn thảo có ID rõ ràng nếu bạn có đặt, sau đó mới tìm tự động
+    return document.getElementById('editorPage') || 
+           document.querySelector('[contenteditable="true"]') || 
+           document.querySelectorAll('textarea')[1] || 
+           document.querySelector('textarea');
+}
 
+function apKhungVaoTrang() {
+    // Nếu bảng vẽ có ID (ví dụ id="khungCanvas"), nên thay vào đây để tránh lấy nhầm canvas khác
+    var canvas = document.getElementById('khungCanvas') || document.querySelector('canvas');
+    if (!canvas) {
+        alert("Không tìm thấy bảng vẽ khung!");
+        return;
+    }
+
+    var khungSoanThao = layKhungSoanThao();
+    if (!khungSoanThao) {
+        alert("Không tìm thấy khung soạn thảo bên dưới!");
+        return;
+    }
+
+    // Lưu lại khoảng cách lề cũ trước khi đổi để lúc gỡ khung trả về đúng như ban đầu
+    if (!khungSoanThao.dataset.oldPadding) {
+        khungSoanThao.dataset.oldPadding = window.getComputedStyle(khungSoanThao).padding;
+    }
+
+    var anhKhung = canvas.toDataURL("image/png");
+    khungSoanThao.style.backgroundImage = "url('" + anhKhung + "')";
+    khungSoanThao.style.backgroundSize = "100% 100%";
+    khungSoanThao.style.backgroundRepeat = "no-repeat";
+    khungSoanThao.style.padding = "55px"; 
+    khungSoanThao.style.boxSizing = "border-box";
+    
+    // Ép trình duyệt giữ lại hình khung hoa văn khi xuất bản in / lưu PDF
+    khungSoanThao.style.webkitPrintColorAdjust = "exact";
+    khungSoanThao.style.printColorAdjust = "exact";
+
+    alert("Đã áp khung hoa văn vào trang soạn thảo bên dưới!");
+}
+
+function boKhungKhoiTrang() {
+    var khungSoanThao = layKhungSoanThao();
+    if (khungSoanThao) {
+        khungSoanThao.style.backgroundImage = "none";
+        // Khôi phục đúng lề ban đầu của trang
+        khungSoanThao.style.padding = khungSoanThao.dataset.oldPadding || "15px";
+    }
+}
+</script>
 </body>
 </html>
 
