@@ -323,6 +323,9 @@ function veKhungHoaRen4Goc() {
 <button type="button" onclick="veKhungVienKep()" style="background:#334155; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🏛️ Khung Viền Kép</button>
 <button type="button" onclick="veKhungGocTrien()" style="background:#92400e; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">📜 Khung Góc Triện</button>
 <button type="button" onclick="veKhungDaiSen()" style="background:#be185d; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🪷 Khung Đài Sen</button>
+     <button type="button" onclick="veKhungArtDeco()" style="background:#b45309; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">✨ Khung Art Deco</button>
+<button type="button" onclick="veKhungKimCuong()" style="background:#0f766e; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">💠 Khung Kim Cương</button>
+<button type="button" onclick="veKhungLaBoDe()" style="background:#4d7c0f; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🍃 Khung Lá Bồ Đề</button> 
         </div>
       </div>
       <div style="overflow-x:auto; text-align:center; background:white; border:1px solid #cbd5e1; border-radius:6px; padding:4px;">
@@ -1845,7 +1848,7 @@ function veKhungGocTrien() {
     ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
     var s = 26;
     // Đã bổ sung đầy đủ tọa độ cả 4 góc
-    var corners = [, 
+    var corners = [[18, 18, 1, 1],
         [c.width - 18, 18, -1, 1],
         [18, c.height - 18, 1, -1], 
         [c.width - 18, c.height - 18, -1, -1]
@@ -1892,6 +1895,106 @@ function veKhungDaiSen() {
     });
     ctx.restore();
     apKhungVaoTrang(); // Tự động chèn luôn vào trang soạn thảo
+}
+  // Mẫu 4: Khung Art Deco (Giao thoa nét hình học hiện đại và họa tiết quạt cổ điển)
+function veKhungArtDeco() {
+    var c = document.getElementById('artCanvas') || document.querySelector('canvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.save();
+    ctx.strokeStyle = '#92400e';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(18, 18, c.width - 36, c.height - 36);
+    ctx.lineWidth = 0.8;
+    ctx.strokeRect(24, 24, c.width - 48, c.height - 48);
+
+    // Họa tiết nan quạt cổ điển cách điệu 4 góc
+    var corners = [[18, 18, 1, 1], [c.width - 18, 18, -1, 1], [18, c.height - 18, 1, -1], [c.width - 18, c.height - 18, -1, -1]];
+    corners.forEach(function(pt) {
+        var x = pt[0], y = pt[1], dx = pt[2], dy = pt[3];
+        for (var r = 14; r <= 34; r += 10) {
+            ctx.beginPath();
+            ctx.arc(x, y, r, (dx > 0 && dy > 0) ? 0 : (dx < 0 && dy > 0) ? Math.PI/2 : (dx < 0 && dy < 0) ? Math.PI : 1.5*Math.PI, 
+                            (dx > 0 && dy > 0) ? Math.PI/2 : (dx < 0 && dy > 0) ? Math.PI : (dx < 0 && dy < 0) ? 1.5*Math.PI : 2*Math.PI);
+            ctx.stroke();
+        }
+    });
+    ctx.restore();
+    apKhungVaoTrang();
+}
+
+// Mẫu 5: Khung Kim Cương Thanh Mảnh (Hiện đại, sắc sảo với điểm nhấn thoi cổ điển)
+function veKhungKimCuong() {
+    var c = document.getElementById('artCanvas') || document.querySelector('canvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.save();
+    ctx.strokeStyle = '#115e59';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(20, 20, c.width - 40, c.height - 40);
+
+    // Vẽ hình thoi lồng nhau ở 4 góc và trung điểm 4 cạnh
+     var points = [[20, 20], [c.width - 20, 20], [20, c.height - 20], [c.width - 20, c.height - 20],             
+        [c.width / 2, 20], [c.width / 2, c.height - 20], [20, c.height / 2], [c.width - 20, c.height / 2]
+    ];
+    points.forEach(function(p) {
+        ctx.fillStyle = '#ffffff';
+        ctx.beginPath();
+        ctx.moveTo(p[0], p[1] - 9);
+        ctx.lineTo(p[0] + 9, p[1]);
+        ctx.lineTo(p[0], p[1] + 9);
+        ctx.lineTo(p[0] - 9, p[1]);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.arc(p[0], p[1], 2.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#115e59';
+        ctx.fill();
+    });
+    ctx.restore();
+    apKhungVaoTrang();
+}
+
+// Mẫu 6: Khung Lá Bồ Đề Cách Điệu (Nhẹ nhàng, thanh thoát, hợp cả sách lẫn luận văn)
+function veKhungLaBoDe() {
+    var c = document.getElementById('artCanvas') || document.querySelector('canvas');
+    if (!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0, 0, c.width, c.height);
+    ctx.save();
+    ctx.strokeStyle = '#3f6212';
+    ctx.lineWidth = 1.5;
+    ctx.strokeRect(22, 22, c.width - 44, c.height - 44);
+
+    // Họa tiết lá cách điệu hướng vào tâm ở 4 góc
+  var corners = [
+        [22, 22, Math.PI / 4], [c.width - 22, 22, (3 * Math.PI) / 4],
+        [c.width - 22, c.height - 22, (-3 * Math.PI) / 4], [22, c.height - 22, -Math.PI / 4]
+    ];
+    corners.forEach(function(pt) {
+        ctx.save();
+        ctx.translate(pt[0], pt[1]);
+        ctx.rotate(pt[2]);
+        ctx.fillStyle = '#f7fee7';
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(18, -14, 34, 0);
+        ctx.quadraticCurveTo(18, 14, 0, 0);
+        ctx.fill();
+        ctx.stroke();
+        // Gân lá giữa
+        ctx.beginPath();
+        ctx.moveTo(2, 0);
+        ctx.lineTo(28, 0);
+        ctx.stroke();
+        ctx.restore();
+    });
+    ctx.restore();
+    apKhungVaoTrang();
 }
 </script>
 </body>
