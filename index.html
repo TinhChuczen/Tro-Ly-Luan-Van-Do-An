@@ -314,27 +314,37 @@ function veKhungHoaRen4Goc() {
 </script>
  
 
-          <button type="button" onclick="downloadCanvas()" style="background:#059669; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">💾 Tải Ảnh (.PNG)</button>
-          <button type="button" onclick="clearCanvas()" style="background:#dc2626; color:white; border:none; padding:4px 9px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🗑️ Xóa</button>
-          <button type="button" onclick="apKhungVaoTrang()" style="background:#8e44ad; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold;">🖼️ Chèn Khung Vào Trang Soạn Thảo</button>
-<button type="button" onclick="boKhungKhoiTrang()" style="background:#7f8c8d; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">Gỡ Khung</button>
-<button type="button" onclick="chinhCoKhung(40)" style="background:#0284c7; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">➕ Phóng To Khung</button>
-<button type="button" onclick="chinhCoKhung(-40)" style="background:#0369a1; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">➖ Thu Nhỏ Khung</button>
-<button type="button" onclick="veKhungVienKep()" style="background:#334155; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🏛️ Khung Viền Kép</button>
-<button type="button" onclick="veKhungGocTrien()" style="background:#92400e; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">📜 Khung Góc Triện</button>
-<button type="button" onclick="veKhungDaiSen()" style="background:#be185d; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🪷 Khung Đài Sen</button>
-     <button type="button" onclick="veKhungArtDeco()" style="background:#b45309; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">✨ Khung Art Deco</button>
-<button type="button" onclick="veKhungKimCuong()" style="background:#0f766e; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">💠 Khung Kim Cương</button>
-<button type="button" onclick="veKhungLaBoDe()" style="background:#4d7c0f; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer;">🍃 Khung Lá Bồ Đề</button> 
+        <!-- Hàng chọn các mẫu khung hoa văn -->
+<div style="display:flex; flex-wrap:wrap; gap:6px; width:100%; margin-top:4px;">
+  <button type="button" onclick="veKhungVienKep()" style="background:#334155; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🏛️ Khung Viền Kép</button>
+  <button type="button" onclick="veKhungGocTrien()" style="background:#92400e; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">📜 Khung Góc Triện</button>
+  <button type="button" onclick="veKhungDaiSen()" style="background:#be185d; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🪷 Khung Đài Sen</button>
+  <button type="button" onclick="veKhungArtDeco()" style="background:#b45309; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">✨ Khung Art Deco</button>
+  <button type="button" onclick="veKhungKimCuong()" style="background:#0f766e; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">💠 Khung Kim Cương</button>
+  <button type="button" onclick="veKhungLaBoDe()" style="background:#4d7c0f; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🍃 Khung Lá Bồ Đề</button>
+</div>
+
+<!-- Hàng thanh thao tác chính (Nút Xóa & Gỡ Khung đẩy gọn sang góc phải) -->
+<div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; width:100%; margin-top:6px; padding-top:8px; border-top:1px dashed #cbd5e1;">
+  <div style="display:flex; flex-wrap:wrap; gap:6px;">
+    <button type="button" onclick="apKhungVaoTrang()" style="background:#8e44ad; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-weight:bold; font-size:0.85rem;">🖼️ Chèn Khung Vào Trang Soạn Thảo</button>
+    <button type="button" onclick="chinhCoKhung(40)" style="background:#0284c7; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">➕ Phóng To</button>
+    <button type="button" onclick="chinhCoKhung(-40)" style="background:#0369a1; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">➖ Thu Nhỏ</button>
+    <button type="button" onclick="downloadCanvas()" style="background:#059669; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">💾 Tải Ảnh (.PNG)</button>
+  </div>
+  <div style="display:flex; gap:6px;">
+    <button type="button" onclick="boKhungKhoiTrang()" style="background:#64748b; color:white; border:none; padding:6px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">Gỡ Khung</button>
+    <button type="button" onclick="clearCanvas()" style="background:#dc2626; color:white; border:none; padding:6px 12px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🗑️ Xóa</button>
+  </div>
+</div>
         </div>
       </div>
       <div style="overflow-x:auto; text-align:center; background:white; border:1px solid #cbd5e1; border-radius:6px; padding:4px;">
         <canvas id="artCanvas" width="680" height="320" style="cursor:crosshair; touch-action:none; max-width:100%;"></canvas>
       </div>
       <span id="drawHint" style="font-size:0.82rem; color:#6b21a8;">Chế độ hiện tại: ✏️ Bút vẽ tự do (Kéo chuột hoặc chạm tay để vẽ)</span>
-      <div style="font-size: 12.5px; color: #555; background: #fffbeb; border: 1px dashed #f59e0b; padding: 8px 12px; border-radius: 6px; margin-top: 8px; line-height: 1.5; text-align: left;">
-    <strong>💡 Mẹo trang trí luận văn:</strong> Bấm <b>🌸 Khung Hoa Ren</b> để tạo viền hoa 4 góc, có thể kết hợp thêm <b>Vẽ Hoa Sen</b> hoặc <b>Vẽ Chú Tiểu</b>, sau đó bấm <b>Tải Ảnh (.PNG)</b> để lưu về máy và chèn vào làm khung bìa trong Word.
-  </div>
+   <div style="font-size: 12.5px; color: #555; background: #fffbeb; border: 1px dashed #f59e0b; padding: 8px 12px; border-radius: 6px; margin-top: 8px; line-height: 1.5; text-align: left;">💡 <strong>Mẹo trang trí luận văn:</strong> Chọn <b>🌸 Khung Hoa Ren</b> hoặc 1 trong <b>6 mẫu khung hoa văn</b> bên trên, có thể kết hợp thêm <b>🪷 Vẽ Hoa Sen</b>, sau đó bấm <b>🖼️ Chèn Khung Vào Trang Soạn Thảo</b> (hoặc <b>💾 Tải Ảnh .PNG</b> để chèn vào Word).</div>
+      </div>
     </div>
 <script>
 (function() {
