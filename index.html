@@ -2227,6 +2227,35 @@ function veChiTietKhungTrungHoa(c, loai) {
     }
     ctx.restore();
 }
+  // Nâng cấp nút Chèn Mẫu Câu Học Thuật (Tự động chèn vào khung luận văn và cuộn xuống xem)
+var viTriMauCau = 0;
+var danhSachMauCau = [
+    "\n• Căn cứ vào cơ sở lý luận và thực tiễn nghiên cứu, có thể khẳng định rằng: ",
+    "\n• Qua quá trình khảo sát, phân tích và tổng hợp dữ liệu, kết quả cho thấy: ",
+    "\n• Xét dưới góc độ tiếp cận liên ngành, vấn đề này đóng vai trò then chốt trong việc: ",
+    "\n• Từ những luận điểm đã trình bày ở trên, nghiên cứu đề xuất một số giải pháp trọng tâm sau: ",
+    "\n• Tuy nhiên, bên cạnh những kết quả đạt được, thực tiễn triển khai vẫn còn tồn tại một số hạn chế như: "
+];
+
+function insertAcademicConnectors() {
+    var khungSoanThao = layKhungSoanThao();
+    if (!khungSoanThao) {
+        alert("Không tìm thấy khung soạn thảo bên dưới!");
+        return;
+    }
+
+    var cauHienTai = danhSachMauCau[viTriMauCau];
+    viTriMauCau = (viTriMauCau + 1) % danhSachMauCau.length; // Tự động đổi sang mẫu câu tiếp theo mỗi lần bấm
+
+    if (khungSoanThao.tagName === "TEXTAREA" || khungSoanThao.tagName === "INPUT") {
+        khungSoanThao.value += cauHienTai;
+    } else {
+        khungSoanThao.innerText += cauHienTai;
+    }
+
+    khungSoanThao.focus();
+    khungSoanThao.scrollIntoView({ behavior: "smooth", block: "center" });
+}
 </script>
 </body>
 </html>
