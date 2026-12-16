@@ -322,6 +322,31 @@ function veKhungHoaRen4Goc() {
   <button type="button" onclick="veKhungArtDeco()" style="background:#b45309; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">✨ Khung Art Deco</button>
   <button type="button" onclick="veKhungKimCuong()" style="background:#0f766e; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">💠 Khung Kim Cương</button>
   <button type="button" onclick="veKhungLaBoDe()" style="background:#4d7c0f; color:white; border:none; padding:5px 10px; border-radius:4px; cursor:pointer; font-size:0.82rem;">🍃 Khung Lá Bồ Đề</button>
+<!-- Nút mở bảng chọn 10 khung hoa văn tinh xảo Trung Hoa -->
+<div style="position: relative; display: inline-block;">
+  <button type="button" onclick="batTatMenuKhungTrungHoa()" style="background: linear-gradient(135deg, #991b1b, #b45309); color: #fef3c7; border: 1px solid #f59e0b; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-weight: bold; font-size: 0.85rem; box-shadow: 0 2px 4px rgba(0,0,0,0.15);">
+    🏮 Khung Tinh Xảo (10 Mẫu) ▾
+  </button>
+
+  <!-- Bảng xổ xuống 10 mẫu khung cổ điển -->
+  <div id="menuKhungTrungHoa" style="display: none; position: absolute; top: 100%; left: 0; z-index: 999; background: #fffbeb; border: 1.5px solid #b45309; border-radius: 6px; padding: 8px; width: 250px; box-shadow: 0 8px 16px rgba(0,0,0,0.2); margin-top: 4px;">
+    <div style="font-size: 12px; font-weight: bold; color: #991b1b; border-bottom: 1px dashed #d97706; padding-bottom: 4px; margin-bottom: 6px; text-align: center;">
+      Chọn Hoa Văn Cổ Điển Trung Hoa
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; max-height: 280px; overflow-y: auto;">
+      <button type="button" onclick="veKhungTrungHoa(1)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">1. Hồi Văn Vạn Tự (Chữ Vạn liên hoàn)</button>
+      <button type="button" onclick="veKhungTrungHoa(2)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">2. Tứ Giác Như Ý (Góc mây Như Ý)</button>
+      <button type="button" onclick="veKhungTrungHoa(3)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">3. Song Tuyến Minh Thanh (Viền sách cổ)</button>
+      <button type="button" onclick="veKhungTrungHoa(4)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">4. Song Ngư Cát Tường (Khung Bát Bửu)</button>
+      <button type="button" onclick="veKhungTrungHoa(5)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">5. Song Hỷ Trùng Phùng (Hoa văn cung đình)</button>
+      <button type="button" onclick="veKhungTrungHoa(6)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">6. Tường Vân Bốn Góc (Mây lành cuộn tròn)</button>
+      <button type="button" onclick="veKhungTrungHoa(7)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">7. Mai Lan Trúc Cúc (Cửa sổ đình tạ)</button>
+      <button type="button" onclick="veKhungTrungHoa(8)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">8. Kim Tiền Cổ Ngọc (Chuỗi đồng tiền cổ)</button>
+      <button type="button" onclick="veKhungTrungHoa(9)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">9. Bát Quái Văn Vương (Đường gấp khúc)</button>
+      <button type="button" onclick="veKhungTrungHoa(10)" style="text-align:left; background:white; border:1px solid #fde68a; padding:5px 8px; border-radius:4px; cursor:pointer; font-size:12.5px; color:#78350f;">10. Liên Hoa Bảo Tướng (Hoa sen thiền môn)</button>
+    </div>
+  </div>
+</div>
 </div>
 
 <!-- Hàng thanh thao tác chính (Nút Xóa & Gỡ Khung đẩy gọn sang góc phải) -->
@@ -2008,6 +2033,199 @@ function veKhungLaBoDe() {
     });
     ctx.restore();
     apKhungVaoTrang();
+}
+// --- HỆ THỐNG 10 MẪU KHUNG TINH XẢO TRUNG HOA (TỰ ĐỘNG CÂN TỶ LỆ KHÔNG MÉO) ---
+var mauTrungHoaDangChon = null;
+
+function batTatMenuKhungTrungHoa() {
+    var menu = document.getElementById('menuKhungTrungHoa');
+    if (menu) {
+        menu.style.display = (menu.style.display === 'none' || menu.style.display === '') ? 'block' : 'none';
+    }
+}
+
+// Tự động đóng menu nếu bấm ra ngoài
+document.addEventListener('click', function(e) {
+    var menu = document.getElementById('menuKhungTrungHoa');
+    if (menu && !menu.parentElement.contains(e.target)) {
+        menu.style.display = 'none';
+    }
+});
+
+function veKhungTrungHoa(loai) {
+    mauTrungHoaDangChon = loai;
+    var menu = document.getElementById('menuKhungTrungHoa');
+    if (menu) menu.style.display = 'none';
+
+    var c = document.getElementById('artCanvas') || document.querySelector('canvas');
+    var khungSoanThao = layKhungSoanThao();
+    if (!c) return;
+
+    // 1. Vẽ lên bảng vẽ phía trên
+    veChiTietKhungTrungHoa(c, loai);
+
+    // 2. Vẽ lại đúng kích thước thực tế của trang luận văn bên dưới để không bị méo
+    if (khungSoanThao) {
+        if (!khungSoanThao.dataset.oldPadding) {
+            khungSoanThao.dataset.oldPadding = window.getComputedStyle(khungSoanThao).padding;
+        }
+        var gocRong = c.width, gocCao = c.height;
+        c.width = khungSoanThao.offsetWidth || 750;
+        c.height = khungSoanThao.offsetHeight || 500;
+        veChiTietKhungTrungHoa(c, loai);
+        var anhSacNet = c.toDataURL("image/png");
+
+        // Trả lại kích thước gốc cho bảng vẽ
+        c.width = gocRong; c.height = gocCao;
+        veChiTietKhungTrungHoa(c, loai);
+
+        khungSoanThao.style.backgroundImage = "url('" + anhSacNet + "')";
+        khungSoanThao.style.backgroundSize = "100% 100%";
+        khungSoanThao.style.backgroundRepeat = "no-repeat";
+        khungSoanThao.style.backgroundColor = "#fffdf9";
+        khungSoanThao.style.boxShadow = "0 4px 15px rgba(0,0,0,0.08)";
+        khungSoanThao.style.padding = "58px 62px";
+        khungSoanThao.style.boxSizing = "border-box";
+        khungSoanThao.style.webkitPrintColorAdjust = "exact";
+        khungSoanThao.style.printColorAdjust = "exact";
+        khungSoanThao.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+}
+
+function veChiTietKhungTrungHoa(c, loai) {
+    var ctx = c.getContext('2d');
+    var w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.strokeStyle = '#854d0e';
+    ctx.fillStyle = '#854d0e';
+    ctx.lineCap = 'square';
+
+    var corners = [[20, 20, 1, 1], [w - 20, 20, -1, 1], [w - 20, h - 20, -1, -1], [20, h - 20, 1, -1]];
+
+    if (loai === 1) { // 1. Hồi Văn Vạn Tự (Chữ Vạn liên hoàn góc)
+        ctx.lineWidth = 2;
+        ctx.strokeRect(16, 16, w - 32, h - 32);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(24, 24, w - 48, h - 48);
+        corners.forEach(function(p) {
+          var x = p[0], y = p[1], dx = p[2], dy = p[3];
+            ctx.lineWidth = 1.8;
+            ctx.beginPath();
+            ctx.moveTo(x, y + dy*28); ctx.lineTo(x + dx*28, y + dy*28); ctx.lineTo(x + dx*28, y);
+            ctx.moveTo(x + dx*8, y + dy*20); ctx.lineTo(x + dx*20, y + dy*20); ctx.lineTo(x + dx*20, y + dy*8);
+            ctx.lineTo(x + dx*12, y + dy*8); ctx.lineTo(x + dx*12, y + dy*14);
+            ctx.stroke();
+        });
+    } else if (loai === 2) { // 2. Tứ Giác Như Ý (Góc mây Như Ý)
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(22, 22, w - 44, h - 44);
+        corners.forEach(function(p) {
+            var x = p[0], y = p[1], dx = p[2], dy = p[3];
+            ctx.fillStyle = '#fffdf9';
+            ctx.beginPath();
+            ctx.arc(x + dx*12, y + dy*12, 10, 0, Math.PI*2);
+            ctx.fill(); ctx.stroke();
+            ctx.beginPath();
+            ctx.arc(x + dx*24, y + dy*8, 6, 0, Math.PI*2);
+            ctx.arc(x + dx*8, y + dy*24, 6, 0, Math.PI*2);
+            ctx.fill(); ctx.stroke();
+        });
+    } else if (loai === 3) { // 3. Song Tuyến Minh Thanh (Viền sách cổ điển mực tàu)
+        ctx.strokeStyle = '#1e293b';
+        ctx.lineWidth = 3.5;
+        ctx.strokeRect(18, 18, w - 36, h - 36);
+        ctx.lineWidth = 1;
+        ctx.strokeRect(24, 24, w - 48, h - 48);
+        ctx.beginPath();
+        ctx.moveTo(24, 52); ctx.lineTo(w - 24, 52);
+        ctx.moveTo(24, h - 52); ctx.lineTo(w - 24, h - 52);
+        ctx.stroke();
+    } else if (loai === 4) { // 4. Song Ngư Cát Tường (Khung Bát Bửu)
+        ctx.strokeStyle = '#991b1b';
+        ctx.lineWidth = 1.8;
+        ctx.strokeRect(20, 20, w - 40, h - 40);
+        corners.forEach(function(p) {
+            var x = p[0] + p[2]*14, y = p[1] + p[3]*14;
+            ctx.beginPath(); ctx.arc(x, y, 12, 0, Math.PI*2); ctx.stroke();
+            ctx.beginPath(); ctx.arc(x, y, 6, 0, Math.PI*2); ctx.stroke();
+        });
+    } else if (loai === 5) { // 5. Song Hỷ Trùng Phùng (Hoa văn cung đình)
+        ctx.strokeStyle = '#b91c1c';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, 18, w - 36, h - 36);
+        ctx.setLineDash([8, 4]);
+        ctx.strokeRect(25, 25, w - 50, h - 50);
+        ctx.setLineDash([]);
+        corners.forEach(function(p) {
+            ctx.fillStyle = '#b91c1c';
+            ctx.fillRect(p[0] - 4, p[1] - 4, 8, 8);
+        });
+    } else if (loai === 6) { // 6. Tường Vân Bốn Góc (Mây lành cuộn tròn)
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(20, 20, w - 40, h - 40);
+        corners.forEach(function(p) {
+            var x = p[0], y = p[1], dx = p[2], dy = p[3];
+            for (var r = 6; r <= 24; r += 6) {
+                ctx.beginPath();
+                ctx.arc(x + dx*16, y + dy*16, r, 0, Math.PI*1.5);
+                ctx.stroke();
+            }
+        });
+    } else if (loai === 7) { // 7. Mai Lan Trúc Cúc (Cửa sổ đình tạ)
+        ctx.strokeStyle = '#3f6212';
+      ctx.lineWidth = 2;
+        ctx.strokeRect(16, 16, w - 32, h - 32);
+        ctx.lineWidth = 1.2;
+        ctx.strokeRect(28, 28, w - 56, h - 56);
+        corners.forEach(function(p) {
+            ctx.beginPath();
+            ctx.moveTo(p[0] - p[2]*4, p[1] - p[3]*4);
+            ctx.lineTo(p[0] + p[2]*8, p[1] + p[3]*8);
+            ctx.stroke();
+        });
+    } else if (loai === 8) { // 8. Kim Tiền Cổ Ngọc (Chuỗi đồng tiền cổ)
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(22, 22, w - 44, h - 44);
+        var pts = [[22, 22], [w - 22, 22], [22, h - 22], [w - 22, h - 22], [w/2, 22], [w/2, h - 22]];
+        pts.forEach(function(pt) {
+            ctx.fillStyle = '#fffdf9';
+            ctx.beginPath(); ctx.arc(pt[0], pt[1], 10, 0, Math.PI*2); ctx.fill(); ctx.stroke();
+            ctx.strokeRect(pt[0] - 4, pt[1] - 4, 8, 8);
+        });
+    } else if (loai === 9) { // 9. Bát Quái Văn Vương (Đường gấp khúc)
+        ctx.strokeStyle = '#1e3a8a';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(18, 18, w - 36, h - 36);
+        corners.forEach(function(p) {
+            var x = p[0], y = p[1], dx = p[2], dy = p[3];
+            for (var i = 0; i < 3; i++) {
+                ctx.beginPath();
+                ctx.moveTo(x + dx*(6 + i*5), y + dy*26);
+                ctx.lineTo(x + dx*(6 + i*5), y + dy*(6 + i*5));
+                ctx.lineTo(x + dx*26, y + dy*(6 + i*5));
+                ctx.stroke();
+            }
+        });
+    } else if (loai === 10) { // 10. Liên Hoa Bảo Tướng (Hoa sen thiền môn)
+        ctx.strokeStyle = '#9d174d';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(22, 22, w - 44, h - 44);
+        var senPts = [[28, 28], [w - 28, 28], [28, h - 28], [w - 28, h - 28], [w/2, 22], [w/2, h - 22]];
+        senPts.forEach(function(sp) {
+            for (var i = 0; i < 8; i++) {
+                ctx.save();
+                ctx.translate(sp[0], sp[1]);
+                ctx.rotate((i * Math.PI) / 4);
+                ctx.beginPath();
+                ctx.ellipse(0, -9, 3.5, 9, 0, 0, Math.PI * 2);
+                ctx.fillStyle = '#fff1f2';
+                ctx.fill(); ctx.stroke();
+                ctx.restore();
+            }
+        });
+    }
+    ctx.restore();
 }
 </script>
 </body>
