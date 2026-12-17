@@ -9,6 +9,12 @@
   <title>Trợ Lý Nghiên Cứu Luận Văn & Đồ Án Đa Ngôn Ngữ</title>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#1e3a8a">
+  <script>
+  const linkFont = document.createElement('link');
+  linkFont.rel = 'stylesheet';
+  linkFont.href ='https://fonts.googleapis.com' + '/css2?family=Dancing+Script:wght@400;700&display=swap&subset=vietnamese';
+  document.head.appendChild(linkFont);
+</script>
   <style>
     :root { --primary: #1e3a8a; --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --text: #1e293b; }
     * { box-sizing: border-box; }
@@ -2603,11 +2609,6 @@ function chupAnhTuCamera() {
     xuLyDocFileVaAnh({ target: { files: [fileAnhChup], value: "" } });
   }, "image/jpeg", 0.92);
 }
-</script>
-<script>
-  const sMammoth = document.createElement('script');
-  sMammoth.src = 'https://' + 'cdnjs.cloudflare.com' + '/ajax/libs/mammoth/1.13.0/mammoth.browser.min.js';
-  document.head.appendChild(sMammoth);
 </script>
 </body>
 </html>
