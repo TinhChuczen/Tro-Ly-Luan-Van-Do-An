@@ -2707,7 +2707,7 @@ function chupAnhTuCamera() {
 2. Nếu đây là tranh vẽ, tác phẩm nghệ thuật hoặc hình ảnh minh họa: hãy miêu tả chi tiết cảnh vật, nhân vật, đường nét, màu sắc, bố cục, cảm xúc và thông điệp ý nghĩa của bức tranh bằng tiếng Việt mạch lạc để làm tư liệu viết bài luận.
 ${userTopic}`;
 
-    const apiPath = '/v1beta/models/gemini-2.5-flash:generateContent?key=';
+   const apiPath = '/v1beta/models/gemini-3.5-flash-lite:generateContent?key=';
     const apiUrl = 'https://' + 'generativelanguage.' + 'googleapis.com' + apiPath + apiKey;
     const response = await fetch(apiUrl, {
       method: 'POST',
