@@ -2622,6 +2622,7 @@ function chupAnhTuCamera() {
 (function() {
  const workerPath = '/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
   pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://' + 'cdnjs.' + 'cloudflare.com' + workerPath;
+  const ideaBox = document.getElementById('ideaLineInput');
   const keywordInput = document.getElementById('bookKeywordFilter');
   const statusSpan = document.getElementById('bookProcessStatus');
   function getSavedGeminiKey() {
