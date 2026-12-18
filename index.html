@@ -1407,7 +1407,7 @@ function toggleVoiceDictation(e) {
     const apiKey = (keyInput ? keyInput.value.trim() : '') || localStorage.getItem('gemini_api_key') || '';
    const ideaBox = document.getElementById('aiIdeaInput') || document.querySelector('input[placeholder*="ý tưởng"], textarea[placeholder*="ý tưởng"]');
     const idea = ideaBox ? ideaBox.value.trim() : '';
-    const editor = document.getElementById('editor') || document.querySelector('textarea');
+   const editor = document.getElementById('chapterContent');
     const btn = event && event.currentTarget ? event.currentTarget : null;
 
     if (!apiKey) {
