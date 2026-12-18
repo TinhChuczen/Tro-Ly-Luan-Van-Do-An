@@ -2618,19 +2618,12 @@ function chupAnhTuCamera() {
 }
 </script>
   <!-- THƯ VIỆN ĐỌC FILE PDF VÀ WORD CHUẨN -->
-<script src="https://cloudflare.com"></script>
-<script src="https://cloudflare.com"></script>
-
 <script>
 (function() {
-  if (window.pdfjsLib) {
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
-  }
-
-  const ideaBox = document.getElementById('ideaLineInput');
+ const workerPath = '/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://' + 'cdnjs.' + 'cloudflare.com' + workerPath;
   const keywordInput = document.getElementById('bookKeywordFilter');
   const statusSpan = document.getElementById('bookProcessStatus');
-
   function getSavedGeminiKey() {
     for (let i = 0; i < localStorage.length; i++) {
       const val = localStorage.getItem(localStorage.key(i));
@@ -2714,7 +2707,8 @@ function chupAnhTuCamera() {
 2. Nếu đây là tranh vẽ, tác phẩm nghệ thuật hoặc hình ảnh minh họa: hãy miêu tả chi tiết cảnh vật, nhân vật, đường nét, màu sắc, bố cục, cảm xúc và thông điệp ý nghĩa của bức tranh bằng tiếng Việt mạch lạc để làm tư liệu viết bài luận.
 ${userTopic}`;
 
-    const apiUrl = 'https://googleapis.com' + apiKey;
+    const apiPath = '/v1beta/models/gemini-2.5-flash:generateContent?key=';
+    const apiUrl = 'https://' + 'generativelanguage.' + 'googleapis.com' + apiPath + apiKey;
     const response = await fetch(apiUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
