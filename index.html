@@ -106,6 +106,13 @@
   </div>
 
   <textarea id="ideaLineInput" rows="6" placeholder="Bấm Mic để đọc ý tưởng, hoặc tải file / chụp sách / nạp kinh điển dài vào đây..." style="width: 100%; min-height: 130px; padding: 10px; border-radius: 6px; border: 1px solid #cbd5e1; font-size: 14px; line-height: 1.5; resize: vertical; box-sizing: border-box; margin-bottom: 6px;"></textarea>
+ <!-- Ô NHẬP TỪ KHÓA LỌC NỘI DUNG SÁCH & GỢI Ý PHÂN TÍCH TRANH -->
+<div style="margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+  <input type="text" id="bookKeywordFilter" 
+    placeholder="🔍 Nhập từ khóa cần lọc trong sách hoặc gợi ý nhìn tranh (Để trống = lấy hết)" 
+    style="flex: 1; min-width: 240px; padding: 8px 12px; border: 1.5px solid #d97706; border-radius: 6px; font-size: 14px; background: #fffbeb;">
+  <span id="bookProcessStatus" style="font-size: 13px; color: #b45309; font-weight: bold;"></span>
+</div> 
      <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center;"> 
     <button type="button" onclick="voiceToIdea()" id="ideaMicBtn" style="background: #0284c7; color: white; border: none; padding: 9px 14px; border-radius: 6px; font-weight: bold; cursor: pointer;">🎙️ Đọc Ý Tưởng</button>
     <input type="file" id="uploadTaiLieuInput" accept=".txt,.docx,.pdf,image/*" capture="environment" style="display: none;" onchange="xuLyDocFileVaAnh(event)">
@@ -2609,6 +2616,177 @@ function chupAnhTuCamera() {
     xuLyDocFileVaAnh({ target: { files: [fileAnhChup], value: "" } });
   }, "image/jpeg", 0.92);
 }
+</script>
+  <!-- THƯ VIỆN ĐỌC FILE PDF VÀ WORD CHUẨN -->
+<script src="https://cloudflare.com"></script>
+<script src="https://cloudflare.com"></script>
+
+<script>
+(function() {
+  if (window.pdfjsLib) {
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cloudflare.com';
+  }
+
+  const ideaBox = document.getElementById('ideaLineInput');
+  const keywordInput = document.getElementById('bookKeywordFilter');
+  const statusSpan = document.getElementById('bookProcessStatus');
+
+  function getSavedGeminiKey() {
+    for (let i = 0; i < localStorage.length; i++) {
+      const val = localStorage.getItem(localStorage.key(i));
+      if (val && val.startsWith('AIzaSy')) return val.trim();
+    }
+    const keyInput = document.querySelector('input[type="password"], input[placeholder*="Key"], input[placeholder*="API"]');
+    return keyInput ? keyInput.value.trim() : '';
+  }
+
+  function filterContentByKeyword(fullText) {
+    const rawKeywords = keywordInput ? keywordInput.value.trim() : '';
+    if (!rawKeywords) return fullText;
+
+    const keywords = rawKeywords.split(',').map(k => k.trim().toLowerCase()).filter(k => k.length > 0);
+    const paragraphs = fullText.split(/\n+/).map(p => p.trim()).filter(p => p.length > 0);
+    const matched = [];
+
+    for (let i = 0; i < paragraphs.length; i++) {
+      const pLower = paragraphs[i].toLowerCase();
+      if (keywords.some(kw => pLower.includes(kw))) {
+        matched.push(paragraphs[i] + (paragraphs[i + 1] ? '\n' + paragraphs[i + 1] : ''));
+      }
+    }
+
+    if (matched.length === 0) {
+      return `⚠️ Không tìm thấy từ khóa "${rawKeywords}". Dưới đây là phần mở đầu:\n\n` + fullText.slice(0, 3000);
+    }
+    return `📌 KẾT QUẢ LỌC [${rawKeywords.toUpperCase()}] (${matched.length} đoạn):\n\n` + matched.join('\n\n---\n\n');
+  }
+
+  function pushTextToIdeaBox(extractedText, sourceName) {
+    if (!ideaBox) return;
+    const header = `--- Nguồn: ${sourceName} ---\n`;
+    ideaBox.value = (ideaBox.value ? ideaBox.value + '\n\n' : '') + header + extractedText;
+    if (statusSpan) statusSpan.textContent = '✅ Đã nạp xong!';
+  }
+
+  async function readPdfFile(file) {
+    const arrayBuffer = await file.arrayBuffer();
+    const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+    let combinedText = '';
+    const maxPages = Math.min(pdf.numPages, 150);
+
+    for (let pageNum = 1; pageNum <= maxPages; pageNum++) {
+      if (statusSpan) statusSpan.textContent = `⏳ Đang đọc trang ${pageNum}/${maxPages}...`;
+      const page = await pdf.getPage(pageNum);
+      const textContent = await page.getTextContent();
+      const pageStrings = textContent.items.map(item => item.str).join(' ');
+      if (pageStrings.trim()) combinedText += `\n[Trang ${pageNum}]\n` + pageStrings;
+    }
+
+    if (combinedText.trim().length < 30) {
+      throw new Error('File PDF này là dạng ảnh chụp (scan). Bạn hãy chụp màn hình trang sách rồi tải ảnh lên để AI đọc nhé!');
+    }
+      return filterContentByKeyword(combinedText);
+  }
+
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = () => resolve(reader.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
+  async function analyzeImageWithGemini(file) {
+    const apiKey = getSavedGeminiKey();
+    if (!apiKey) {
+      throw new Error('Bạn chưa nhập/lưu Mã API Gemini ở ô phía trên nên AI chưa thể nhìn tranh/ảnh. Hãy dán Key và bấm "Lưu Key" trước nhé!');
+    }
+
+    if (statusSpan) statusSpan.textContent = '🎨 AI đang quan sát hình ảnh / trang sách...';
+    const base64Data = await fileToBase64(file);
+    const userTopic = keywordInput && keywordInput.value.trim() 
+      ? `Hãy tập trung phân tích khía cạnh hoặc tìm nội dung liên quan đến: "${keywordInput.value.trim()}".` 
+      : '';
+
+    const promptText = `Hãy quan sát thật kỹ hình ảnh này:
+1. Nếu đây là trang sách, tài liệu hoặc có chữ viết: hãy chép lại đầy đủ và chính xác toàn bộ nội dung chữ trong ảnh.
+2. Nếu đây là tranh vẽ, tác phẩm nghệ thuật hoặc hình ảnh minh họa: hãy miêu tả chi tiết cảnh vật, nhân vật, đường nét, màu sắc, bố cục, cảm xúc và thông điệp ý nghĩa của bức tranh bằng tiếng Việt mạch lạc để làm tư liệu viết bài luận.
+${userTopic}`;
+
+    const apiUrl = 'https://googleapis.com' + apiKey;
+    const response = await fetch(apiUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          parts: [
+            { text: promptText },
+            { inline_data: { mime_type: file.type || 'image/jpeg', data: base64Data } }
+          ]
+        }]
+      })
+    });
+
+    const data = await response.json();
+    if (!response.ok) {
+      throw new Error(data.error?.message || 'Lỗi kết nối Gemini khi đọc hình ảnh.');
+    }
+    return data.candidates?.[0]?.content?.parts?.[0]?.text || 'Không nhận diện được nội dung hình ảnh.';
+  }
+
+  // Hàm xử lý chung cho cả Tải File lẫn Chụp Camera
+  async function handleFilesUnified(filesList) {
+    const files = Array.from(filesList);
+    for (const file of files) {
+      const fileName = file.name.toLowerCase();
+      try {
+        if (statusSpan) statusSpan.textContent = `⏳ Đang xử lý: ${file.name}...`;
+
+        if (fileName.endsWith('.txt') || fileName.endsWith('.md')) {
+          const text = await file.text();
+          pushTextToIdeaBox(filterContentByKeyword(text), file.name);
+        } 
+        else if (fileName.endsWith('.docx')) {
+          const arrayBuffer = await file.arrayBuffer();
+          const res = await mammoth.extractRawText({ arrayBuffer });
+          pushTextToIdeaBox(filterContentByKeyword(res.value), file.name);
+        }
+          else if (fileName.endsWith('.pdf')) {
+          const text = await readPdfFile(file);
+          pushTextToIdeaBox(text, file.name);
+        } 
+        else if (file.type.startsWith('image/') || /\.(jpg|jpeg|png|webp|bmp)$/i.test(fileName)) {
+          const description = await analyzeImageWithGemini(file);
+          pushTextToIdeaBox(description, `Hình ảnh: ${file.name}`);
+        } 
+        else {
+          alert(`Định dạng "${file.name}" chưa hỗ trợ. Hãy dùng Word (.docx), PDF, TXT hoặc Hình ảnh (.jpg, .png).`);
+          if (statusSpan) statusSpan.textContent = '';
+        }
+      } catch (err) {
+        alert('Thông báo: ' + err.message);
+        if (statusSpan) statusSpan.textContent = '❌ Lỗi xử lý';
+      }
+    }
+  }
+
+  // 1. Thay thế hàm cũ xuLyDocFileVaAnh để nút Camera chụp xong tự chạy vào bộ xử lý mới
+  window.xuLyDocFileVaAnh = function(event) {
+    if (event && event.target && event.target.files) {
+      handleFilesUnified(event.target.files);
+    }
+  };
+
+  // 2. Bắt sự kiện khi người dùng bấm nút Tải File / Chụp Sách
+  document.addEventListener('change', function(e) {
+    const input = e.target;
+    if (!input || input.type !== 'file' || !input.files || input.files.length === 0) return;
+    e.stopImmediatePropagation();
+    handleFilesUnified(input.files);
+    input.value = '';
+  }, true);
+})();
 </script>
 </body>
 </html>
