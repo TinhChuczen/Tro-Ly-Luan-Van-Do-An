@@ -2799,5 +2799,149 @@ ${userTopic}`;
     <a href="https://s.lazada.vn/s.Z5mcgU?t=p-iEi6beS-s24ABDvC" target="_blank" rel="noopener noreferrer" style="background: #ffffff; border: 1px solid #d8cbb8; color: #4a3525; text-decoration: none; padding: 7px 14px; border-radius: 20px; font-size: 0.88rem; font-weight: 600;">🌀 Quạt tích điện di động 8 inch →</a>
   </div>
 </div>
+  <!-- GÓC TRỢ LÝ AI HƯỚNG DẪN NGƯỜI DÙNG -->
+<style>
+  #ai-guide-btn {
+    position: fixed; left: 16px; bottom: 16px; z-index: 9999;
+    background: linear-gradient(135deg, #2563eb, #1d4ed8); color: #fff;
+    border: none; border-radius: 50px; padding: 12px 18px;
+    font-size: 15px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  #ai-guide-box {
+    display: none; position: fixed; left: 16px; bottom: 72px; z-index: 9999;
+    width: 340px; max-width: calc(100vw - 32px); background: #fff;
+    border: 2px solid #2563eb; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 8px 28px rgba(0,0,0,0.28); font-family: sans-serif;
+  }
+  #ai-guide-head {
+    background: #1d4ed8; color: #fff; padding: 10px 14px;
+    font-weight: 700; display: flex; justify-content: space-between; align-items: center;
+  }
+  #ai-guide-msgs {
+    height: 250px; overflow-y: auto; padding: 12px; background: #f8fafc;
+    color: #1e293b; font-size: 14px; line-height: 1.5;
+  }
+  .ai-msg { margin-bottom: 10px; padding: 8px 11px; border-radius: 10px; font-weight: 600; }
+  .ai-bot { background: #e0e7ff; color: #1e1b4b; }
+  .ai-usr { background: #fef3c7; color: #271503; text-align: right; }
+  #ai-quick-tags { padding: 6px 10px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; flex-wrap: wrap; gap: 5px; }
+  .ai-tag {
+    background: #eff6ff; color: #1d4ed8; border: 1px solid #93c5fd;
+    border-radius: 12px; padding: 4px 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  #ai-guide-form { display: flex; border-top: 1px solid #cbd5e1; }
+  #ai-guide-inp {
+    flex: 1; border: none; padding: 10px; font-size: 14px; font-weight: 600; color: #1e293b; outline: none;
+  }
+  #ai-guide-send {
+    background: #2563eb; color: #fff; border: none; padding: 0 14px; font-weight: 700; cursor: pointer;
+  }
+</style>
+
+<button id="ai-guide-btn" onclick="toggleAiGuide()">💬 Hỏi Trợ Lý AI</button>
+
+<div id="ai-guide-box">
+  <div id="ai-guide-head">
+    <span>🤖 Trợ Lý Hướng Dẫn Sử Dụng</span>
+    <span style="cursor:pointer;font-size:18px;" onclick="toggleAiGuide()">✖</span>
+  </div>
+  <div id="ai-guide-msgs">
+    <div class="ai-msg ai-bot">Xin chào! Bạn cần hướng dẫn cách lấy mã AI, viết luận văn, đọc giọng nói hay xuất file ạ?</div>
+  </div>
+  <div id="ai-quick-tags">
+    <button class="ai-tag" onclick="askPreset('Cách lấy mã AI miễn phí?')">🔑 Lấy mã AI</button>
+    <button class="ai-tag" onclick="askPreset('Cách viết bài luận bằng AI?')">🪄 Viết bài AI</button>
+    <button class="ai-tag" onclick="askPreset('Cách tải bài ra Word hoặc PDF?')">📄 Xuất file</button>
+    <button class="ai-tag" onclick="askPreset('Cách quét trùng lặp đạo văn?')">🔍 Quét đạo văn</button>
+  </div>
+  <form id="ai-guide-form" onsubmit="sendAiGuide(event)">
+    <input id="ai-guide-inp" type="text" placeholder="Nhập câu hỏi hướng dẫn..." required />
+    <button id="ai-guide-send" type="submit">Gửi</button>
+  </form>
+</div>
+
+<script>
+  function toggleAiGuide() {
+    const box = document.getElementById('ai-guide-box');
+    box.style.display = box.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function addGuideMsg(text, isUser) {
+    const wrap = document.getElementById('ai-guide-msgs');
+    const div = document.createElement('div');
+    div.className = 'ai-msg ' + (isUser ? 'ai-usr' : 'ai-bot');
+    div.textContent = text;
+    wrap.appendChild(div);
+    wrap.scrollTop = wrap.scrollHeight;
+  }
+
+  function getSavedGeminiKey() {
+    for (let i = 0; i < localStorage.length; i++) {
+      const val = localStorage.getItem(localStorage.key(i)) || '';
+      if (val.trim().startsWith('AIza')) return val.trim();
+    }
+    return '';
+  }
+
+  function getBuiltInReply(q) {
+    const s = q.toLowerCase();
+    if (s.includes('mã') || s.includes('key') || s.includes('gmail')) {
+      return 'Bước 1: Bấm nút cam "Lấy Mã Miễn Phí (Gmail)" và đăng nhập Gmail. Bước 2: Chọn Get API key -> Create API key rồi sao chép. Bước 3: Dán vào ô Ý Tưởng Của Bạn và bấm "Lưu Key".';
+    }
+    if (s.includes('viết') || s.includes('luận') || s.includes('giọng') || s.includes('nói')) {
+      return 'Bạn bấm "Đọc Ý Tưởng" hoặc gõ vài dòng gợi ý vào ô trên cùng, sau đó bấm nút tím "AI Viết Thành Bài Luận" để hệ thống tự triển khai văn bản xuống trang giấy.';
+    }
+    if (s.includes('word') || s.includes('pdf') || s.includes('tải') || s.includes('xuất') || s.includes('lưu')) {
+      return 'Bài viết tự động lưu trên máy của bạn. Để tải về, bạn bấm nút xanh "Tải Word (.docx)" hoặc nút đỏ "Tải PDF" ở thanh công cụ giữa màn hình.';
+    }
+    if (s.includes('trùng') || s.includes('đạo văn') || s.includes('quét')) {
+      return 'Bạn bấm nút "Quét Trùng Lặp / Đạo Văn" ở góc trên màn hình, dán bài viết của bạn vào ô 1 và tài liệu gốc vào ô 2 rồi bấm "Bắt Đầu Quét" để kiểm tra tỷ lệ giống nhau.';
+    }
+    return '';
+  }
+
+  function askPreset(q) {
+    document.getElementById('ai-guide-inp').value = q;
+    sendAiGuide(new Event('submit'));
+  }
+
+  async function sendAiGuide(e) {
+    e.preventDefault();
+    const inp = document.getElementById('ai-guide-inp');
+    const q = inp.value.trim();
+    if (!q) return;
+    addGuideMsg(q, true);
+    inp.value = '';
+
+    const localAns = getBuiltInReply(q);
+    if (localAns) {
+      addGuideMsg(localAns, false);
+      return;
+    }
+
+    const apiKey = getSavedGeminiKey();
+    if (!apiKey) {
+      addGuideMsg('Bạn hãy dán mã Gemini API Key miễn phí vào ô "Lưu Key" trên trang web để mình trả lời các câu hỏi chi tiết hơn nhé!', false);
+      return;
+    }
+      addGuideMsg('Đang tìm câu trả lời...', false);
+    try {
+      const endpoint = 'https://' + 'generativelanguage' + '.' + 'googleapis' + '.' + 'com' + '/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(apiKey);
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: 'Bạn là trợ lý hướng dẫn sử dụng trang web Trợ Lý Nghiên Cứu Luận Văn & Đồ Án (soạn thảo đa ngôn ngữ, đọc giọng nói, nạp kinh điển, dịch thuật, vẽ hoa sen/chú tiểu, quét đạo văn, xuất Word/PDF). Hãy trả lời ngắn gọn, dễ hiểu bằng tiếng Việt: ' + q }] }]
+        })
+      });
+      const data = await res.json();
+      const reply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Xin lỗi, hiện chưa nhận được phản hồi. Bạn thử kiểm tra lại mã Key nhé.';
+      document.getElementById('ai-guide-msgs').lastChild.textContent = reply;
+    } catch (err) {
+      document.getElementById('ai-guide-msgs').lastChild.textContent = 'Lỗi kết nối mạng hoặc mã API chưa hợp lệ.';
+    }
+  }
+</script>
 </body>
 </html>
