@@ -2943,5 +2943,173 @@ ${userTopic}`;
     }
   }
 </script>
+  <!-- NÚT & BẢNG TRA CỨU THƯ VIỆN HỌC THUẬT QUỐC GIA & QUỐC TẾ (300+ NGÀNH) -->
+<style>
+  #btn-academic-vault {
+    background: linear-gradient(135deg, #047857, #065f46);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 8px;
+    margin-top: 6px;
+    box-shadow: 0 3px 10px rgba(4, 120, 87, 0.25);
+    vertical-align: middle;
+  }
+  #btn-academic-vault:hover { opacity: 0.92; }
+  #modal-academic-vault {
+    display: none; position: fixed; inset: 0; z-index: 10000;
+    background: rgba(0, 0, 0, 0.6); padding: 16px; overflow-y: auto;
+    font-family: sans-serif;
+  }
+  #vault-card {
+    max-width: 780px; margin: 24px auto; background: #ffffff;
+    border: 2px solid #047857; border-radius: 14px; overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  }
+  #vault-head {
+    background: #065f46; color: #ffffff; padding: 14px 18px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-weight: 700; font-size: 16px;
+  }
+  #vault-search {
+    width: 100%; box-sizing: border-box; padding: 11px 14px;
+    border: none; border-bottom: 2px solid #d1fae5;
+    font-size: 14px; font-weight: 700; color: #1e293b; outline: none;
+    background: #f0fdf4;
+  }
+  #vault-body {
+    padding: 14px 18px; max-height: 68vh; overflow-y: auto; color: #1e293b;
+  }
+  .vault-group {
+    margin-bottom: 14px; border: 1px solid #cbd5e1; border-radius: 10px;
+    padding: 10px 14px; background: #f8fafc;
+  }
+  .vault-title {
+    font-size: 15px; font-weight: 700; color: #065f46; margin-bottom: 6px;
+  }
+  .vault-desc {
+    font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 8px;
+  }
+  .vault-links { display: flex; flex-wrap: wrap; gap: 6px; }
+  .vault-link {
+    display: inline-block; background: #ffffff; color: #1d4ed8;
+    border: 1px solid #93c5fd; border-radius: 6px; padding: 5px 10px;
+    font-size: 13px; font-weight: 700; text-decoration: none;
+  }
+  .vault-link:hover { background: #eff6ff; }
+</style>
+
+<div id="modal-academic-vault" onclick="if(event.target===this) toggleAcademicVault()">
+  <div id="vault-card">
+    <div id="vault-head">
+      <span>🏛️ Thư Viện Học Thuật Quốc Gia & Quốc Tế (300+ Ngành)</span>
+      <span style="cursor:pointer; font-size:20px;" onclick="toggleAcademicVault()">✖</span>
+    </div>
+    <input id="vault-search" type="text" onkeyup="filterAcademicVault()" placeholder="🔍 Nhập tên ngành (VD: Luật, Kinh tế, Y dược, Công nghệ, Sư phạm, Văn học...)">
+    <div id="vault-body">
+
+      <div class="vault-group">
+        <div class="vault-title">1. Thư Viện Luận Văn, Tạp Chí Khoa Học & Học Liệu Mở (Đa Ngành)</div>
+        <div class="vault-desc">Phục vụ toàn bộ 24 lĩnh vực & 300+ ngành đại học, cao học, nghiên cứu sinh:</div>
+        <div class="vault-links">
+          <a class="vault-link" href="https://google.com" target="_blank" rel="noopener">Google Scholar (Quốc tế)</a>
+          <a class="vault-link" href="https://vjol.info.vn" target="_blank" rel="noopener">Tạp chí Khoa học Việt Nam (VJOL)</a>
+          <a class="vault-link" href="https://nlv.gov.vn" target="_blank" rel="noopener">Thư viện Quốc gia Việt Nam</a>
+          <a class="vault-link" href="http://voer.edu.vn" target="_blank" rel="noopener">Học liệu Mở Việt Nam (VOER)</a>
+          <a class="vault-link" href="https://researchgate.net" target="_blank" rel="noopener">ResearchGate</a>
+          <a class="vault-link" href="https://doaj.org" target="_blank" rel="noopener">Tạp chí Mở Quốc tế (DOAJ)</a>
+        </div>
+      </div>
+
+      <div class="vault-group">
+        <div class="vault-title">2. Khối Ngành Luật, Pháp Lý, Hành Chính & Quản Lý Nhà Nước</div>
+        <div class="vault-desc">Luật Kinh tế, Luật Dân sự, Luật Hình sự, Hành chính công, Chính trị học:</div>
+        <div class="vault-links">
+          <a class="vault-link" href="https://vbpl.vn" target="_blank" rel="noopener">CSDL Quốc gia Văn bản Pháp luật</a>
+          <a class="vault-link" href="https://chinhphu.vn" target="_blank" rel="noopener">Văn bản Chính phủ</a>
+          <a class="vault-link" href="https://toaan.gov.vn" target="_blank" rel="noopener">Kho Án Lệ Tòa Án Tối Cao</a>
+          <a class="vault-link" href="https://toaan.gov.vn" target="_blank" rel="noopener">Cổng Công Bố Bản Án</a>
+          <a class="vault-link" href="https://thuvienphapluat.vn" target="_blank" rel="noopener">Thư Viện Pháp Luật</a>
+          <a class="vault-link" href="http://lapphap.vn" target="_blank" rel="noopener">Tạp chí Nghiên cứu Lập pháp</a>
+        </div>
+      </div>
+
+      <div class="vault-group">
+        <div class="vault-title">3. Khối Ngành Kinh Tế, Tài Chính, Quản Trị, Marketing & Thống Kê</div>
+        <div class="vault-desc">Quản trị kinh doanh, Kế toán, Kiểm toán, Ngân hàng, Thương mại, Logistics, Du lịch:</div>
+        <div class="vault-links">
+          <a class="vault-link" href="https://gso.gov.vn" target="_blank" rel="noopener">Tổng cục Thống kê Việt Nam</a>
+          <a class="vault-link" href="https://sbv.gov.vn" target="_blank" rel="noopener">Ngân hàng Nhà nước VN</a>
+          <a class="vault-link" href="https://worldbank.org" target="_blank" rel="noopener">Dữ liệu Ngân hàng Thế giới</a>
+          <a class="vault-link" href="https://ssrn.com" target="_blank" rel="noopener">Kho Nghiên cứu Kinh tế SSRN</a>
+        </div>
+      </div>
+
+      <div class="vault-group">
+        <div class="vault-title">4. Khối Ngành Y Khoa, Dược Học, Điều Dưỡng & Khoa Học Sự Sống</div>
+        <div class="vault-desc">Y đa khoa, Y học cổ truyền, Dược học, Y tế công cộng, Dinh dưỡng, Sinh học:</div>
+        <div class="vault-links">
+          <a class="vault-link" href="https://nih.gov" target="_blank" rel="noopener">PubMed (Y Sinh Quốc tế)</a>
+          <a class="vault-link" href="https://moh.gov.vn" target="_blank" rel="noopener">Cổng Thông tin Bộ Y tế</a>
+          <a class="vault-link" href="https://who.int" target="_blank" rel="noopener">Tổ chức Y tế Thế giới (WHO)</a>
+        </div>
+      </div>
+
+      <div class="vault-group">
+        <div class="vault-title">5. Khối Ngành Công Nghệ Thông Tin, AI, Kỹ Thuật, Xây Dựng & Nông Nghiệp</div>
+        <div class="vault-desc">Khoa học máy tính, Phần mềm, Cơ khí, Điện tử, Kiến trúc, Môi trường, Nông - Lâm - Ngư:</div>
+        <div class="vault-links">
+          <a class="vault-link" href="https://arxiv.org" target="_blank" rel="noopener">arXiv (Khoa học & AI)</a>
+          <a class="vault-link" href="https://ieee.org" target="_blank" rel="noopener">IEEE Xplore (Kỹ thuật)</a>
+          <a class="vault-link" href="https://sciencedirect.com" target="_blank" rel="noopener">ScienceDirect</a>
+          <a class="vault-link" href="https://fao.org" target="_blank" rel="noopener">Tổ chức Lương Nông (FAO)</a>
+        </div>
+      </div>
+
+      <div class="vault-group">
+        <div class="vault-title">6. Khối Ngành Sư Phạm, Ngôn Ngữ, Văn Học, Lịch Sử, Tâm Lý & Tôn Giáo</div>
+        <div class="vault-desc">Sư phạm các bộ môn, Ngôn ngữ Anh/Trung/Hàn/Nhật, Hán Nôm, Triết học, Xã hội học:</div>
+        <div class="vault-links">
+          <a class="vault-link" href="https://ed.gov" target="_blank" rel="noopener">Thư viện Giáo dục ERIC</a>
+          <a class="vault-link" href="https://jstor.org" target="_blank" rel="noopener">Kho Nhân văn JSTOR</a>
+          <a class="vault-link" href="https://nomfoundation.org" target="_blank" rel="noopener">Hội Bảo tồn Di sản Chữ Nôm</a>
+          <a class="vault-link" href="https://dila.edu.tw" target="_blank" rel="noopener">Đại Tạng Kinh CBETA</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleAcademicVault() {
+    const m = document.getElementById('modal-academic-vault');
+    m.style.display = m.style.display === 'block' ? 'none' : 'block';
+  }
+
+  function filterAcademicVault() {
+    const kw = document.getElementById('vault-search').value.toLowerCase();
+    document.querySelectorAll('#vault-body .vault-group').forEach(grp => {
+      grp.style.display = grp.textContent.toLowerCase().includes(kw) ? 'block' : 'none';
+    });
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const btns = Array.from(document.querySelectorAll('button'));
+    const kinhBtn = btns.find(b => b.textContent.includes('Kho Kinh Điển'));
+    if (kinhBtn && !document.getElementById('btn-academic-vault')) {
+      const vaultBtn = document.createElement('button');
+      vaultBtn.id = 'btn-academic-vault';
+      vaultBtn.type = 'button';
+      vaultBtn.textContent = '🏛️ Thư Viện Học Thuật Quốc Gia & Quốc Tế (300+ Ngành)';
+      vaultBtn.onclick = toggleAcademicVault;
+      kinhBtn.insertAdjacentElement('afterend', vaultBtn);
+    }
+  });
+</script>
 </body>
 </html>
