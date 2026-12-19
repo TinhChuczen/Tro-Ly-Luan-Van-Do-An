@@ -88,50 +88,19 @@
       ✨ Tạo Tiêu Đề
     </button>
   </div>
-<!-- Khung nút dịch vụ sửa chữa toàn quốc -->
-<div style="max-width: 780px; margin: 10px auto; padding: 10px 14px; background: #fffbeb; border: 1.5px solid #d97706; border-radius: 10px; font-family: sans-serif; text-align: center;">
-  <div style="font-size: 13px; font-weight: 700; color: #271503; margin-bottom: 8px;">
-    🛠️ Dịch Vụ Sửa Chữa Máy Tính, Điện Thoại & MacBook Toàn Quốc
+<!-- Khung nút đặt lịch sửa chữa toàn quốc cỡ lớn -->
+<div style="max-width: 780px; margin: 12px auto; padding: 14px 16px; background: #fffbeb; border: 2px solid #d97706; border-radius: 12px; font-family: sans-serif; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.06);">
+  <div style="font-size: 14px; font-weight: 700; color: #271503; margin-bottom: 6px;">
+    🛠️ Dịch Vụ Sửa Chữa Laptop, Điện Thoại & MacBook Toàn Quốc
   </div>
-  <button onclick="document.getElementById('bangSuaChuaToanQuoc').style.display='block'" style="padding: 9px 18px; background: #b45309; color: #ffffff; border: none; border-radius: 6px; font-weight: 700; font-size: 14px; cursor: pointer;">
-    👉 Xem Bảng Dịch Vụ & Chọn Khu Vực Gần Bạn
+  <div style="font-size: 12.5px; color: #78350f; margin-bottom: 10px;">
+    Hỗ trợ kiểm tra miễn phí • Chọn chi nhánh gần bạn (TP.HCM, Hà Nội, Bình Dương, Đồng Nai, Cần Thơ, Đà Nẵng...)
+  </div>
+  <button onclick="moLinkHoaHongSuaChua()" style="width: 100%; max-width: 480px; padding: 13px 20px; background: #dc2626; color: #ffffff; border: none; border-radius: 8px; font-weight: 700; font-size: 15.5px; cursor: pointer; box-shadow: 0 3px 6px rgba(220, 38, 38, 0.3);">
+    📅 ĐẶT LỊCH SỬA CHỮA & CHỌN KHU VỰC NGAY
   </button>
-</div>
-
-<!-- Bảng thông tin chi tiết hiện ra khi bấm nút -->
-<div id="bangSuaChuaToanQuoc" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); z-index: 9999; font-family: sans-serif; overflow-y: auto;">
-  <div style="background: #fffbeb; border: 2px solid #b45309; border-radius: 12px; max-width: 520px; margin: 40px auto; padding: 18px; color: #271503; position: relative;">
-    <button onclick="document.getElementById('bangSuaChuaToanQuoc').style.display='none'" style="position: absolute; top: 10px; right: 12px; background: #78350f; color: #fff; border: none; border-radius: 6px; padding: 4px 10px; font-weight: bold; cursor: pointer;">✕ Đóng</button>
-    
-    <h3 style="margin-top: 0; color: #92400e; font-size: 17px;">🛠️ Sửa Chữa & Bảo Hành Thiết Bị Toàn Quốc</h3>
-    <p style="font-size: 13.5px; line-height: 1.5; margin-bottom: 10px;">
-      Hệ thống hỗ trợ kiểm tra, thay thế linh kiện lấy ngay và tiếp nhận sửa chữa cho sinh viên, tăng ni và người dùng trên toàn quốc:
-    </p>
-
-    <div style="background: #ffffff; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px; margin-bottom: 12px; font-size: 13px;">
-      <strong>📌 Các dòng máy hỗ trợ:</strong>
-      <ul style="margin: 6px 0 0 18px; padding: 0; line-height: 1.6;">
-        <li><strong>Máy tính & Laptop:</strong> Sửa phần cứng, vệ sinh miễn phí, nâng cấp RAM/SSD, thay màn hình/pin (Asus, Dell, HP, Lenovo, Acer...).</li>
-        <li><strong>MacBook & iMac:</strong> Thay pin, sửa bàn phím, màn hình, cài đặt phần mềm.</li>
-        <li><strong>Điện thoại & Máy tính bảng:</strong> Ép kính, thay màn hình, thay pin iPhone, Samsung, Xiaomi, iPad...</li>
-      </ul>
-    </div>
-
-    <div style="background: #ffffff; border: 1px solid #fcd34d; border-radius: 8px; padding: 10px; margin-bottom: 14px; font-size: 13px;">
-      <strong>📍 Khu vực áp dụng trên toàn quốc:</strong>
-      <p style="margin: 6px 0 0 0; line-height: 1.5;">
-        • <strong>Miền Nam:</strong> TP.HCM (gần các cụm trường ĐH & Học viện), Bình Dương, Đồng Nai, Vũng Tàu, Cần Thơ & các tỉnh miền Tây.<br>
-        • <strong>Miền Bắc:</strong> Hà Nội (Sóc Sơn, Cầu Giấy, Thanh Xuân, Hai Bà Trưng...) & các tỉnh phía Bắc.<br>
-        • <strong>Miền Trung & Tây Nguyên:</strong> Huế, Đà Nẵng, Đắk Nông, Lâm Đồng (hỗ trợ đặt lịch online & giao nhận tận nơi toàn quốc).
-      </p>
-    </div>
-
-    <button onclick="moLinkHoaHongSuaChua()" style="width: 100%; padding: 12px; background: #b45309; color: #ffffff; border: none; border-radius: 8px; font-weight: 700; font-size: 15px; cursor: pointer;">
-      🚀 Đặt Lịch Sửa Chữa & Xem Bảng Giá Ngay
-    </button>
-    <p style="font-size: 12px; text-align: center; color: #78350f; margin: 8px 0 0 0;">
-      *Mẹo: Khi trang mở ra, chọn mục <strong>"Sửa Chữa laptop"</strong> hoặc <strong>"Sửa điện thoại"</strong> ở thanh menu trên cùng để đặt lịch giảm đến 10%.
-    </p>
+  <div style="font-size: 11.5px; color: #92400e; margin-top: 8px;">
+    *Giảm thêm đến 10% khi đặt lịch trực tuyến • Xem bảng giá linh kiện & phụ kiện chính hãng
   </div>
 </div>
 
@@ -140,11 +109,13 @@ function moLinkHoaHongSuaChua() {
   var maTaiKhoan = "7136218098042916993";
   var maChienDich = "6685985692750012237";
   var maSub = "8411811";
-  var trangDich = "aHR0cHM6Ly9kaWVudGhvYWl2dWkuY29tLnZuL3N1YS1jaHVhLWxhcHRvcA%3D%3D";
+  // Đã đổi trang đích sang trang chủ kèm tham số mở bảng đặt lịch & chọn khu vực
+  var trangDich = encodeURIComponent("https://dienthoaivui.com.vn");
   var fullUrl = "https://go.isclix.com/deep_link/v6/" + maTaiKhoan + "/" + maChienDich + "?sub1=" + maSub + "&sub4=oneatapp&url_enc=" + trangDich;
   window.open(fullUrl, "_blank");
 }
 </script>
+
   <!-- Khung hiển thị tên đề tài theo mẫu chữ đã chọn -->
   <div id="topicDisplayBox" style="display: none; text-align: center; padding: 12px; background: white; border: 1px dashed #d97706; border-radius: 6px;">
     <div id="topicPreviewText" style="font-size: 24px; font-weight: bold; color: #1e293b; line-height: 1.4;"></div>
