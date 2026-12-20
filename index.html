@@ -1295,28 +1295,7 @@ const url = "https://" + host + path + encodeURIComponent(apiKey);
   gtag('js', new Date());
   gtag('config', 'G-G2C3LF4VLP');
 </script> 
-       <!-- KHUNG NHẬP GÓP Ý & HỖ TRỢ TRỰC TIẾP TRÊN MÀN HÌNH -->
-<div style="margin: 25px auto 15px auto; padding: 18px; max-width: 750px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px; font-family: sans-serif;">
-  <h3 style="margin: 0 0 6px 0; color: #0369a1; font-size: 16px; text-align: center;">💬 Góc Hỗ Trợ & Góp Ý Trực Tiếp</h3>
-  <p style="margin: 0 0 12px 0; color: #334155; font-size: 13.5px; text-align: center; line-height: 1.5;">
-    Bạn cần hướng dẫn thêm hoặc có ý tưởng giúp trang web hoàn thiện hơn? Hãy viết lời nhắn ngay bên dưới để gửi trực tiếp cho quản trị viên nhé!
-  </p>
-
-  <form action="https://formsubmit.co/tinhchuc2020@gmail.com" method="POST" target="_blank" onsubmit="setTimeout(() => { this.reset(); alert('Cảm ơn bạn đã gửi góp ý! Lời nhắn của bạn đã được chuyển đi.'); }, 300);">
-    <input type="hidden" name="_subject" value="Góp ý mới từ trang Trợ Lý Luận Văn">
-    <input type="hidden" name="_captcha" value="false">
-    
-    <textarea name="Noi_Dung_Gop_Y" required rows="3" placeholder="Nhập câu hỏi cần hỗ trợ hoặc lời góp ý của bạn tại đây..." style="width: 100%; padding: 10px; border: 1px solid #93c5fd; border-radius: 6px; font-size: 14px; box-sizing: border-box; resize: vertical; margin-bottom: 10px;"></textarea>
-    
-    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input type="text" name="Lien_He_Nguoi_Gui" placeholder="Tên hoặc Zalo/Gmail của bạn (không bắt buộc)" style="flex: 1; min-width: 200px; padding: 9px 12px; border: 1px solid #93c5fd; border-radius: 6px; font-size: 13.5px;">
-
-      <button type="submit" style="padding: 9px 20px; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; font-weight: bold; font-size: 14px; cursor: pointer;">
-        📨 Gửi Góp Ý Ngay
-      </button>
-    </div>
-  </form>
-</div>
+      
        <script>
   // 1. Lưu và tải Gemini API Key
   function saveGeminiKey() {
@@ -3338,6 +3317,35 @@ ${userTopic}`;
         targetBtn.insertAdjacentElement('afterend', gBtn);
       }
     }, 150);
+  });
+</script>
+ <!-- KHUNG GÓP Ý ĐÃ THU NHỎ 1/3 & ĐẶT DƯỚI PHƯƠNG TIỆN HỖ TRỢ -->
+<div id="box-gop-y-nho" style="margin: 16px auto 24px; padding: 12px; max-width: 480px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;">
+  <h3 style="margin: 0 0 4px 0; color: #0369a1; font-size: 14.5px; text-align: center;">💬 Góc Hỗ Trợ &amp; Góp Ý Trực Tiếp</h3>
+  <p style="margin: 0 0 8px 0; color: #334155; font-size: 12px; text-align: center; line-height: 1.4;">
+    Bạn cần hướng dẫn thêm hoặc có ý tưởng giúp trang web hoàn thiện hơn? Hãy viết lời nhắn ngay bên dưới để gửi trực tiếp nhé!
+  </p>
+  <form action="https://formsubmit.co/tinhchuc2020@gmail.com" method="POST" target="_blank" onsubmit="setTimeout(() => { this.reset(); alert('✅ Đã gửi lời nhắn thành công! Cảm ơn bạn.'); }, 300);">
+    <input type="hidden" name="_subject" value="Góp ý mới từ trang Trợ lý Luận văn">
+    <input type="hidden" name="_captcha" value="false">
+    <textarea name="Noi_Dung_Gop_Y" required rows="2" placeholder="Nhập câu hỏi cần hỗ trợ hoặc lời góp ý của bạn tại đây..." style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; margin-bottom: 8px; box-sizing: border-box; font-family: inherit;"></textarea>
+    <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+      <input type="text" name="Lien_He_Nguoi_Gui" placeholder="Tên hoặc Zalo/Gmail (không bắt buộc)" style="flex: 1; min-width: 170px; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;">
+      <button type="submit" style="padding: 7px 14px; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; font-size: 12.5px; font-weight: bold; cursor: pointer;">✉️ Gửi Góp Ý</button>
+    </div>
+  </form>
+</div>
+
+<script>
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      const box = document.getElementById('box-gop-y-nho');
+      const lazadaEl = Array.from(document.querySelectorAll('div, section, p, h3, h4')).find(el => el.textContent.includes('Phương Tiện Hỗ Trợ Học Tập'));
+      if (box && lazadaEl) {
+        const container = lazadaEl.closest('div[style*="border"], div[style*="background"], section') || lazadaEl.parentElement;
+        if (container) container.insertAdjacentElement('afterend', box);
+      }
+    }, 300);
   });
 </script>
 </body>
