@@ -3139,7 +3139,205 @@ ${userTopic}`;
       vaultBtn.textContent = '🏛️ Thư Viện Học Thuật Quốc Gia & Quốc Tế (300+ Ngành)';
       vaultBtn.onclick = toggleAcademicVault;
       kinhBtn.insertAdjacentElement('afterend', vaultBtn);
+      
     }
+  });
+</script>
+  <!-- NÚT & BẢNG CỔNG DỮ LIỆU HỌC THUẬT, KHOA HỌC & LUẬN ÁN TOÀN CẦU -->
+<style>
+  #btn-global-research {
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 15px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-left: 8px;
+    margin-top: 6px;
+    box-shadow: 0 3px 10px rgba(29, 78, 216, 0.25);
+    vertical-align: middle;
+  }
+  #btn-global-research:hover { opacity: 0.92; }
+  #modal-global-research {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    z-index: 99999;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+  #global-research-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 840px;
+    max-height: 88vh;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    font-family: inherit;
+  }
+  #global-research-head {
+    background: linear-gradient(135deg, #1d4ed8, #1e3a8a);
+    color: #ffffff;
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .gr-banner {
+    background: #eff6ff;
+    border-bottom: 1px solid #bfdbfe;
+    color: #1e3a8a;
+    padding: 10px 16px;
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  #global-research-search {
+    margin: 12px 16px 6px;
+    padding: 9px 12px;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  #global-research-body {
+    padding: 10px 16px 18px;
+    overflow-y: auto;
+  }
+  .gr-group { margin-bottom: 16px; }
+  .gr-title { font-weight: 700; color: #1e3a8a; font-size: 15px; margin-bottom: 4px; }
+  .gr-desc { font-size: 12.5px; color: #475569; margin-bottom: 8px; }
+  .gr-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .gr-link {
+    display: inline-block;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    padding: 6px 11px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+  }
+  .gr-link:hover { background: #dbeafe; }
+  .gr-table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 6px; }
+  .gr-table th, .gr-table td { border: 1px solid #cbd5e1; padding: 8px; text-align: left; }
+  .gr-table th { background: #f1f5f9; color: #1e3a8a; font-weight: 700; }
+  .gr-note { background: #f0fdf4; border-left: 3px solid #16a34a; padding: 8px 12px; font-size: 12.5px; color: #166534; border-radius: 4px; }
+</style>
+
+<div id="modal-global-research" onclick="if(event.target===this) toggleGlobalResearch()">
+  <div id="global-research-card">
+    <div id="global-research-head">
+      <span>🌐 Cổng Dữ Liệu Học Thuật, Khoa Học &amp; Luận Án Toàn Cầu</span>
+      <span style="cursor:pointer; font-size:20px;" onclick="toggleGlobalResearch()">✕</span>
+    </div>
+    <div class="gr-banner">
+      <strong>🏛️ Hệ thống tri thức chuẩn mực quốc tế:</strong> Tập hợp các cổng dữ liệu học thuật đa ngành, kho luận án tiến sĩ và hệ thống chỉ mục trụ cột được các trường đại học, học viện và nhà khoa học tại <strong>Mỹ, Đức và toàn thế giới</strong> sử dụng để nghiên cứu và công bố công trình.
+    </div>
+    <input id="global-research-search" type="text" onkeyup="filterGlobalResearch()" placeholder="🔍 Lọc nhanh theo tên kho, quốc gia hoặc ngành (Mỹ, Đức, Y sinh, Toán Lý, Kinh tế, Xã hội, Luận án)...">
+    <div id="global-research-body">
+      
+      <div class="gr-group">
+        <div class="gr-title">1. Nhóm Kho Dữ Liệu Học Thuật Đa Ngành Truy Cập Mở (Miễn phí, hợp pháp 100%)</div>
+        <div class="gr-desc">Lưu trữ hàng trăm triệu bài báo khoa học, kỷ yếu hội thảo và sách chuyên khảo thuộc mọi lĩnh vực tra cứu trực tiếp không vi phạm bản quyền.</div>
+        <div class="gr-links">
+          <a class="gr-link" href="https://google.com" target="_blank" rel="noopener">Google Scholar (Mỹ - Toàn cầu)</a>
+          <a class="gr-link" href="https://base-search.net" target="_blank" rel="noopener">BASE – ĐH Bielefeld (Đức - 350M+ tài liệu)</a>
+          <a class="gr-link" href="https://core.ac.uk" target="_blank" rel="noopener">CORE (Anh &amp; Quốc tế - Tải PDF)</a>
+          <a class="gr-link" href="https://semanticscholar.org" target="_blank" rel="noopener">Semantic Scholar (Mỹ - Viện AI Allen)</a>
+          <a class="gr-link" href="https://doaj.org" target="_blank" rel="noopener">DOAJ (Tạp chí Bình duyệt Mở)</a>
+          <a class="gr-link" href="https://openalex.org" target="_blank" rel="noopener">OpenAlex (Bản đồ tri thức mở toàn cầu)</a>
+        </div>
+      </div>
+
+      <div class="gr-group">
+        <div class="gr-title">2. Nhóm Kho Luận Văn Thạc Sĩ &amp; Luận Án Tiến Sĩ Quốc Tế (Mỹ &amp; Đức)</div>
+        <div class="gr-desc">Tra cứu toàn văn cấu trúc luận văn chuẩn của sinh viên sau đại học và nghiên cứu sinh tiến sĩ tại Mỹ, Đức và 1.100+ đại học.</div>
+        <div class="gr-links">
+          <a class="gr-link" href="https://oatd.org" target="_blank" rel="noopener">OATD (Luận văn Mở 1.100+ Đại học)</a>
+          <a class="gr-link" href="https://dnb.de" target="_blank" rel="noopener">DNB – Thư viện Quốc gia Đức</a>
+          <a class="gr-link" href="https://proquest.com" target="_blank" rel="noopener">PQDT Open – ProQuest (Mỹ)</a>
+        </div>
+      </div>
+
+      <div class="gr-group">
+        <div class="gr-title">3. Nhóm Kho Chuyên Ngành Sâu Trụ Cột Quốc Tế (Y Sinh, Khoa Học Tự Nhiên, Xã Hội &amp; Nhân Văn)</div>
+        <div class="gr-desc">Các kho lưu trữ chuyên sâu hàng đầu thế giới dành cho từng lĩnh vực nghiên cứu đặc thù:</div>
+        <div class="gr-links">
+          <a class="gr-link" href="https://nih.gov" target="_blank" rel="noopener">PubMed Central – NIH Mỹ (Y sinh &amp; Y dược)</a>
+          <a class="gr-link" href="https://arxiv.org" target="_blank" rel="noopener">arXiv – ĐH Cornell Mỹ (Toán, Lý, AI, Kỹ thuật)</a>
+          <a class="gr-link" href="https://ssrn.com" target="_blank" rel="noopener">SSRN (Kinh tế, Luật, Xã hội &amp; Nhân văn)</a>
+          <a class="gr-link" href="https://ed.gov" target="_blank" rel="noopener">ERIC – Bộ Giáo dục Mỹ (Khoa học Giáo dục)</a>
+          <a class="gr-link" href="https://zenodo.org" target="_blank" rel="noopener">Zenodo – CERN Châu Âu (Dữ liệu nghiên cứu mở)</a>
+        </div>
+      </div>
+
+      <div class="gr-group">
+        <div class="gr-title">4. Bảng So Sánh Nhanh Các Hệ Thống Chỉ Mục Chuẩn Quốc Tế</div>
+        <div class="gr-desc">Hai hệ thống đánh giá chất lượng tạp chí cao nhất thế giới (tra cứu danh mục và tóm tắt miễn phí):</div>
+        <table class="gr-table">
+          <thead>
+            <tr>
+              <th>Tên hệ thống</th>
+              <th>Đơn vị quản lý</th>
+              <th>Đặc điểm nổi bật &amp; Tra cứu</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://scopus.com" target="_blank" rel="noopener" style="color:#1d4ed8; font-weight:700;">Scopus</a></td>
+              <td>Elsevier (Hà Lan)</td>
+              <td>Cơ sở dữ liệu tóm tắt và trích dẫn lớn nhất thế giới, tiêu chuẩn xét duyệt nghiên cứu sinh tiến sĩ.</td>
+            </tr>
+            <tr>
+              <td><a href="https://webofscience.com" target="_blank" rel="noopener" style="color:#1d4ed8; font-weight:700;">Web of Science</a></td>
+              <td>Clarivate (Mỹ)</td>
+              <td>Hệ thống chỉ mục khoa học lâu đời và khắt khe nhất của Mỹ (SCI, SSCI, A&amp;HCI), thước đo tầm ảnh hưởng toàn cầu.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="gr-note">
+        <strong>🛡️ Cam kết bản quyền &amp; pháp lý:</strong> Toàn bộ liên kết dẫn trực tiếp tới trang chủ chính thức của các thư viện và kho học liệu công khai quốc tế, tôn trọng quyền sở hữu trí tuệ 100%.
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+  function toggleGlobalResearch() {
+    const m = document.getElementById('modal-global-research');
+    m.style.display = (m.style.display === 'flex') ? 'none' : 'flex';
+  }
+  function filterGlobalResearch() {
+    const kw = document.getElementById('global-research-search').value.toLowerCase();
+    document.querySelectorAll('#global-research-body .gr-group').forEach(grp => {
+      grp.style.display = grp.textContent.toLowerCase().includes(kw) ? 'block' : 'none';
+    });
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    setTimeout(() => {
+      if (document.getElementById('btn-global-research')) return;
+      const targetBtn = document.getElementById('btn-academic-vault') || Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Kho Kinh Điển'));
+      if (targetBtn) {
+        const gBtn = document.createElement('button');
+        gBtn.id = 'btn-global-research';
+        gBtn.type = 'button';
+        gBtn.textContent = '🌐 Cổng Dữ Liệu Học Thuật, Khoa Học & Luận Án Toàn Cầu';
+        gBtn.onclick = toggleGlobalResearch;
+        targetBtn.insertAdjacentElement('afterend', gBtn);
+      }
+    }, 150);
   });
 </script>
 </body>
