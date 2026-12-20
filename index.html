@@ -3319,19 +3319,19 @@ ${userTopic}`;
     }, 150);
   });
 </script>
- <!-- KHUNG GÓP Ý ĐÃ THU NHỎ 1/3 & ĐẶT DƯỚI PHƯƠNG TIỆN HỖ TRỢ -->
+<!-- KHUNG GÓP Ý NHỎ GỌN + TỰ ĐỘNG TRẢ LỜI EMAIL (AUTO-RESPONSE) -->
 <div id="box-gop-y-nho" style="margin: 16px auto 24px; padding: 12px; max-width: 480px; background: #f0f9ff; border: 1px solid #bae6fd; border-radius: 10px;">
   <h3 style="margin: 0 0 4px 0; color: #0369a1; font-size: 14.5px; text-align: center;">💬 Góc Hỗ Trợ &amp; Góp Ý Trực Tiếp</h3>
   <p style="margin: 0 0 8px 0; color: #334155; font-size: 12px; text-align: center; line-height: 1.4;">
-    Bạn cần hướng dẫn thêm hoặc có ý tưởng giúp trang web hoàn thiện hơn? Hãy viết lời nhắn ngay bên dưới để gửi trực tiếp nhé!
+    Bạn cần hướng dẫn thêm hoặc muốn nhận tài liệu? Hãy nhập câu hỏi và địa chỉ Gmail bên dưới để nhận phản hồi tự động ngay lập tức!
   </p>
-  <form action="https://formsubmit.co/tinhchuc2020@gmail.com" method="POST" target="_blank" onsubmit="setTimeout(() => { this.reset(); alert('✅ Đã gửi lời nhắn thành công! Cảm ơn bạn.'); }, 300);">
-    <input type="hidden" name="_subject" value="Góp ý mới từ trang Trợ lý Luận văn">
-    <input type="hidden" name="_captcha" value="false">
+  <form action="https://formsubmit.co/tinhchuc2020@gmail.com" method="POST" target="_blank" onsubmit="setTimeout(() => { this.reset(); }, 300);">
+    <input type="hidden" name="_subject" value="Góp ý / Yêu cầu hỗ trợ mới từ trang Trợ lý Luận văn">
+    <input type="hidden" name="_autoresponse" value="Cảm ơn bạn đã liên hệ với Trợ Lý Luận Văn! Chúng tôi đã nhận được lời nhắn của bạn. Trang web hoàn toàn miễn phí sử dụng trực tiếp ngay trên trình duyệt mà không cần đăng ký tài khoản phức tạp. Nếu cần hỗ trợ chuyên sâu, quản trị viên sẽ phản hồi lại qua email này trong thời gian sớm nhất.">
     <textarea name="Noi_Dung_Gop_Y" required rows="2" placeholder="Nhập câu hỏi cần hỗ trợ hoặc lời góp ý của bạn tại đây..." style="width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12.5px; margin-bottom: 8px; box-sizing: border-box; font-family: inherit;"></textarea>
     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-      <input type="text" name="Lien_He_Nguoi_Gui" placeholder="Tên hoặc Zalo/Gmail (không bắt buộc)" style="flex: 1; min-width: 170px; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;">
-      <button type="submit" style="padding: 7px 14px; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; font-size: 12.5px; font-weight: bold; cursor: pointer;">✉️ Gửi Góp Ý</button>
+      <input type="email" name="email" required placeholder="Nhập Gmail của bạn để nhận thư tự động (bắt buộc)" style="flex: 1; min-width: 185px; padding: 7px 9px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 12px;">
+      <button type="submit" style="padding: 7px 14px; background: #0284c7; color: #ffffff; border: none; border-radius: 6px; font-size: 12.5px; font-weight: bold; cursor: pointer;">✉️ Gửi &amp; Nhận Phản Hồi</button>
     </div>
   </form>
 </div>
