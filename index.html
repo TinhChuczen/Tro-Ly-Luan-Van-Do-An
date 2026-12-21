@@ -55,7 +55,7 @@
 </head>
 <body>
   <!-- Tiện ích dịch tự động toàn cầu (Miễn phí) -->
-<div id="google_translate_element" style="text-align: right; padding: 8px 15px; background: #f8f9fa;"></div>
+<div id="google_translate_element" style="text-align: left; padding: 8px 15px; background: #f8f9fa;"></div>
 <script type="text/javascript">
 function googleTranslateElementInit() {
   new google.translate.TranslateElement({
@@ -71,9 +71,9 @@ function googleTranslateElementInit() {
   document.body.appendChild(gt);
 </script>
 
-<header>
-  <h1>🎓 Trợ Lý Nghiên Cứu Luận Văn & Đồ Án</h1>
-  <div class="nav-tabs">
+<header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 12px; padding-right: 340px;">
+  <h1 style="margin: 0;">🎓 Trợ Lý Nghiên Cứu Luận Văn &amp; Đồ Án</h1>
+  <div class="nav-tabs" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px;">
     <button class="tab-btn active" onclick="switchTab('editor', this)">✍️ Soạn Thảo Đa Ngữ (500+ Trang)</button>
     <button class="tab-btn" onclick="switchTab('plagiarism', this)">🔍 Quét Trùng Lặp / Đạo Văn</button>
     <button id="installBtn">📲 Cài Đặt App</button>
