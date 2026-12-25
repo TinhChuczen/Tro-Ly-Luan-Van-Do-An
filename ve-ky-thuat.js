@@ -7,26 +7,26 @@
   });
   document.body.innerHTML = document.body.innerHTML.replace(/🪄 AI Viết Thành Bài Luận/g, '🪄 AI Viết Luận & Vẽ Kỹ Thuật');
 
-  // 2. TỰ ĐỘNG BẮT SÓNG & HIỂN THỊ BẢN VẼ SVG KHI AI TRẢ LỜI
-  const observer = new MutationObserver(function(mutations) {
-    mutations.forEach(function(mutation) {
-      mutation.addedNodes.forEach(function(node) {
-        if (node.nodeType === 1 || node.nodeType === 3) {
-          const parent = node.parentElement || document.body;
-          if (parent && parent.innerHTML && parent.innerHTML.includes('&lt;svg')) {
-            parent.innerHTML = parent.innerHTML
-              .replace(/```svg|```html|```xml|```/gi, '')
-              .replace(/&lt;svg/g, '<svg')
-              .replace(/&lt;\/svg&gt;/g, '</svg>')
-              .replace(/&gt;/g, '>')
-              .replace(/&lt;/g, '<')
-              .replace(/&quot;/g, '"');
+ // 2. TỰ ĐỘNG BẮT SÓNG & HIỂN THỊ BẢN VẼ SVG CỦA AI NGAY DƯỚI TRANG GIẤY
+  setInterval(function() {
+    const ta = document.querySelector('textarea:not(#kt-rong):not(#kt-dai):not(#kt-tang)');
+    document.querySelectorAll('textarea').forEach(el => {
+      if (el.value && el.value.includes('<svg') && el.value.includes('</svg>')) {
+        const match = el.value.match(/<svg[\s\S]*?<\/svg>/i);
+        if (match) {
+          let khungAiVe = document.getElementById('khung-ai-ve-hinh');
+          if (!khungAiVe) {
+            khungAiVe = document.createElement('div');
+            khungAiVe.id = 'khung-ai-ve-hinh';
+            khungAiVe.style.cssText = 'border: 2px dashed #7c3aed; border-radius: 8px; padding: 12px; margin: 12px auto; max-width: 960px; background: #ffffff; text-align: center;';
+            el.parentNode.insertBefore(khungAiVe, el.nextSibling);
           }
+          khungAiVe.innerHTML = `<div style="font-weight:bold; color:#6d28d9; margin-bottom:8px;">🎨 Bản Vẽ Kỹ Thuật Do AI Tạo Theo Yêu Cầu:</div>` + match[0];
+          el.value = el.value.replace(/```svg|```html|```xml|```/gi, '').replace(match[0], '\n[✅ Đã xuất bản vẽ kỹ thuật ở khung bên dưới trang giấy]\n');
         }
-      });
+      }
     });
-  });
-  observer.observe(document.body, { childList: true, subtree: true });
+  }, 1000);
 
   // 3. TỰ ĐỘNG THÊM LỆNH NGẦM CHO NÚT KHI GẶP YÊU CẦU VẼ
   document.addEventListener('click', function(e) {
