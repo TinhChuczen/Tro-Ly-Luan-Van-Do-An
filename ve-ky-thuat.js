@@ -9,7 +9,18 @@
   }
   capNhatTenNut();
   setTimeout(capNhatTenNut, 1000);
-
+// HIỆN THÔNG BÁO "ĐANG VẼ" KHI BẤM NÚT (TỰ MẤT KHI HÌNH HIỆN RA)
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (!btn) return;
+    const tenNut = btn.textContent || '';
+    if (tenNut.includes('Vẽ Nhanh') || tenNut.includes('AI Vẽ Công Trình')) {
+      const vungVe = document.getElementById('vung-hien-thi-ban-ve');
+      if (vungVe) {
+        vungVe.innerHTML = '<div style="text-align:center; padding:50px 15px; font-size:18px; font-weight:bold; color:#b45309;">⏳ Đang vẽ bản vẽ kỹ thuật, vui lòng chờ trong giây lát...</div>';
+      }
+    }
+  });
   // 2. BẮT SÓNG & HIỂN THỊ BẢN VẼ SVG CỦA AI NGAY VÀO KHUNG BẢN VẼ CHÍNH
   setInterval(function() {
     document.querySelectorAll('textarea').forEach(el => {
