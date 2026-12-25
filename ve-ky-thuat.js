@@ -21,7 +21,33 @@
             khungAiVe.style.cssText = 'border: 2px dashed #7c3aed; border-radius: 8px; padding: 12px; margin: 12px auto; max-width: 960px; background: #ffffff; text-align: center;';
             el.parentNode.insertBefore(khungAiVe, el.nextSibling);
           }
-          khungAiVe.innerHTML = `<div style="font-weight:bold; color:#6d28d9; margin-bottom:8px;">🎨 Bản Vẽ Kỹ Thuật Do AI Tạo Theo Yêu Cầu:</div>` + match[0];
+        khungAiVe.innerHTML = `
+            <div style="font-weight:bold; color:#6d28d9; margin-bottom:8px;">🎨 Bản Vẽ Kỹ Thuật Do AI Tạo Theo Yêu Cầu:</div>
+            <div id="hop-svg-ai">${match[0]}</div>
+            <button type="button" id="btn-tai-ai-png" style="margin-top:10px; background:#7c3aed; color:#fff; border:none; padding:7px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">💾 Tải Bản Vẽ AI (.PNG)</button>
+          `;
+          document.getElementById('btn-tai-ai-png').onclick = function() {
+            const svgAi = document.querySelector('#hop-svg-ai svg');
+            if (!svgAi) return;
+            const clone = svgAi.cloneNode(true);
+            clone.setAttribute('xmlns', 'http://' + 'www.w3.org' + '/2000/svg');
+            const svgData = new XMLSerializer().serializeToString(clone);
+            const canvas = document.createElement('canvas');
+            canvas.width = 1300;
+            canvas.height = 760;
+            const ctx = canvas.getContext('2d');
+            const img = new Image();
+            img.onload = function() {
+              ctx.fillStyle = '#ffffff';
+              ctx.fillRect(0, 0, canvas.width, canvas.height);
+              ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+              const a = document.createElement('a');
+              a.href = canvas.toDataURL('image/png');
+              a.download = 'ban-ve-ky-thuat-ai.png';
+              a.click();
+            };
+            img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+          };
           el.value = el.value.replace(/```svg|```html|```xml|```/gi, '').replace(match[0], '\n[✅ Đã xuất bản vẽ kỹ thuật ở khung bên dưới trang giấy]\n');
         }
       }
@@ -126,14 +152,27 @@ if (dongDemTu && dongDemTu.parentNode) {
   }
 
   document.getElementById('btn-ve-ngay').addEventListener('click', veHoSoKyThuat);
-  document.getElementById('btn-tai-hoso').addEventListener('click', function() {
+ document.getElementById('btn-tai-hoso').addEventListener('click', function() {
     const svgEl = document.getElementById('svg-ho-so-ky-thuat');
     if (!svgEl) return;
-    const blob = new Blob([svgEl.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob);
-    a.download = 'ban-ve-ky-thuat.svg';
-    a.click();
+    const clone = svgEl.cloneNode(true);
+    clone.setAttribute('xmlns', 'http://' + 'www.w3.org' + '/2000/svg');
+    const svgData = new XMLSerializer().serializeToString(clone);
+    const canvas = document.createElement('canvas');
+    canvas.width = 1320;
+    canvas.height = 840;
+    const ctx = canvas.getContext('2d');
+    const img = new Image();
+    img.onload = function() {
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = 'ban-ve-ky-thuat.png';
+      a.click();
+    };
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
   });
 // 5. TỰ ĐỘNG BỔ SUNG HƯỚNG DẪN VẼ KỸ THUẬT VÀO BẢNG CẨM NANG
   setInterval(function() {
