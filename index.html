@@ -1140,7 +1140,7 @@ async function aiExpandIdea() {
 
     try {
        const host = "generativelanguage" + ".googleapis.com";
-const path = "/v1beta/models/gemini-2.5-flash:generateContent?key=";
+const path = "/v1beta/models/gemini-3.5-flash:generateContent?key=";
 const url = "https://" + host + path + encodeURIComponent(apiKey);
         const response = await fetch(url, {
             method: "POST",
