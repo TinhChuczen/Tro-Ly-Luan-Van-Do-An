@@ -54,16 +54,24 @@
     });
   }, 1000);
 
-  // 3. TỰ ĐỘNG THÊM LỆNH NGẦM CHO NÚT KHI GẶP YÊU CẦU VẼ
+  // 3. TỰ ĐỘNG LẤY SỐ LIỆU BẢNG DƯỚI & THÊM LỆNH VẼ SVG CHO NÚT TÍM
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button');
     if (btn && btn.textContent.includes('AI Viết Luận & Vẽ Kỹ Thuật')) {
+      const loaiEl = document.getElementById('kt-loai');
+      const tenLoai = loaiEl ? loaiEl.options[loaiEl.selectedIndex].text : 'Công trình xây dựng';
+      const rong = document.getElementById('kt-rong') ? document.getElementById('kt-rong').value : '5';
+      const dai = document.getElementById('kt-dai') ? document.getElementById('kt-dai').value : '20';
+      const tang = document.getElementById('kt-tang') ? document.getElementById('kt-tang').value : '4';
+      const thongTinBangDuoi = `(Thông số đang chọn ở bảng kỹ thuật: ${tenLoai}, Rộng B=${rong}m, Dài L=${dai}m, Quy mô ${tang} tầng)`;
+
       const inputs = document.querySelectorAll('textarea, input[type="text"]');
       inputs.forEach(inp => {
+        if (inp.id === 'kt-rong' || inp.id === 'kt-dai' || inp.id === 'kt-tang') return;
         const val = inp.value || '';
-        const tuKhoaVe = /(vẽ|mặt bằng|mặt cắt|sơ đồ|thiết kế|bản vẽ|công trình|kết cấu|kiến trúc)/i;
+        const tuKhoaVe = /(vẽ|mặt bằng|mặt cắt|sơ đồ|thiết kế|bản vẽ|công trình|kết cấu|kiến trúc|số liệu)/i;
         if (tuKhoaVe.test(val) && !val.includes('[YÊU CẦU SVG]')) {
-          inp.value = val + '\n\n[YÊU CẦU SVG]: Hãy đóng vai Kỹ sư Thiết kế Xây dựng & Kiến trúc. Ngoài phần thuyết minh kỹ thuật chi tiết, BẮT BUỘC phải tự vẽ kèm 1 bản vẽ kỹ thuật 2D bằng mã <svg viewBox="0 0 650 380" width="100%" style="background:#fff; border:1px solid #1e3a8a; margin:10px 0;">...</svg> thể hiện rõ hình dáng công trình, trục định vị, ký hiệu kích thước và chú thích tiếng Việt rõ ràng, không từ chối.';
+          inp.value = val + `\n${thongTinBangDuoi}\n\n[YÊU CẦU SVG]: Hãy đóng vai Kỹ sư Thiết kế Xây dựng & Kiến trúc. Ngoài phần thuyết minh kỹ thuật chi tiết theo đúng thông số trên, BẮT BUỘC phải tự vẽ kèm 1 bản vẽ kỹ thuật 2D hoàn chỉnh bằng mã <svg viewBox="0 0 650 380" width="100%" style="background:#fff; border:1px solid #1e3a8a; margin:10px 0;">...</svg> có đầy đủ các thẻ <rect>, <line>, <text> thể hiện rõ hình dáng công trình, trục định vị, ký hiệu kích thước và chú thích tiếng Việt rõ ràng, không để trống thẻ svg.`;
           setTimeout(() => { inp.value = val; }, 800);
         }
       });
