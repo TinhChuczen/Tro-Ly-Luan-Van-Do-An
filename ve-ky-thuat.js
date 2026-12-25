@@ -1,1 +1,135 @@
+(function() {
+  // 1. TỰ ĐỘNG ĐỔI TÊN NÚT BẤM THÀNH "AI VIẾT LUẬN & VẼ KỸ THUẬT"
+  document.querySelectorAll('button').forEach(btn => {
+    if (btn.textContent.includes('AI Viết Thành Bài Luận')) {
+      btn.innerHTML = '🪄 AI Viết Luận & Vẽ Kỹ Thuật';
+    }
+  });
+  document.body.innerHTML = document.body.innerHTML.replace(/🪄 AI Viết Thành Bài Luận/g, '🪄 AI Viết Luận & Vẽ Kỹ Thuật');
 
+  // 2. TỰ ĐỘNG BẮT SÓNG & HIỂN THỊ BẢN VẼ SVG KHI AI TRẢ LỜI
+  const observer = new MutationObserver(function(mutations) {
+    mutations.forEach(function(mutation) {
+      mutation.addedNodes.forEach(function(node) {
+        if (node.nodeType === 1 || node.nodeType === 3) {
+          const parent = node.parentElement || document.body;
+          if (parent && parent.innerHTML && parent.innerHTML.includes('&lt;svg')) {
+            parent.innerHTML = parent.innerHTML
+              .replace(/```svg|```html|```xml|```/gi, '')
+              .replace(/&lt;svg/g, '<svg')
+              .replace(/&lt;\/svg&gt;/g, '</svg>')
+              .replace(/&gt;/g, '>')
+              .replace(/&lt;/g, '<')
+              .replace(/&quot;/g, '"');
+          }
+        }
+      });
+    });
+  });
+  observer.observe(document.body, { childList: true, subtree: true });
+
+  // 3. TỰ ĐỘNG THÊM LỆNH NGẦM CHO NÚT KHI GẶP YÊU CẦU VẼ
+  document.addEventListener('click', function(e) {
+    const btn = e.target.closest('button');
+    if (btn && btn.textContent.includes('AI Viết Luận & Vẽ Kỹ Thuật')) {
+      const inputs = document.querySelectorAll('textarea, input[type="text"]');
+      inputs.forEach(inp => {
+        const val = inp.value || '';
+        const tuKhoaVe = /(vẽ|mặt bằng|mặt cắt|sơ đồ|thiết kế|bản vẽ|công trình|kết cấu|kiến trúc)/i;
+        if (tuKhoaVe.test(val) && !val.includes('[YÊU CẦU SVG]')) {
+          inp.value = val + '\n\n[YÊU CẦU SVG]: Hãy đóng vai Kỹ sư Thiết kế Xây dựng & Kiến trúc. Ngoài phần thuyết minh kỹ thuật chi tiết, BẮT BUỘC phải tự vẽ kèm 1 bản vẽ kỹ thuật 2D bằng mã <svg viewBox="0 0 650 380" width="100%" style="background:#fff; border:1px solid #1e3a8a; margin:10px 0;">...</svg> thể hiện rõ hình dáng công trình, trục định vị, ký hiệu kích thước và chú thích tiếng Việt rõ ràng, không từ chối.';
+          setTimeout(() => { inp.value = val; }, 800);
+        }
+      });
+    }
+  }, true);
+
+  // 4. TẠO BẢNG VẼ KỸ THUẬT NHẬP THÔNG SỐ CHÍNH XÁC NGAY TRÊN TRANG
+  if (document.getElementById('khung-ho-so-ban-ve')) return;
+  const container = document.createElement('div');
+  container.id = 'khung-ho-so-ban-ve';
+  container.style.cssText = 'border: 2px solid #1e3a8a; border-radius: 8px; padding: 15px; margin: 15px auto; max-width: 960px; background: #f8fafc; font-family: Arial, sans-serif; color: #0f172a; box-shadow: 0 2px 6px rgba(0,0,0,0.08);';
+  
+  container.innerHTML = `
+    <h3 style="margin-top:0; color:#1e3a8a; font-size:17px;">🏗️ Công Cụ Vẽ Kỹ Thuật & Hồ Sơ Đồ Án Xây Dựng (Tự Động + AI)</h3>
+    <p style="font-size:13px; color:#475569; margin-top:-6px;">💡 <b>Mẹo:</b> Chọn mẫu bên dưới để vẽ theo kích thước chuẩn, hoặc gõ yêu cầu vẽ bất kỳ công trình nào (cầu đường, thủy lợi, nhà xưởng...) vào ô <b>Ý Tưởng Của Bạn</b> phía trên rồi bấm <b>AI Viết Luận & Vẽ Kỹ Thuật</b>.</p>
+    <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:12px;">
+      <div>
+        <label style="font-weight:bold; font-size:12px;">Loại công trình mẫu:</label>
+        <select id="kt-loai" style="width:100%; padding:6px; border:1px solid #94a3b8; border-radius:4px;">
+          <option value="nhapho">Nhà phố / Biệt thự</option>
+          <option value="nhacap4">Nhà cấp 4 sân vườn</option>
+          <option value="nhaxuong">Nhà xưởng / Kho bãi</option>
+          <option value="caotang">Tòa nhà / Văn phòng</option>
+        </select>
+      </div>
+      <div>
+        <label style="font-weight:bold; font-size:12px;">Chiều rộng B (m):</label>
+        <input type="number" id="kt-rong" value="5" min="3" max="100" style="width:100%; padding:6px; border:1px solid #94a3b8; border-radius:4px; box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="font-weight:bold; font-size:12px;">Chiều dài L (m):</label>
+        <input type="number" id="kt-dai" value="20" min="5" max="200" style="width:100%; padding:6px; border:1px solid #94a3b8; border-radius:4px; box-sizing:border-box;">
+      </div>
+      <div>
+        <label style="font-weight:bold; font-size:12px;">Số tầng cao:</label>
+        <input type="number" id="kt-tang" value="4" min="1" max="30" style="width:100%; padding:6px; border:1px solid #94a3b8; border-radius:4px; box-sizing:border-box;">
+      </div>
+    </div>
+    <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+      <button type="button" id="btn-ve-ngay" style="background:#1d4ed8; color:#fff; border:none; padding:7px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">📐 Xuất Bản Vẽ Mặt Bằng & Mặt Cắt</button>
+      <button type="button" id="btn-tai-hoso" style="background:#047857; color:#fff; border:none; padding:7px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">💾 Tải Ảnh Bản Vẽ (.SVG)</button>
+    </div>
+    <div id="vung-hien-thi-ban-ve" style="background:#ffffff; border:1px solid #cbd5e1; padding:10px; overflow-x:auto; text-align:center;"></div>
+  `;
+  document.body.insertBefore(container, document.body.children[1] || document.body.firstChild);
+
+  function veHoSoKyThuat() {
+    const loai = document.getElementById('kt-loai').value;
+    const rong = parseFloat(document.getElementById('kt-rong').value) || 5;
+    const dai = parseFloat(document.getElementById('kt-dai').value) || 20;
+    const tang = parseInt(document.getElementById('kt-tang').value) || 1;
+    const tenCT = { nhapho: 'NHÀ PHỐ / BIỆT THỰ', nhacap4: 'NHÀ CẤP 4', nhaxuong: 'NHÀ XƯỞNG', caotang: 'TÒA NHÀ CAO TẦNG' }[loai];
+    const dt1San = (rong * dai).toFixed(1);
+    const tongDT = (rong * dai * tang).toFixed(1);
+    const caoTang = loai === 'nhaxuong' ? 7.5 : 3.6;
+    const tongCao = (tang * caoTang).toFixed(1);
+
+    const scale = Math.min(420 / dai, 140 / rong);
+    const w = dai * scale, h = rong * scale;
+    const x0 = 110 + (420 - w) / 2, y0 = 45 + (140 - h) / 2;
+
+    let tangVe = '';
+    const tH = Math.min(28, 130 / tang);
+    for (let i = 0; i < tang; i++) {
+      const yT = 365 - (i + 1) * tH;
+      tangVe += `<rect x="170" y="${yT}" width="320" height="${tH}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.8"/><text x="330" y="${yT + tH/2 + 4}" font-size="10" text-anchor="middle">Tầng ${i+1} (+${((i+1)*caoTang).toFixed(1)}m)</text>`;
+    }
+
+    document.getElementById('vung-hien-thi-ban-ve').innerHTML = `
+      <svg id="svg-ho-so-ky-thuat" xmlns="http://w3.org" width="100%" viewBox="0 0 660 420" style="max-width:660px; background:#fff; border:1px solid #94a3b8;">
+        <text x="330" y="22" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">MẶT BẰNG & MẶT CẮT: ${tenCT} (${rong}m x ${dai}m - ${tang} TẦNG)</text>
+        <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="${x0 + w*0.35}" y1="${y0}" x2="${x0 + w*0.35}" y2="${y0 + h*0.7}" stroke="#1e3a8a" stroke-width="1.5"/>
+        <line x1="${x0 + w*0.68}" y1="${y0 + h*0.3}" x2="${x0 + w*0.68}" y2="${y0 + h}" stroke="#1e3a8a" stroke-width="1.5"/>
+        <text x="${x0 + w/2}" y="${y0 + h + 16}" font-size="11" font-weight="bold" fill="#0284c7" text-anchor="middle">Chiều dài L = ${dai}m | Chiều rộng B = ${rong}m</text>
+        ${tangVe}
+        <rect x="155" y="365" width="350" height="12" fill="#64748b"/><text x="330" y="374" font-size="9" fill="#fff" text-anchor="middle">MÓNG BÊ TÔNG CỐT THÉP (±0.000)</text>
+        <rect x="15" y="388" width="630" height="24" fill="#f1f5f9" stroke="#334155"/><text x="330" y="404" font-size="10" font-weight="bold" text-anchor="middle">Diện tích 1 sàn: ${dt1San} m² | Tổng sàn: ${tongDT} m² | Chiều cao công trình: ${tongCao} m</text>
+      </svg>
+    `;
+  }
+
+  document.getElementById('btn-ve-ngay').addEventListener('click', veHoSoKyThuat);
+  document.getElementById('btn-tai-hoso').addEventListener('click', function() {
+    const svgEl = document.getElementById('svg-ho-so-ky-thuat');
+    if (!svgEl) return;
+    const blob = new Blob([svgEl.outerHTML], { type: 'image/svg+xml;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'ban-ve-ky-thuat.svg';
+    a.click();
+  });
+
+  veHoSoKyThuat();
+})();
