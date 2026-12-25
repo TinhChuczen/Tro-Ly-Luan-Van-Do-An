@@ -135,6 +135,26 @@ if (dongDemTu && dongDemTu.parentNode) {
     a.download = 'ban-ve-ky-thuat.svg';
     a.click();
   });
+// 5. TỰ ĐỘNG BỔ SUNG HƯỚNG DẪN VẼ KỸ THUẬT VÀO BẢNG CẨM NANG
+  setTimeout(function() {
+    if (document.getElementById('huong-dan-ve-kt-bo-sung')) return;
+    const cacTieuDeCamNang = Array.from(document.querySelectorAll('h3, h4, p, li, div'));
+    const viTriChen = cacTieuDeCamNang.find(el => el.textContent && el.textContent.includes('Vẽ sơ đồ, Quét trùng lặp & Xuất file'));
 
+    if (viTriChen) {
+      const mucMoi = document.createElement('div');
+      mucMoi.id = 'huong-dan-ve-kt-bo-sung';
+      mucMoi.style.cssText = 'margin: 12px 0; padding: 12px; background: #eff6ff; border-left: 4px solid #1d4ed8; border-radius: 4px; color: #1e293b; font-size: 14px; line-height: 1.5;';
+      mucMoi.innerHTML = `
+        <h4 style="margin: 0 0 6px 0; color: #1e3a8a; font-size: 15px;">🏗️ 5. Vẽ Bản Vẽ Kỹ Thuật & Lập Hồ Sơ Đồ Án Xây Dựng</h4>
+        <ul style="margin: 0; padding-left: 18px;">
+          <li style="margin-bottom: 4px;"><b>Vẽ chuẩn theo kích thước thực tế:</b> Kéo xuống khung <b>Công Cụ Vẽ Kỹ Thuật</b> bên dưới trang viết chữ, chọn loại công trình mẫu, nhập <i>Chiều rộng B</i>, <i>Chiều dài L</i>, <i>Số tầng</i> ➔ bấm <b>📐 Xuất Bản Vẽ Mặt Bằng & Mặt Cắt</b> ➔ bấm <b>💾 Tải Ảnh Bản Vẽ (.SVG)</b> để chèn vào đồ án.</li>
+          <li><b>Vẽ tự do mọi công trình bằng AI:</b> Nhập yêu cầu công trình đặc thù (cầu đường, thủy lợi, trạm điện...) vào ô <b>Ý Tưởng Của Bạn</b> ➔ bấm nút tím <b>🪄 AI Viết Luận & Vẽ Kỹ Thuật</b> để AI tự xuất bản vẽ 2D kèm bài thuyết minh.</li>
+        </ul>
+      `;
+      viTriChen.parentNode.insertBefore(mucMoi, viTriChen);
+    }
+  }, 1000);
   veHoSoKyThuat();
 })();
+
