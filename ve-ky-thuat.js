@@ -107,7 +107,7 @@
     }
 
     document.getElementById('vung-hien-thi-ban-ve').innerHTML = `
-      <svg id="svg-ho-so-ky-thuat" xmlns="http://w3.org" width="100%" viewBox="0 0 660 420" style="max-width:660px; background:#fff; border:1px solid #94a3b8;">
+      <svg id="svg-ho-so-ky-thuat" xmlns="http://w3.org/2000/svg" width="100%" viewBox="0 0 660 420" style="max-width:660px; background:#fff; border:1px solid #94a3b8;">
         <text x="330" y="22" font-size="13" font-weight="bold" fill="#1e3a8a" text-anchor="middle">MẶT BẰNG & MẶT CẮT: ${tenCT} (${rong}m x ${dai}m - ${tang} TẦNG)</text>
         <rect x="${x0}" y="${y0}" width="${w}" height="${h}" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
         <line x1="${x0 + w*0.35}" y1="${y0}" x2="${x0 + w*0.35}" y2="${y0 + h*0.7}" stroke="#1e3a8a" stroke-width="1.5"/>
