@@ -305,6 +305,24 @@
       nutDaHieu.parentNode.insertBefore(mucMoi, nutDaHieu);
     }
   }, 800);
+    // 7. TỰ ĐỘNG CẬP NHẬT TUYÊN BỐ MIỄN TRỪ TRÁCH NHIỆM (BỔ SUNG PHẦN BẢN VẼ KỸ THUẬT)
+  function capNhatMienTru() {
+    const vanBanMoi = 'Tuyên bố miễn trừ trách nhiệm & Bản quyền: Ứng dụng sử dụng mã nguồn mở chuẩn MIT. Dữ liệu bài viết và hình vẽ được xử lý, lưu trực tiếp trên thiết bị của người dùng (IndexedDB), không thu thập hay lưu trữ trên máy chủ. Các bản vẽ kỹ thuật được tạo tự động chỉ mang tính chất minh họa ý tưởng và tham khảo học tập, không thay thế hồ sơ thiết kế thi công thực tế. Người dùng tự chịu trách nhiệm về tính trung thực học thuật, trích dẫn nguồn hợp lệ và việc thẩm định kỹ thuật trước khi áp dụng.';
+    
+    const tatCaThe = document.querySelectorAll('p, div, span, footer');
+    for (let i = 0; i < tatCaThe.length; i++) {
+      const el = tatCaThe[i];
+      if (el.children.length === 0 && el.textContent && el.textContent.includes('Tuyên bố miễn trừ trách nhiệm & Bản quyền')) {
+        el.textContent = vanBanMoi;
+        return true;
+      }
+    }
+    return false;
+  }
+
+  if (!capNhatMienTru()) {
+    setTimeout(capNhatMienTru, 1200);
+  }
 
   veHoSoKyThuat();
 })();
