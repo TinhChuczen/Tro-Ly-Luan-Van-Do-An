@@ -82,7 +82,12 @@
     </div>
     <div id="vung-hien-thi-ban-ve" style="background:#ffffff; border:1px solid #cbd5e1; padding:10px; overflow-x:auto; text-align:center;"></div>
   `;
-  document.body.insertBefore(container, document.body.children[1] || document.body.firstChild);
+const dongDemTu = Array.from(document.querySelectorAll('div, p, span')).find(el => el.textContent && el.textContent.includes('Số từ / chữ Hán chương này'));
+if (dongDemTu && dongDemTu.parentNode) {
+  dongDemTu.parentNode.insertBefore(container, dongDemTu.nextSibling);
+} else {
+  document.body.appendChild(container);
+}
 
   function veHoSoKyThuat() {
     const loai = document.getElementById('kt-loai').value;
