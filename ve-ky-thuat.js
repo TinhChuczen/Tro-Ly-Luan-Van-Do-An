@@ -102,7 +102,21 @@
                   t.setAttribute('fill', '#1e293b');
                 }
               });
-
+// 2.4. Tự động xóa các lớp chữ trùng lặp (hiệu ứng bóng đôi của AI) gây nhòe nét khi in
+              const danhSachChu = Array.from(svgEl.querySelectorAll('text'));
+              const daTonTai = new Set();
+              danhSachChu.forEach(t => {
+                const txt = (t.textContent || '').trim();
+                const x = Math.round(parseFloat(t.getAttribute('x')) || 0);
+                const y = Math.round(parseFloat(t.getAttribute('y')) || 0);
+                // Gom nhóm các chữ giống hệt nhau nằm lệch nhau dưới 4px
+                const khoa = `${txt}_${Math.round(x / 4)}_${Math.round(y / 4)}`;
+                if (txt && daTonTai.has(khoa)) {
+                  t.remove();
+                } else if (txt) {
+                  daTonTai.add(khoa);
+                }
+              });
               try {
                 const vb = (svgEl.getAttribute('viewBox') || '0 0 800 460').split(/[\s,]+/).map(Number);
                 const vx = vb[0], vy = vb[1], vw = vb[2], vh = vb[3];
