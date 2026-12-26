@@ -45,6 +45,8 @@
         if (match) {
           const vungVe = document.getElementById('vung-hien-thi-ban-ve');
           if (vungVe) {
+                        if (el.getAttribute('data-svg-da-xuat') === match[0]) return;
+            el.setAttribute('data-svg-da-xuat', match[0]);
             let svgClean = match[0];
             svgClean = svgClean.replace(/\\u003c/gi, '<').replace(/\\u003e/gi, '>').replace(/\\n/g, ' ').replace(/\\"/g, '"');
             svgClean = svgClean.replace(/fill=["']#(000|000000|0f172a|111827|1e293b|0a0f1c)["']/gi, 'fill="#ffffff"');
@@ -125,8 +127,11 @@
                 const tenHienThi = (document.getElementById('kt-mo-ta-rieng')?.value.trim().replace(/^vẽ\s+/i, '') || 'BẢN VẼ THIẾT KẾ KỸ THUẬT CÔNG TRÌNH').toUpperCase().slice(0, 62);
                 const fs = Math.max(9, Math.round(vw * 0.012));
 
-                const ns = 'http://' + 'www.w3.org' + '/2000/svg';
+                             const ns = 'http://' + 'www.w3.org' + '/2000/svg';
+                const ktCu = svgEl.querySelector('#khung-ten-chuan-cad');
+                if (ktCu) ktCu.remove(); 
                 const gKhungTen = document.createElementNS(ns, 'g');
+                gKhungTen.id = 'khung-ten-chuan-cad';
                 gKhungTen.innerHTML = `
   
                   <rect x="${vx + 8}" y="${ktY}" width="${vw - 16}" height="${ktH}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
