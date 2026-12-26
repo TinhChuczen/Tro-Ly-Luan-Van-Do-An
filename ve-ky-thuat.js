@@ -326,7 +326,7 @@
     `;
   }
 
-   document.getElementById('btn-ve-ngay').addEventListener('click', veHoSoKyThuat);
+    document.getElementById('btn-ve-ngay').addEventListener('click', veHoSoKyThuat);
 
   document.getElementById('btn-tai-hoso').addEventListener('click', function() {
     const svgEl = document.getElementById('svg-ho-so-ky-thuat');
@@ -348,8 +348,13 @@
     try {
       const clone = svgEl.cloneNode(true);
       clone.setAttribute('xmlns', 'http://' + 'www.w3.org' + '/2000/svg');
-      clone.setAttribute('width', '1480');
-      clone.setAttribute('height', '900');
+
+      // Tự động tính kích thước xuất ảnh sắc nét gấp đôi (2x) theo đúng tỷ lệ viewBox thực tế
+      const vb = (svgEl.getAttribute('viewBox') || '0 0 800 500').split(/[\s,]+/).map(Number);
+      const outW = Math.max(1200, Math.round((vb[2] || 800) * 2));
+      const outH = Math.max(750, Math.round((vb[3] || 500) * 2));
+      clone.setAttribute('width', outW);
+      clone.setAttribute('height', outH);
 
       let svgData = new XMLSerializer().serializeToString(clone);
       svgData = svgData.replace(/&(?!(amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;))/g, '&amp;');
@@ -358,8 +363,8 @@
       const url = URL.createObjectURL(svgBlob);
 
       const canvas = document.createElement('canvas');
-      canvas.width = 1480;
-      canvas.height = 900;
+      canvas.width = outW;
+      canvas.height = outH;
       const ctx = canvas.getContext('2d');
 
       const img = new Image();
@@ -407,6 +412,7 @@
       khoiPhucNut();
     }
   });
+
 
 
   // 6. BỔ SUNG HƯỚNG DẪN VÀO BẢNG CẨM NANG
