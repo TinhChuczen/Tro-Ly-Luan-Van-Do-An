@@ -291,29 +291,88 @@
     `;
   }
 
-  document.getElementById('btn-ve-ngay').addEventListener('click', veHoSoKyThuat);
+   document.getElementById('btn-ve-ngay').addEventListener('click', veHoSoKyThuat);
+
   document.getElementById('btn-tai-hoso').addEventListener('click', function() {
     const svgEl = document.getElementById('svg-ho-so-ky-thuat');
-    if (!svgEl) return;
-    const clone = svgEl.cloneNode(true);
-    clone.setAttribute('xmlns', 'http://' + 'www.w3.org' + '/2000/svg');
-    const svgData = new XMLSerializer().serializeToString(clone);
-    const canvas = document.createElement('canvas');
-    canvas.width = 1480;
-    canvas.height = 900;
-    const ctx = canvas.getContext('2d');
-    const img = new Image();
-    img.onload = function() {
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = 'ban-ve-ky-thuat-chuan.png';
-      a.click();
+    if (!svgEl) {
+      alert('Chưa có bản vẽ! Vui lòng bấm vẽ trước khi tải.');
+      return;
+    }
+
+    const btnTai = this;
+    const textGoc = btnTai.innerHTML;
+    btnTai.innerHTML = '⏳ Đang xuất tệp ảnh...';
+    btnTai.disabled = true;
+
+    const khoiPhucNut = () => {
+      btnTai.innerHTML = textGoc;
+      btnTai.disabled = false;
     };
-    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgData)));
+
+    try {
+      const clone = svgEl.cloneNode(true);
+      clone.setAttribute('xmlns', 'http://' + 'www.w3.org' + '/2000/svg');
+      clone.setAttribute('width', '1480');
+      clone.setAttribute('height', '900');
+
+      let svgData = new XMLSerializer().serializeToString(clone);
+      svgData = svgData.replace(/&(?!(amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;))/g, '&amp;');
+
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1480;
+      canvas.height = 900;
+      const ctx = canvas.getContext('2d');
+
+      const img = new Image();
+      img.onload = function() {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+
+        canvas.toBlob(function(blob) {
+          if (!blob) {
+            alert('Trình duyệt không xuất được ảnh. Vui lòng mở bằng Chrome hoặc Safari!');
+            khoiPhucNut();
+            return;
+          }
+          const pngUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = pngUrl;
+          a.download = 'ban-ve-ky-thuat-chuan.png';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(() => URL.revokeObjectURL(pngUrl), 2000);
+          khoiPhucNut();
+        }, 'image/png');
+      };
+
+      img.onerror = function() {
+        URL.revokeObjectURL(url);
+        const fallbackBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+        const fallbackUrl = URL.createObjectURL(fallbackBlob);
+        const a = document.createElement('a');
+        a.href = fallbackUrl;
+        a.download = 'ban-ve-ky-thuat-chuan.svg';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(fallbackUrl), 2000);
+        khoiPhucNut();
+      };
+
+      img.src = url;
+    } catch (err) {
+      alert('Lỗi xuất tệp: ' + err.message);
+      khoiPhucNut();
+    }
   });
+
 
   // 6. BỔ SUNG HƯỚNG DẪN VÀO BẢNG CẨM NANG
   setInterval(function() {
