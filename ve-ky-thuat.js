@@ -88,11 +88,18 @@
                   svgEl.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
                 }
               } catch (err) {}
-                            // 3. Làm đậm các nét tường quá nhạt & Tự gắn Khung Tên Chuẩn CAD dưới đáy (không bao giờ đè chữ)
+                                      // 2.3. Làm đậm nét tường, chữ ghi chú mờ & Tự gắn Khung Tên Chuẩn CAD dưới đáy (không bao giờ đè chữ)
               svgEl.querySelectorAll('rect, line, path, polygon').forEach(el => {
                 const stroke = (el.getAttribute('stroke') || '').toLowerCase();
                 if (['#cbd5e1', '#e2e8f0', '#94a3b8', '#d1d5db', 'lightgray', '#ccc'].includes(stroke)) {
                   el.setAttribute('stroke', '#334155');
+                }
+              });
+
+              svgEl.querySelectorAll('text').forEach(t => {
+                const fill = (t.getAttribute('fill') || '').toLowerCase();
+                if (['#94a3b8', '#cbd5e1', '#64748b', '#9ca3af', 'gray', '#888'].includes(fill)) {
+                  t.setAttribute('fill', '#1e293b');
                 }
               });
 
@@ -101,12 +108,13 @@
                 const vx = vb[0], vy = vb[1], vw = vb[2], vh = vb[3];
                 const ktH = 44;
                 const ktY = vy + vh + 6;
-                const tenHienThi = (document.getElementById('kt-mo-ta-rieng')?.value.trim() || 'BẢN VẼ THIẾT KẾ KỸ THUẬT CÔNG TRÌNH').toUpperCase().slice(0, 48);
+                const tenHienThi = (document.getElementById('kt-mo-ta-rieng')?.value.trim().replace(/^vẽ\s+/i, '') || 'BẢN VẼ THIẾT KẾ KỸ THUẬT CÔNG TRÌNH').toUpperCase().slice(0, 62);
                 const fs = Math.max(9, Math.round(vw * 0.012));
 
                 const ns = 'http://' + 'www.w3.org' + '/2000/svg';
                 const gKhungTen = document.createElementNS(ns, 'g');
                 gKhungTen.innerHTML = `
+  
                   <rect x="${vx + 8}" y="${ktY}" width="${vw - 16}" height="${ktH}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
                   <line x1="${vx + vw * 0.65}" y1="${ktY}" x2="${vx + vw * 0.65}" y2="${ktY + ktH}" stroke="#0f172a" stroke-width="1.2"/>
                   <line x1="${vx + 8}" y1="${ktY + ktH / 2}" x2="${vx + vw - 8}" y2="${ktY + ktH / 2}" stroke="#0f172a" stroke-width="1"/>
