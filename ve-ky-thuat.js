@@ -88,6 +88,37 @@
                   svgEl.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
                 }
               } catch (err) {}
+                            // 3. Làm đậm các nét tường quá nhạt & Tự gắn Khung Tên Chuẩn CAD dưới đáy (không bao giờ đè chữ)
+              svgEl.querySelectorAll('rect, line, path, polygon').forEach(el => {
+                const stroke = (el.getAttribute('stroke') || '').toLowerCase();
+                if (['#cbd5e1', '#e2e8f0', '#94a3b8', '#d1d5db', 'lightgray', '#ccc'].includes(stroke)) {
+                  el.setAttribute('stroke', '#334155');
+                }
+              });
+
+              try {
+                const vb = (svgEl.getAttribute('viewBox') || '0 0 800 460').split(/[\s,]+/).map(Number);
+                const vx = vb[0], vy = vb[1], vw = vb[2], vh = vb[3];
+                const ktH = 44;
+                const ktY = vy + vh + 6;
+                const tenHienThi = (document.getElementById('kt-mo-ta-rieng')?.value.trim() || 'BẢN VẼ THIẾT KẾ KỸ THUẬT CÔNG TRÌNH').toUpperCase().slice(0, 48);
+                const fs = Math.max(9, Math.round(vw * 0.012));
+
+                const ns = 'http://' + 'www.w3.org' + '/2000/svg';
+                const gKhungTen = document.createElementNS(ns, 'g');
+                gKhungTen.innerHTML = `
+                  <rect x="${vx + 8}" y="${ktY}" width="${vw - 16}" height="${ktH}" fill="#f8fafc" stroke="#0f172a" stroke-width="1.5"/>
+                  <line x1="${vx + vw * 0.65}" y1="${ktY}" x2="${vx + vw * 0.65}" y2="${ktY + ktH}" stroke="#0f172a" stroke-width="1.2"/>
+                  <line x1="${vx + 8}" y1="${ktY + ktH / 2}" x2="${vx + vw - 8}" y2="${ktY + ktH / 2}" stroke="#0f172a" stroke-width="1"/>
+                  <text x="${vx + 16}" y="${ktY + ktH * 0.34}" font-size="${fs}" font-weight="bold" fill="#0f172a">CÔNG TRÌNH: ${tenHienThi}</text>
+                  <text x="${vx + 16}" y="${ktY + ktH * 0.82}" font-size="${fs * 0.92}" fill="#334155">THÔNG SỐ: Rộng B = ${document.getElementById('kt-rong')?.value || 5}m | Dài L = ${document.getElementById('kt-dai')?.value || 20}m | ${document.getElementById('kt-tang')?.value || 4} Tầng</text>
+                  <text x="${vx + vw * 0.82}" y="${ktY + ktH * 0.34}" font-size="${fs}" font-weight="bold" fill="#1e3a8a" text-anchor="middle">HỒ SƠ ĐỒ ÁN KỸ THUẬT</text>
+                  <text x="${vx + vw * 0.82}" y="${ktY + ktH * 0.82}" font-size="${fs * 0.92}" font-weight="bold" fill="#dc2626" text-anchor="middle">BẢN VẼ: KT-01 | TỶ LỆ 1:100</text>
+                `;
+                svgEl.appendChild(gKhungTen);
+                svgEl.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh + ktH + 16}`);
+              } catch (e) {}
+
             }, 60);
 
             vungVe.scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -109,7 +140,7 @@
     const moTaRieng = document.getElementById('kt-mo-ta-rieng') ? document.getElementById('kt-mo-ta-rieng').value.trim() : '';
 
     const thongTin = `(Thông số: ${tenLoai}, Rộng B=${rong}m, Dài L=${dai}m, ${tang} tầng${moTaRieng ? '. Chi tiết yêu cầu: ' + moTaRieng : ''})`;
- const lenhChuan = `\n${thongTin}\n\n[YÊU CẦU SVG]: Hãy đóng vai Kỹ sư Thiết kế Xây dựng & Kiến trúc AutoCAD. BẮT BUỘC vẽ 1 bản vẽ kỹ thuật 2D chuẩn xác, sắc nét trên NỀN TRẮNG IN ẤN bằng mã <svg viewBox="0 0 800 500" width="100%" style="background:#ffffff; border:1.5px solid #0f172a;">...</svg>. Quy định bắt buộc: 1) Nền màu trắng (#ffffff), nét tường và chữ màu đen/xanh đậm rõ nét để in ra giấy A4 không bị tối. 2) Hệ trục định vị (vòng tròn A, B, C và 1, 2, 3, 4 nét đứt đỏ). 3) Đường kích thước (dim) ghi cả kích thước tổng lẫn kích thước từng bước trục. 4) Có ký hiệu cửa đi (cung mở 90 độ), cầu thang và vật liệu. 5) Bố trí tọa độ chữ thoáng, TUYỆT ĐỐI KHÔNG để chữ đè lên nhau hay tràn khỏi ô khung tên góc dưới bên phải.`;
+    const lenhChuan = `\n${thongTin}\n\n[YÊU CẦU SVG]: Hãy đóng vai Kỹ sư Thiết kế Xây dựng & Kiến trúc AutoCAD. BẮT BUỘC vẽ 1 bản vẽ kỹ thuật 2D chuẩn xác, sắc nét trên NỀN TRẮNG IN ẤN bằng mã <svg viewBox="0 0 800 460" width="100%" style="background:#ffffff;">...</svg>. Quy định bắt buộc: 1) Nền màu trắng (#ffffff), nét tường bao ngoài dày 2.5px màu đen (#0f172a), vách ngăn dày 1.5px màu đen, chữ màu đen đậm rõ nét. 2) Hệ trục định vị (vòng tròn A, B, C và 1, 2, 3, 4 nét đứt đỏ). 3) Đường kích thước (dim) ghi kích thước tổng B=${rong}m, L=${dai}m và các bước trục sao cho tổng các bước trục PHẢI BẰNG ĐÚNG kích thước tổng. 4) Có ký hiệu cửa đi (cung mở 90 độ), cầu thang và vật liệu. 5) KHÔNG cần vẽ khung tên bên trong bản vẽ, để trống phần đáy.`;
     const inputs = document.querySelectorAll('textarea, input[type="text"]');
     inputs.forEach(inp => {
       if (['kt-rong', 'kt-dai', 'kt-tang', 'kt-mo-ta-rieng'].includes(inp.id)) return;
