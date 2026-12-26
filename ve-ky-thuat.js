@@ -46,6 +46,7 @@
           const vungVe = document.getElementById('vung-hien-thi-ban-ve');
           if (vungVe) {
             let svgClean = match[0];
+            svgClean = svgClean.replace(/\\u003c/gi, '<').replace(/\\u003e/gi, '>').replace(/\\n/g, ' ').replace(/\\"/g, '"');
             if (!svgClean.includes('id="svg-ho-so-ky-thuat"')) {
       svgClean = svgClean.replace('<svg', `<svg id="svg-ho-so-ky-thuat" ${svgClean.includes('viewBox') ? '' : 'viewBox="0 0 850 550"'} style="width:100%; height:auto; min-height:480px; display:block;"`); 
             }
