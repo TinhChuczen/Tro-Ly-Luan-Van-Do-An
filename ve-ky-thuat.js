@@ -98,7 +98,7 @@
 
               svgEl.querySelectorAll('text').forEach(t => {
                 const fill = (t.getAttribute('fill') || '').toLowerCase();
-                if (['#94a3b8', '#cbd5e1', '#64748b', '#9ca3af', 'gray', '#888'].includes(fill)) {
+                if (['#94a3b8', '#cbd5e1', '#64748b', '#9ca3af', 'gray', '#888', 'white', '#fff', '#ffffff'].includes(fill)) {
                   t.setAttribute('fill', '#1e293b');
                 }
               });
@@ -207,10 +207,15 @@
     <div style="background:#eff6ff; border:1px solid #bfdbfe; border-radius:6px; padding:10px; margin-bottom:10px;">
       <div style="font-size:12px; font-weight:bold; color:#1e40af; margin-bottom:6px;">🎯 Vẽ công trình tùy ý (Chọn gợi ý nhanh hoặc tự gõ yêu cầu chi tiết bên dưới):</div>
       <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
-        <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt bằng bố trí công năng 3 phòng ngủ, gara ô tô, giếng trời giữa nhà, có trục định vị và đường kích thước" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🏠 Biệt thự 3 P.Ngủ + Gara</button>
+              <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt bằng bố trí công năng 3 phòng ngủ, gara ô tô, giếng trời giữa nhà, có trục định vị và đường kích thước" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🏠 Biệt thự 3 P.Ngủ + Gara</button>
         <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt cắt ngang cầu dầm bê tông cốt thép nhịp 24m, mặt cầu rộng 12m, 2 làn xe, mố trụ và móng cọc khoan nhồi" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🌉 Mặt cắt cầu BTCT</button>
         <button type="button" class="btn-goi-y-kt" data-text="Vẽ khung kèo thép tiền chế nhà xưởng nhịp 24m, bước cột 6m, có cửa trời thông gió và cầu trục 5 tấn" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🏭 Khung kèo thép nhà xưởng</button>
         <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt cắt ngang kênh mương thủy lợi hình thang bê tông, bề rộng đáy 3m, mái taluy 1:1.5, cao trình mực nước thiết kế" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">💧 Kênh mương thủy lợi</button>
+        <button type="button" class="btn-goi-y-kt" data-text="Vẽ bản vẽ chi tiết trục bậc cơ khí 2D gồm rãnh then, đoạn lắp ổ lăn, ren đầu trục, ký hiệu nhám bề mặt và dung sai kích thước" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">⚙️ Chi tiết trục cơ khí</button>
+        <button type="button" class="btn-goi-y-kt" data-text="Vẽ sơ đồ nguyên lý mạch điện điều khiển động cơ không đồng bộ 3 pha quay thuận nghịch dùng khởi động từ kép và rơ le nhiệt" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">⚡ Mạch điện động cơ 3 pha</button>
+        <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt cắt ngang kết cấu áo đường mềm ô tô 2 làn xe rộng 11m, dải phân cách giữa, vỉa hè lát gạch, rãnh thoát nước và các lớp nền đường" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🛣️ Mặt cắt đường giao thông</button>
+        <button type="button" class="btn-goi-y-kt" data-text="Vẽ sơ đồ quy trình công nghệ hệ thống xử lý nước thải sinh hoạt công suất 500m3/ngày đêm gồm bể điều hòa, bể Aerotank, bể lắng và khử trùng" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">♻️ Sơ đồ xử lý nước thải</button>
+
       </div>
       <input type="text" id="kt-mo-ta-rieng" placeholder="Nhập mô tả công trình muốn AI vẽ (VD: Mặt bằng nhà 2 tầng có sân vườn, bể bơi, cầu thang chữ U...)" style="width:100%; padding:7px 10px; border:1px solid #93c5fd; border-radius:4px; box-sizing:border-box; font-size:13px;">
     </div>
