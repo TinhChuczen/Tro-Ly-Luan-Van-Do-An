@@ -54,6 +54,8 @@
               ${svgClean}
             `;
             vungVe.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            vungVe.querySelectorAll('svg text').forEach(t => { if (parseFloat(t.getAttribute('y')) > 420) t.style.fontSize = '8.5px'; });
+          }
           }
           el.value = el.value.replace(/```svg|```html|```xml|```/gi, '').replace(match[0], '\n[✅ Đã xuất bản vẽ kỹ thuật vào khung Công Cụ Vẽ Kỹ Thuật bên dưới]\n');
         }
