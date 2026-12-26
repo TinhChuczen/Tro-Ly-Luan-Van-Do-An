@@ -98,10 +98,13 @@
                 }
               });
 
-              svgEl.querySelectorAll('text').forEach(t => {
+           svgEl.querySelectorAll('text').forEach(t => {
                 const fill = (t.getAttribute('fill') || '').toLowerCase();
                 if (['#94a3b8', '#cbd5e1', '#64748b', '#9ca3af', 'gray', '#888', 'white', '#fff', '#ffffff'].includes(fill)) {
                   t.setAttribute('fill', '#1e293b');
+                }
+                if (!t.closest('#khung-ten-chuan-cad')) {
+                  t.style.fill = '#0f172a';
                 }
               });
 // 2.4. Tự động xóa các lớp chữ trùng lặp (hiệu ứng bóng đôi của AI) gây nhòe nét khi in
