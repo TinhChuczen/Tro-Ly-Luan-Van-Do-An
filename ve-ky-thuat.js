@@ -36,7 +36,7 @@
     }
   }, true);
   
-  // 2. BẮT SÓNG & HIỂN THỊ BẢN VẼ SVG CỦA AI NGAY VÀO KHUNG BẢN VẼ CHÍNH
+   // 2. BẮT SÓNG & HIỂN THỊ BẢN VẼ SVG CỦA AI NGAY VÀO KHUNG BẢN VẼ CHÍNH (TỰ ĐỘNG CĂN KHUNG & CỠ CHỮ)
   setInterval(function() {
     document.querySelectorAll('textarea').forEach(el => {
       if (el.id === 'kt-rong' || el.id === 'kt-dai' || el.id === 'kt-tang' || el.id === 'kt-mo-ta-rieng') return;
@@ -47,21 +47,57 @@
           if (vungVe) {
             let svgClean = match[0];
             svgClean = svgClean.replace(/\\u003c/gi, '<').replace(/\\u003e/gi, '>').replace(/\\n/g, ' ').replace(/\\"/g, '"');
+            svgClean = svgClean.replace(/fill=["']#(000|000000|0f172a|111827|1e293b|0a0f1c)["']/gi, 'fill="#ffffff"');
             if (!svgClean.includes('id="svg-ho-so-ky-thuat"')) {
-      svgClean = svgClean.replace('<svg', `<svg id="svg-ho-so-ky-thuat" ${svgClean.includes('viewBox') ? '' : 'viewBox="0 0 850 550"'} style="width:100%; height:auto; min-height:480px; display:block;"`); 
+              svgClean = svgClean.replace('<svg', `<svg id="svg-ho-so-ky-thuat" style="width:100%; height:auto; max-height:620px; display:block; margin:0 auto; background:#ffffff;"`);
             }
             vungVe.innerHTML = `
               <div style="font-size:12px; color:#6d28d9; font-weight:bold; margin-bottom:6px;">✨ Bản vẽ kỹ thuật được AI dựng theo mô tả yêu cầu của bạn:</div>
               ${svgClean}
             `;
+
+            // TỰ ĐỘNG ĐIỀU PHỐI KHUNG HÌNH & CỠ CHỮ VỪA VẶN 100%
+            setTimeout(() => {
+              const svgEl = document.getElementById('svg-ho-so-ky-thuat');
+              if (!svgEl) return;
+
+              // 1. Tự điều chỉnh chữ quá dài hoặc quá to để không đè khung
+              svgEl.querySelectorAll('text').forEach(t => {
+                const noiDung = (t.textContent || '').trim();
+                let fontSize = parseFloat(window.getComputedStyle(t).fontSize) || parseFloat(t.getAttribute('font-size')) || 11;
+                if (fontSize > 14) t.style.fontSize = '13px';
+                if (noiDung.length > 28) {
+                  t.style.fontSize = '8.5px';
+                } else if (noiDung.length > 18 && fontSize > 10) {
+                  t.style.fontSize = '9.5px';
+                }
+                if (noiDung.length > 22 && !t.getAttribute('textLength')) {
+                  t.setAttribute('lengthAdjust', 'spacingAndGlyphs');
+                }
+              });
+
+              // 2. Đo kích thước thực tế toàn bộ nét vẽ và tự căn lề viewBox chống cắt mép
+              try {
+                const bbox = svgEl.getBBox();
+                if (bbox && bbox.width > 50 && bbox.height > 50) {
+                  const pad = 24;
+                  const vx = Math.floor(bbox.x - pad);
+                  const vy = Math.floor(bbox.y - pad);
+                  const vw = Math.ceil(bbox.width + pad * 2);
+                  const vh = Math.ceil(bbox.height + pad * 2);
+                  svgEl.setAttribute('viewBox', `${vx} ${vy} ${vw} ${vh}`);
+                }
+              } catch (err) {}
+            }, 60);
+
             vungVe.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            vungVe.querySelectorAll('svg text').forEach(t => { if (parseFloat(t.getAttribute('y')) > 420) t.style.fontSize = '8.5px'; });
           }
           el.value = el.value.replace(/```svg|```html|```xml|```/gi, '').replace(match[0], '\n[✅ Đã xuất bản vẽ kỹ thuật vào khung Công Cụ Vẽ Kỹ Thuật bên dưới]\n');
         }
       }
     });
   }, 800);
+
 
   // 3. GỬI YÊU CẦU VẼ SVG KỸ THUẬT CAO CHO AI KHI BẤM NÚT TÍM HOẶC NÚT AI TỰ VẼ
   function kichHoatAiVe(laVeRieng) {
