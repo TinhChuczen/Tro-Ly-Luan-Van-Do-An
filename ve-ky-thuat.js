@@ -47,7 +47,7 @@
           if (vungVe) {
             let svgClean = match[0];
             if (!svgClean.includes('id="svg-ho-so-ky-thuat"')) {
-              svgClean = svgClean.replace('<svg', '<svg id="svg-ho-so-ky-thuat"');
+             svgClean = svgClean.replace('<svg', '<svg id="svg-ho-so-ky-thuat" style="width:100%; height:auto; min-height:480px; display:block;"'); 
             }
             vungVe.innerHTML = `
               <div style="font-size:12px; color:#6d28d9; font-weight:bold; margin-bottom:6px;">✨ Bản vẽ kỹ thuật được AI dựng theo mô tả yêu cầu của bạn:</div>
