@@ -73,8 +73,7 @@
     const moTaRieng = document.getElementById('kt-mo-ta-rieng') ? document.getElementById('kt-mo-ta-rieng').value.trim() : '';
 
     const thongTin = `(Thông số: ${tenLoai}, Rộng B=${rong}m, Dài L=${dai}m, ${tang} tầng${moTaRieng ? '. Chi tiết yêu cầu: ' + moTaRieng : ''})`;
-    const lenhChuan = `\n${thongTin}\n\n[YÊU CẦU SVG]: Hãy đóng vai Kỹ sư Thiết kế Xây dựng & Kiến trúc AutoCAD. BẮT BUỘC vẽ 1 bản vẽ kỹ thuật 2D chuẩn xác, sắc nét bằng mã <svg viewBox="0 0 760 460" width="100%" style="background:#fff; border:1px solid #0f172a;">...</svg>. Yêu cầu bản vẽ phải có: 1) Hệ trục định vị (vòng tròn A, B, 1, 2, 3 nét đứt), 2) Đường kích thước (dim) ghi rõ số đo thực tế, 3) Ký hiệu vật liệu/kết cấu (móng, cột, dầm, mái hoặc mặt cắt địa hình), 4) Khung tên bản vẽ ở góc dưới bên phải ghi tên công trình. Không để trống thẻ svg.`;
-
+ const lenhChuan = `\n${thongTin}\n\n[YÊU CẦU SVG]: Hãy đóng vai Kỹ sư Thiết kế Xây dựng & Kiến trúc AutoCAD. BẮT BUỘC vẽ 1 bản vẽ kỹ thuật 2D chuẩn xác, sắc nét trên NỀN TRẮNG IN ẤN bằng mã <svg viewBox="0 0 800 500" width="100%" style="background:#ffffff; border:1.5px solid #0f172a;">...</svg>. Quy định bắt buộc: 1) Nền màu trắng (#ffffff), nét tường và chữ màu đen/xanh đậm rõ nét để in ra giấy A4 không bị tối. 2) Hệ trục định vị (vòng tròn A, B, C và 1, 2, 3, 4 nét đứt đỏ). 3) Đường kích thước (dim) ghi cả kích thước tổng lẫn kích thước từng bước trục. 4) Có ký hiệu cửa đi (cung mở 90 độ), cầu thang và vật liệu. 5) Bố trí tọa độ chữ thoáng, TUYỆT ĐỐI KHÔNG để chữ đè lên nhau hay tràn khỏi ô khung tên góc dưới bên phải.`;
     const inputs = document.querySelectorAll('textarea, input[type="text"]');
     inputs.forEach(inp => {
       if (['kt-rong', 'kt-dai', 'kt-tang', 'kt-mo-ta-rieng'].includes(inp.id)) return;
