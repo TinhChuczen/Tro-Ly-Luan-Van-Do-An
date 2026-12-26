@@ -229,7 +229,10 @@
         <button type="button" class="btn-goi-y-kt" data-text="Vẽ sơ đồ nguyên lý mạch điện điều khiển động cơ không đồng bộ 3 pha quay thuận nghịch dùng khởi động từ kép và rơ le nhiệt" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">⚡ Mạch điện động cơ 3 pha</button>
         <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt cắt ngang kết cấu áo đường mềm ô tô 2 làn xe rộng 11m, dải phân cách giữa, vỉa hè lát gạch, rãnh thoát nước và các lớp nền đường" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🛣️ Mặt cắt đường giao thông</button>
         <button type="button" class="btn-goi-y-kt" data-text="Vẽ sơ đồ quy trình công nghệ hệ thống xử lý nước thải sinh hoạt công suất 500m3/ngày đêm gồm bể điều hòa, bể Aerotank, bể lắng và khử trùng" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">♻️ Sơ đồ xử lý nước thải</button>
-
+     <button type="button" class="btn-goi-y-kt" data-text="Vẽ sơ đồ động và mặt cắt hộp giảm tốc bánh răng trụ 2 cấp gồm trục vào, trục trung gian, trục ra, bánh răng ăn khớp và ổ bi" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🔩 Hộp giảm tốc 2 cấp</button>
+     <button type="button" class="btn-goi-y-kt" data-text="Vẽ sơ đồ một sợi tủ điện phân phối tổng hạ thế 0.4kV gồm máy cắt tổng ACB, thanh cái đồng, các aptomat nhánh MCCB, đồng hồ đo và tiếp địa" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🔌 Sơ đồ tủ điện hạ thế</button>
+     <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt bằng tổ chức giao thông nút giao vòng xuyến 4 nhánh đường có đảo dẫn hướng, vạch kẻ đường đi bộ, bán kính rẽ và biển báo" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🚦 Nút giao vòng xuyến</button>
+     <button type="button" class="btn-goi-y-kt" data-text="Vẽ mặt cắt chi tiết đài móng cọc bê tông cốt thép 4 cọc ép, bố trí thép chủ, thép đai, lớp bê tông lót và cổ cột" style="font-size:11px; background:#fff; border:1px solid #93c5fd; padding:4px 8px; border-radius:4px; cursor:pointer;">🏗️ Chi tiết đài móng cọc</button>
       </div>
       <input type="text" id="kt-mo-ta-rieng" placeholder="Nhập mô tả công trình muốn AI vẽ (VD: Mặt bằng nhà 2 tầng có sân vườn, bể bơi, cầu thang chữ U...)" style="width:100%; padding:7px 10px; border:1px solid #93c5fd; border-radius:4px; box-sizing:border-box; font-size:13px;">
     </div>
@@ -239,7 +242,18 @@
       <button type="button" id="btn-ve-ngay" style="background:#1d4ed8; color:#fff; border:none; padding:8px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">📐 Vẽ Nhanh Theo Mẫu (Chuẩn CAD)</button>
       <button type="button" id="btn-ai-ve-rieng" style="background:#7c3aed; color:#fff; border:none; padding:8px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">✨ AI Vẽ Công Trình Theo Mô Tả</button>
       <button type="button" id="btn-tai-hoso" style="background:#047857; color:#fff; border:none; padding:8px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">💾 Tải Ảnh Bản Vẽ (.PNG)</button>
+         <button type="button" id="btn-tai-pdf" style="background:#b91c1c; color:#fff; border:none; padding:8px 14px; border-radius:4px; font-weight:bold; cursor:pointer;">📕 Tải Bản Vẽ (.PDF)</button>
     </div>
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; background:#e2e8f0; padding:6px 10px; border-radius:4px 4px 0 0; border:1px solid #cbd5e1; border-bottom:none; font-size:12px;">
+      <span style="font-weight:bold; color:#334155;">🛠️ Xem chi tiết trên khung:</span>
+      <div style="display:flex; flex-wrap:wrap; gap:5px;">
+        <button type="button" id="btn-zoom-in" style="background:#fff; border:1px solid #94a3b8; padding:3px 9px; border-radius:4px; cursor:pointer; font-weight:bold;">🔍 Phóng to (+)</button>
+        <button type="button" id="btn-zoom-out" style="background:#fff; border:1px solid #94a3b8; padding:3px 9px; border-radius:4px; cursor:pointer; font-weight:bold;">🔎 Thu nhỏ (-)</button>
+        <button type="button" id="btn-xoay-90" style="background:#fff; border:1px solid #94a3b8; padding:3px 9px; border-radius:4px; cursor:pointer; font-weight:bold;">🔄 Xoay 90°</button>
+        <button type="button" id="btn-reset-view" style="background:#1e293b; color:#fff; border:none; padding:3px 9px; border-radius:4px; cursor:pointer; font-weight:bold;">🎯 Mặc định</button>
+      </div>
+    </div>
+
 
     <div id="vung-hien-thi-ban-ve" style="background:#ffffff; border:1px solid #cbd5e1; padding:10px; overflow-x:auto; text-align:center;"></div>
   `;
@@ -470,8 +484,155 @@
       khoiPhucNut();
     }
   });
+    // ĐIỀU KHIỂN XOAY & THU PHÓNG TRỰC TIẾP TRÊN KHUNG BẢN VẼ
+  let tyLeZoom = 1;
+  let gocXoay = 0;
 
+  function apDungGocNhin() {
+    const svgEl = document.getElementById('svg-ho-so-ky-thuat');
+    if (!svgEl) return;
+    svgEl.style.transformOrigin = 'center center';
+    svgEl.style.transition = 'transform 0.2s ease';
+    svgEl.style.transform = `scale(${tyLeZoom}) rotate(${gocXoay}deg)`;
+    const vungVe = document.getElementById('vung-hien-thi-ban-ve');
+    if (vungVe) {
+      vungVe.style.padding = (gocXoay % 180 !== 0) ? '90px 12px' : '12px';
+    }
+  }
 
+  document.getElementById('btn-zoom-in').addEventListener('click', () => {
+    tyLeZoom = Math.min(2.5, +(tyLeZoom + 0.2).toFixed(1));
+    apDungGocNhin();
+  });
+
+  document.getElementById('btn-zoom-out').addEventListener('click', () => {
+    tyLeZoom = Math.max(0.5, +(tyLeZoom - 0.2).toFixed(1));
+    apDungGocNhin();
+  });
+
+  document.getElementById('btn-xoay-90').addEventListener('click', () => {
+    gocXoay = (gocXoay + 90) % 360;
+    apDungGocNhin();
+  });
+
+  document.getElementById('btn-reset-view').addEventListener('click', () => {
+    tyLeZoom = 1;
+    gocXoay = 0;
+    apDungGocNhin();
+  });
+
+  document.getElementById('btn-ve-ngay').addEventListener('click', () => { tyLeZoom = 1; gocXoay = 0; });
+
+  // XUẤT & TẢI BẢN VẼ ĐỊNH DẠNG PDF CHUẨN A4 NGANG
+  document.getElementById('btn-tai-pdf').addEventListener('click', function() {
+    const svgEl = document.getElementById('svg-ho-so-ky-thuat');
+    if (!svgEl) {
+      alert('Chưa có bản vẽ! Vui lòng bấm vẽ trước khi tải PDF.');
+      return;
+    }
+
+    const btnPdf = this;
+    const textGoc = btnPdf.innerHTML;
+    btnPdf.innerHTML = '⏳ Đang tạo PDF...';
+    btnPdf.disabled = true;
+
+    const khoiPhucNut = () => {
+      btnPdf.innerHTML = textGoc;
+      btnPdf.disabled = false;
+    };
+
+    try {
+      const clone = svgEl.cloneNode(true);
+      clone.removeAttribute('style');
+      clone.setAttribute('xmlns', 'http://' + 'www.w3.org' + '/2000/svg');
+
+      const vb = (svgEl.getAttribute('viewBox') || '0 0 800 500').split(/[\s,]+/).map(Number);
+      const outW = Math.max(1400, Math.round((vb[2] || 800) * 2));
+      const outH = Math.max(880, Math.round((vb[3] || 500) * 2));
+      clone.setAttribute('width', outW);
+      clone.setAttribute('height', outH);
+
+      let svgData = new XMLSerializer().serializeToString(clone);
+      svgData = svgData.replace(/&(?!(amp;|lt;|gt;|quot;|apos;|#\d+;|#x[0-9a-fA-F]+;))/g, '&amp;');
+
+      const svgBlob = new Blob([svgData], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const canvas = document.createElement('canvas');
+      canvas.width = outW;
+      canvas.height = outH;
+      const ctx = canvas.getContext('2d');
+
+      const img = new Image();
+      img.onload = function() {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        URL.revokeObjectURL(url);
+
+        const jpegDataUrl = canvas.toDataURL('image/jpeg', 0.96);
+        const binStr = atob(jpegDataUrl.split(',')[1]);
+        const imgBytes = new Uint8Array(binStr.length);
+        for (let i = 0; i < binStr.length; i++) imgBytes[i] = binStr.charCodeAt(i);
+
+        const pageW = 842, pageH = 595, margin = 28;
+        const maxW = pageW - margin * 2, maxH = pageH - margin * 2;
+        const ratio = Math.min(maxW / outW, maxH / outH);
+        const drawW = (outW * ratio).toFixed(2);
+        const drawH = (outH * ratio).toFixed(2);
+        const posX = ((pageW - drawW) / 2).toFixed(2);
+        const posY = ((pageH - drawH) / 2).toFixed(2);
+
+        const enc = new TextEncoder();
+        const streamCmd = `q ${drawW} 0 0 ${drawH} ${posX} ${posY} cm /Im0 Do Q\n`;
+        const p1 = enc.encode('%PDF-1.4\n');
+        const o1 = enc.encode('1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n');
+        const o2 = enc.encode('2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n');
+        const o3 = enc.encode(`3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pageW} ${pageH}] /Resources << /XObject << /Im0 4 0 R >> >> /Contents 5 0 R >>\nendobj\n`);
+        const o4Head = enc.encode(`4 0 obj\n<< /Type /XObject /Subtype /Image /Width ${outW} /Height ${outH} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${imgBytes.length} >>\nstream\n`);
+        const o4Tail = enc.encode('\nendstream\nendobj\n');
+        const o5 = enc.encode(`5 0 obj\n<< /Length ${streamCmd.length} >>\nstream\n${streamCmd}endstream\nendobj\n`);
+
+        const chunks = [p1, o1, o2, o3, o4Head, imgBytes, o4Tail, o5];
+        const offsets = [];
+        offsets.push(p1.length);
+        offsets.push(offsets[0] + o1.length);
+        offsets.push(offsets[1] + o2.length);
+        offsets.push(offsets[2] + o3.length);
+        offsets.push(offsets[3] + o4Head.length + imgBytes.length + o4Tail.length);
+        const xrefStart = offsets[4] + o5.length;
+
+        const pad10 = n => String(n).padStart(10, '0');
+        const xref = enc.encode(
+          `xref\n0 6\n0000000000 65535 f \n` +
+          offsets.map(off => `${pad10(off)} 00000 n \n`).join('') +
+          `trailer\n<< /Size 6 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`
+        );
+
+        const pdfBlob = new Blob([...chunks, xref], { type: 'application/pdf' });
+        const pdfUrl = URL.createObjectURL(pdfBlob);
+        const a = document.createElement('a');
+        a.href = pdfUrl;
+        a.download = 'ban-ve-ky-thuat-A4.pdf';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(pdfUrl), 2500);
+        khoiPhucNut();
+      };
+
+      img.onerror = function() {
+        URL.revokeObjectURL(url);
+        alert('Không thể tạo PDF từ bản vẽ này. Bạn hãy thử bấm nút tải ảnh (.PNG) bên cạnh!');
+        khoiPhucNut();
+      };
+
+      img.src = url;
+    } catch (err) {
+      alert('Lỗi xuất PDF: ' + err.message);
+      khoiPhucNut();
+    }
+  });
 
   // 6. BỔ SUNG HƯỚNG DẪN VÀO BẢNG CẨM NANG
   setInterval(function() {
