@@ -9,7 +9,7 @@
   }
   capNhatTenNut();
   setTimeout(capNhatTenNut, 1000);
-// HIỆN THÔNG BÁO "ĐANG VẼ" KHI BẤM NÚT (TỰ MẤT KHI HÌNH HIỆN RA)
+// HIỆN THÔNG BÁO "ĐANG VẼ" RÕ RÀNG KHI BẤM NÚT
   document.addEventListener('click', function(e) {
     const btn = e.target.closest('button');
     if (!btn) return;
@@ -17,10 +17,25 @@
     if (tenNut.includes('Vẽ Nhanh') || tenNut.includes('AI Vẽ Công Trình')) {
       const vungVe = document.getElementById('vung-hien-thi-ban-ve');
       if (vungVe) {
-        vungVe.innerHTML = '<div style="text-align:center; padding:50px 15px; font-size:18px; font-weight:bold; color:#b45309;">⏳ Đang vẽ bản vẽ kỹ thuật, vui lòng chờ trong giây lát...</div>';
+        const dangVeHTML = '<div style="text-align:center; padding:50px 15px; font-size:18px; font-weight:bold; color:#b45309;">⏳ Đang vẽ bản vẽ kỹ thuật, vui lòng chờ trong giây lát...</div>';
+        vungVe.innerHTML = dangVeHTML;
+
+        // Giữ chữ "Đang vẽ" hiện rõ 0,6 giây cho nút Vẽ Nhanh rồi mới hiện hình
+        if (tenNut.includes('Vẽ Nhanh')) {
+          setTimeout(() => {
+            const banVeVuaTao = vungVe.innerHTML;
+            if (!banVeVuaTao.includes('Đang vẽ')) {
+              vungVe.innerHTML = dangVeHTML;
+              setTimeout(() => {
+                vungVe.innerHTML = banVeVuaTao;
+              }, 600);
+            }
+          }, 0);
+        }
       }
     }
-  });
+  }, true);
+  
   // 2. BẮT SÓNG & HIỂN THỊ BẢN VẼ SVG CỦA AI NGAY VÀO KHUNG BẢN VẼ CHÍNH
   setInterval(function() {
     document.querySelectorAll('textarea').forEach(el => {
